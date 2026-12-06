@@ -1,0 +1,60 @@
+{
+  "name": "@shiprocket/sdk",
+  "version": "0.1.0",
+  "description": "Shiprocket API SDK for TypeScript and JavaScript (preview). Generated from the public OpenAPI spec.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://apidocs.shiprocket.in",
+  "bugs": {
+    "email": "support@shiprocket.in"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BFRS-2/shiprocket-sdk.git",
+    "directory": "typescript"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "generate": "openapi-ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsup",
+    "test": "vitest run",
+    "prepack": "node -e \"require('fs').copyFileSync('../LICENSE','LICENSE')\" && npm run build"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@types/node": "22.20.7",
+    "tsup": "9.0.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
