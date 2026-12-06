@@ -27,8 +27,10 @@ class TrackOrderResponse200ItemTrackingDataShipmentTrackActivitiesItem:
             status (str | Unset):
             activity (str | Unset):
             location (str | Unset):
-            sr_status (str | Unset):
-            sr_status_label (str | Unset):
+            sr_status (str | Unset): Shipment status ID the scan maps to, or `NA` when it maps to none. See [Tracking
+                statuses](/guides/tracking-statuses/).
+            sr_status_label (str | Unset): Label for `sr-status` (the same labels as the webhook `shipment_status`), or
+                `NA`. May be absent on older scans from some couriers.
             latitude (str | Unset): Latitude the scan was recorded at, when the courier shares it. Returned by the tracking
                 service; absent or empty when the courier has not supplied the data.
             longitude (str | Unset): Longitude the scan was recorded at, when the courier shares it. Returned by the

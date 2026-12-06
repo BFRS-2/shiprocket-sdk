@@ -115,7 +115,17 @@ def sync_detailed(
 ) -> Response[AddInternationalBankDetailsResponse200 | Error | ErrorAddInternationalBankDetails422]:
     """ Add Bank Details
 
-     This documentation provides information about the Bank Details API, which allows you to add bank
+     **What it does:** Adds bank details to your international settings.
+
+    **When to use it:** Use it to save the bank account for international shipping.
+
+    **Cost and side effects:** Saves bank details on your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This documentation provides information about the Bank Details API, which allows you to add bank
     details for international settings. The API endpoint, parameters, request sample data, success
     response and failed response are outlined below.
 
@@ -150,7 +160,17 @@ def sync(
 ) -> AddInternationalBankDetailsResponse200 | Error | ErrorAddInternationalBankDetails422 | None:
     """ Add Bank Details
 
-     This documentation provides information about the Bank Details API, which allows you to add bank
+     **What it does:** Adds bank details to your international settings.
+
+    **When to use it:** Use it to save the bank account for international shipping.
+
+    **Cost and side effects:** Saves bank details on your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This documentation provides information about the Bank Details API, which allows you to add bank
     details for international settings. The API endpoint, parameters, request sample data, success
     response and failed response are outlined below.
 
@@ -180,7 +200,17 @@ async def asyncio_detailed(
 ) -> Response[AddInternationalBankDetailsResponse200 | Error | ErrorAddInternationalBankDetails422]:
     """ Add Bank Details
 
-     This documentation provides information about the Bank Details API, which allows you to add bank
+     **What it does:** Adds bank details to your international settings.
+
+    **When to use it:** Use it to save the bank account for international shipping.
+
+    **Cost and side effects:** Saves bank details on your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This documentation provides information about the Bank Details API, which allows you to add bank
     details for international settings. The API endpoint, parameters, request sample data, success
     response and failed response are outlined below.
 
@@ -215,7 +245,17 @@ async def asyncio(
 ) -> AddInternationalBankDetailsResponse200 | Error | ErrorAddInternationalBankDetails422 | None:
     """ Add Bank Details
 
-     This documentation provides information about the Bank Details API, which allows you to add bank
+     **What it does:** Adds bank details to your international settings.
+
+    **When to use it:** Use it to save the bank account for international shipping.
+
+    **Cost and side effects:** Saves bank details on your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This documentation provides information about the Bank Details API, which allows you to add bank
     details for international settings. The API endpoint, parameters, request sample data, success
     response and failed response are outlined below.
 

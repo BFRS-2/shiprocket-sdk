@@ -123,7 +123,26 @@ def sync_detailed(
 ) -> Response[CancelShipmentsResponse200 | CancelShipmentsResponse204 | Error | ErrorValidation]:
     """ Cancel a Shipment
 
-     Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
+     **What it does:** Cancels shipments by AWB, before they are Out for Pickup.
+
+    **When to use it:** Use it when a shipment will not be sent. Read it with
+    [`getShipment`](/api/v1/ops/getShipment/) first.
+
+    **Cost and side effects:** Cancels the shipment with the courier and releases its AWB; the order
+    goes back to New so you can assign a courier again. No wallet charge. The response may say only that
+    cancellation is in progress, so read each shipment afterwards to confirm. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    **Cancellation and refunds:** The charge applied to the AWB is credited to your wallet: at once when
+    the shipment has only an AWB, otherwise when the courier confirms the cancellation (the response
+    then says the cancellation is in progress). Shipments already picked up, and AWBs that already
+    received a freight refund, are not cancelled (`AWB cannot be cancelled`) ([Cancellation and
+    refunds](/guides/order-lifecycle/#cancellation-and-refunds)).
+
+    Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
     passed together as an array to cancel them simultaneously.
 
     **Limit: 500 AWBs per call** — 100 when the shipments are cancelled in real time (for example when
@@ -161,7 +180,26 @@ def sync(
 ) -> CancelShipmentsResponse200 | CancelShipmentsResponse204 | Error | ErrorValidation | None:
     """ Cancel a Shipment
 
-     Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
+     **What it does:** Cancels shipments by AWB, before they are Out for Pickup.
+
+    **When to use it:** Use it when a shipment will not be sent. Read it with
+    [`getShipment`](/api/v1/ops/getShipment/) first.
+
+    **Cost and side effects:** Cancels the shipment with the courier and releases its AWB; the order
+    goes back to New so you can assign a courier again. No wallet charge. The response may say only that
+    cancellation is in progress, so read each shipment afterwards to confirm. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    **Cancellation and refunds:** The charge applied to the AWB is credited to your wallet: at once when
+    the shipment has only an AWB, otherwise when the courier confirms the cancellation (the response
+    then says the cancellation is in progress). Shipments already picked up, and AWBs that already
+    received a freight refund, are not cancelled (`AWB cannot be cancelled`) ([Cancellation and
+    refunds](/guides/order-lifecycle/#cancellation-and-refunds)).
+
+    Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
     passed together as an array to cancel them simultaneously.
 
     **Limit: 500 AWBs per call** — 100 when the shipments are cancelled in real time (for example when
@@ -194,7 +232,26 @@ async def asyncio_detailed(
 ) -> Response[CancelShipmentsResponse200 | CancelShipmentsResponse204 | Error | ErrorValidation]:
     """ Cancel a Shipment
 
-     Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
+     **What it does:** Cancels shipments by AWB, before they are Out for Pickup.
+
+    **When to use it:** Use it when a shipment will not be sent. Read it with
+    [`getShipment`](/api/v1/ops/getShipment/) first.
+
+    **Cost and side effects:** Cancels the shipment with the courier and releases its AWB; the order
+    goes back to New so you can assign a courier again. No wallet charge. The response may say only that
+    cancellation is in progress, so read each shipment afterwards to confirm. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    **Cancellation and refunds:** The charge applied to the AWB is credited to your wallet: at once when
+    the shipment has only an AWB, otherwise when the courier confirms the cancellation (the response
+    then says the cancellation is in progress). Shipments already picked up, and AWBs that already
+    received a freight refund, are not cancelled (`AWB cannot be cancelled`) ([Cancellation and
+    refunds](/guides/order-lifecycle/#cancellation-and-refunds)).
+
+    Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
     passed together as an array to cancel them simultaneously.
 
     **Limit: 500 AWBs per call** — 100 when the shipments are cancelled in real time (for example when
@@ -232,7 +289,26 @@ async def asyncio(
 ) -> CancelShipmentsResponse200 | CancelShipmentsResponse204 | Error | ErrorValidation | None:
     """ Cancel a Shipment
 
-     Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
+     **What it does:** Cancels shipments by AWB, before they are Out for Pickup.
+
+    **When to use it:** Use it when a shipment will not be sent. Read it with
+    [`getShipment`](/api/v1/ops/getShipment/) first.
+
+    **Cost and side effects:** Cancels the shipment with the courier and releases its AWB; the order
+    goes back to New so you can assign a courier again. No wallet charge. The response may say only that
+    cancellation is in progress, so read each shipment afterwards to confirm. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    **Cancellation and refunds:** The charge applied to the AWB is credited to your wallet: at once when
+    the shipment has only an AWB, otherwise when the courier confirms the cancellation (the response
+    then says the cancellation is in progress). Shipments already picked up, and AWBs that already
+    received a freight refund, are not cancelled (`AWB cannot be cancelled`) ([Cancellation and
+    refunds](/guides/order-lifecycle/#cancellation-and-refunds)).
+
+    Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be
     passed together as an array to cancel them simultaneously.
 
     **Limit: 500 AWBs per call** — 100 when the shipments are cancelled in real time (for example when

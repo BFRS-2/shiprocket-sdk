@@ -115,7 +115,18 @@ def sync_detailed(
 ) -> Response[CreateCustomChannelResponse200 | Error | ErrorValidation]:
     """ Create a custom channel
 
-     Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
+     **What it does:** Creates a custom channel on your account and returns its id.
+
+    **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
+    [`listChannels`](/api/v1/ops/listChannels/) first.
+
+    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
+    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
     channel: order, inventory and catalogue sync stay off, and you push orders to it yourself. `name`
     must be unique on your account and at most 12 characters. Send `order_status_mapper` as `true` to
     have order-status updates pushed to the channel, and `payment_status_mapper` as `true` for payment-
@@ -155,7 +166,18 @@ def sync(
 ) -> CreateCustomChannelResponse200 | Error | ErrorValidation | None:
     """ Create a custom channel
 
-     Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
+     **What it does:** Creates a custom channel on your account and returns its id.
+
+    **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
+    [`listChannels`](/api/v1/ops/listChannels/) first.
+
+    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
+    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
     channel: order, inventory and catalogue sync stay off, and you push orders to it yourself. `name`
     must be unique on your account and at most 12 characters. Send `order_status_mapper` as `true` to
     have order-status updates pushed to the channel, and `payment_status_mapper` as `true` for payment-
@@ -190,7 +212,18 @@ async def asyncio_detailed(
 ) -> Response[CreateCustomChannelResponse200 | Error | ErrorValidation]:
     """ Create a custom channel
 
-     Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
+     **What it does:** Creates a custom channel on your account and returns its id.
+
+    **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
+    [`listChannels`](/api/v1/ops/listChannels/) first.
+
+    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
+    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
     channel: order, inventory and catalogue sync stay off, and you push orders to it yourself. `name`
     must be unique on your account and at most 12 characters. Send `order_status_mapper` as `true` to
     have order-status updates pushed to the channel, and `payment_status_mapper` as `true` for payment-
@@ -230,7 +263,18 @@ async def asyncio(
 ) -> CreateCustomChannelResponse200 | Error | ErrorValidation | None:
     """ Create a custom channel
 
-     Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
+     **What it does:** Creates a custom channel on your account and returns its id.
+
+    **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
+    [`listChannels`](/api/v1/ops/listChannels/) first.
+
+    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
+    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Creates a custom channel on your account and returns its id. The channel is always a custom (manual)
     channel: order, inventory and catalogue sync stay off, and you push orders to it yourself. `name`
     must be unique on your account and at most 12 characters. Send `order_status_mapper` as `true` to
     have order-status updates pushed to the channel, and `payment_status_mapper` as `true` for payment-

@@ -123,7 +123,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorMinimal | ErrorValidation | PrintManifestResponse200]:
     """ Print Manifest
 
-     Use this API to print the generated manifest of orders at an individual level.
+     **What it does:** Returns the URL of a manifest that was already generated, for the orders you send.
+
+    **When to use it:** Use it after [`createManifest`](/api/v1/ops/createManifest/) to get the
+    printable manifest.
+
+    **Cost and side effects:** No wallet charge. What a repeat of the same request does is not
+    documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to print the generated manifest of orders at an individual level.
 
     **Note**
     - Manifest needs to be generated first for this API to print it. Use the 'Generate Manifest' API to
@@ -161,7 +171,17 @@ def sync(
 ) -> Error | ErrorMinimal | ErrorValidation | PrintManifestResponse200 | None:
     """ Print Manifest
 
-     Use this API to print the generated manifest of orders at an individual level.
+     **What it does:** Returns the URL of a manifest that was already generated, for the orders you send.
+
+    **When to use it:** Use it after [`createManifest`](/api/v1/ops/createManifest/) to get the
+    printable manifest.
+
+    **Cost and side effects:** No wallet charge. What a repeat of the same request does is not
+    documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to print the generated manifest of orders at an individual level.
 
     **Note**
     - Manifest needs to be generated first for this API to print it. Use the 'Generate Manifest' API to
@@ -194,7 +214,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorMinimal | ErrorValidation | PrintManifestResponse200]:
     """ Print Manifest
 
-     Use this API to print the generated manifest of orders at an individual level.
+     **What it does:** Returns the URL of a manifest that was already generated, for the orders you send.
+
+    **When to use it:** Use it after [`createManifest`](/api/v1/ops/createManifest/) to get the
+    printable manifest.
+
+    **Cost and side effects:** No wallet charge. What a repeat of the same request does is not
+    documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to print the generated manifest of orders at an individual level.
 
     **Note**
     - Manifest needs to be generated first for this API to print it. Use the 'Generate Manifest' API to
@@ -232,7 +262,17 @@ async def asyncio(
 ) -> Error | ErrorMinimal | ErrorValidation | PrintManifestResponse200 | None:
     """ Print Manifest
 
-     Use this API to print the generated manifest of orders at an individual level.
+     **What it does:** Returns the URL of a manifest that was already generated, for the orders you send.
+
+    **When to use it:** Use it after [`createManifest`](/api/v1/ops/createManifest/) to get the
+    printable manifest.
+
+    **Cost and side effects:** No wallet charge. What a repeat of the same request does is not
+    documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to print the generated manifest of orders at an individual level.
 
     **Note**
     - Manifest needs to be generated first for this API to print it. Use the 'Generate Manifest' API to

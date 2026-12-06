@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.error import Error
 from ...models.get_shipment_response_200 import GetShipmentResponse200
 from typing import cast
 
@@ -33,7 +34,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> GetShipmentResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | GetShipmentResponse200 | None:
     if response.status_code == 200:
         response_200 = GetShipmentResponse200.from_dict(response.json())
 
@@ -41,13 +42,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_200
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[GetShipmentResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | GetShipmentResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -61,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[GetShipmentResponse200]:
+) -> Response[Error | GetShipmentResponse200]:
     """ Get Details of Specific Shipment
 
      Returns the full detail record of one shipment on your account: the order and channel it belongs to,
@@ -80,7 +88,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetShipmentResponse200]
+        Response[Error | GetShipmentResponse200]
      """
 
 
@@ -100,7 +108,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> GetShipmentResponse200 | None:
+) -> Error | GetShipmentResponse200 | None:
     """ Get Details of Specific Shipment
 
      Returns the full detail record of one shipment on your account: the order and channel it belongs to,
@@ -119,7 +127,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetShipmentResponse200
+        Error | GetShipmentResponse200
      """
 
 
@@ -134,7 +142,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[GetShipmentResponse200]:
+) -> Response[Error | GetShipmentResponse200]:
     """ Get Details of Specific Shipment
 
      Returns the full detail record of one shipment on your account: the order and channel it belongs to,
@@ -153,7 +161,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetShipmentResponse200]
+        Response[Error | GetShipmentResponse200]
      """
 
 
@@ -173,7 +181,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> GetShipmentResponse200 | None:
+) -> Error | GetShipmentResponse200 | None:
     """ Get Details of Specific Shipment
 
      Returns the full detail record of one shipment on your account: the order and channel it belongs to,
@@ -192,7 +200,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetShipmentResponse200
+        Error | GetShipmentResponse200
      """
 
 

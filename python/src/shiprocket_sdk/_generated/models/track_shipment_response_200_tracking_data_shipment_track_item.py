@@ -35,7 +35,11 @@ class TrackShipmentResponse200TrackingDataShipmentTrackItem:
             delivered_date (None | str | Unset):
             weight (float | str | Unset):
             packages (int | Unset):
-            current_status (str | Unset):
+            current_status (str | Unset): Shipment status label. It comes from a different label list than `shipment_status`
+                and `sr-status-label`: often mixed case (for example `Delivered`, `Canceled`), and for in-transit and
+                undelivered shipments a `-<sub status>` suffix can follow (for example `In Transit-AT SOURCE HUB`). Empty for a
+                few statuses. Compare `shipment_status` rather than this label; see [Tracking statuses](/guides/tracking-
+                statuses/).
             delivered_to (str | Unset):
             destination (str | Unset):
             consignee_name (str | Unset): Blank unless the caller's company owns the shipment (PII gating).

@@ -117,7 +117,18 @@ def sync_detailed(
 ) -> Response[ConvertToQcProductResponse200 | Error | ErrorValidation]:
     """ Convert to QC Product
 
-     Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
+     **What it does:** Converts an existing product into a QC product.
+
+    **When to use it:** Use it with the product `id` from [`listProducts`](/api/v1/ops/listProducts/) or
+    [`getProduct`](/api/v1/ops/getProduct/).
+
+    **Cost and side effects:** Changes the product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
     the "[Get All Products](/api/v1/#tag/products/GET/products)" or "[Get Specific Product
     Details](/api/v1/#tag/products/GET/products/show/{product_id})" API.
 
@@ -155,7 +166,18 @@ def sync(
 ) -> ConvertToQcProductResponse200 | Error | ErrorValidation | None:
     """ Convert to QC Product
 
-     Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
+     **What it does:** Converts an existing product into a QC product.
+
+    **When to use it:** Use it with the product `id` from [`listProducts`](/api/v1/ops/listProducts/) or
+    [`getProduct`](/api/v1/ops/getProduct/).
+
+    **Cost and side effects:** Changes the product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
     the "[Get All Products](/api/v1/#tag/products/GET/products)" or "[Get Specific Product
     Details](/api/v1/#tag/products/GET/products/show/{product_id})" API.
 
@@ -188,7 +210,18 @@ async def asyncio_detailed(
 ) -> Response[ConvertToQcProductResponse200 | Error | ErrorValidation]:
     """ Convert to QC Product
 
-     Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
+     **What it does:** Converts an existing product into a QC product.
+
+    **When to use it:** Use it with the product `id` from [`listProducts`](/api/v1/ops/listProducts/) or
+    [`getProduct`](/api/v1/ops/getProduct/).
+
+    **Cost and side effects:** Changes the product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
     the "[Get All Products](/api/v1/#tag/products/GET/products)" or "[Get Specific Product
     Details](/api/v1/#tag/products/GET/products/show/{product_id})" API.
 
@@ -226,7 +259,18 @@ async def asyncio(
 ) -> ConvertToQcProductResponse200 | Error | ErrorValidation | None:
     """ Convert to QC Product
 
-     Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
+     **What it does:** Converts an existing product into a QC product.
+
+    **When to use it:** Use it with the product `id` from [`listProducts`](/api/v1/ops/listProducts/) or
+    [`getProduct`](/api/v1/ops/getProduct/).
+
+    **Cost and side effects:** Changes the product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to convert an existing product to a QC product. The {productID} will be the "id" from
     the "[Get All Products](/api/v1/#tag/products/GET/products)" or "[Get Specific Product
     Details](/api/v1/#tag/products/GET/products/show/{product_id})" API.
 

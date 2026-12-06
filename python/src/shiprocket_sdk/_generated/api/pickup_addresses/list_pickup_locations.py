@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.error import Error
 from ...models.list_pickup_locations_response_200 import ListPickupLocationsResponse200
+from ...models.list_pickup_locations_response_429 import ListPickupLocationsResponse429
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -67,7 +68,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ListPickupLocationsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429 | None:
     if response.status_code == 200:
         response_200 = ListPickupLocationsResponse200.from_dict(response.json())
 
@@ -104,7 +105,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_422
 
     if response.status_code == 429:
-        response_429 = Error.from_dict(response.json())
+        response_429 = ListPickupLocationsResponse429.from_dict(response.json())
 
 
 
@@ -116,7 +117,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ListPickupLocationsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -138,7 +139,7 @@ def sync_detailed(
     recent_addresses: bool | Unset = UNSET,
     return_order_creation: bool | Unset = UNSET,
 
-) -> Response[Error | ListPickupLocationsResponse200]:
+) -> Response[Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429]:
     """ Get All Pickup  Locations
 
      Get a list of all pickup locations that have been added to your Shiprocket account through this API.
@@ -163,7 +164,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ListPickupLocationsResponse200]
+        Response[Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429]
      """
 
 
@@ -199,7 +200,7 @@ def sync(
     recent_addresses: bool | Unset = UNSET,
     return_order_creation: bool | Unset = UNSET,
 
-) -> Error | ListPickupLocationsResponse200 | None:
+) -> Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429 | None:
     """ Get All Pickup  Locations
 
      Get a list of all pickup locations that have been added to your Shiprocket account through this API.
@@ -224,7 +225,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ListPickupLocationsResponse200
+        Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429
      """
 
 
@@ -255,7 +256,7 @@ async def asyncio_detailed(
     recent_addresses: bool | Unset = UNSET,
     return_order_creation: bool | Unset = UNSET,
 
-) -> Response[Error | ListPickupLocationsResponse200]:
+) -> Response[Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429]:
     """ Get All Pickup  Locations
 
      Get a list of all pickup locations that have been added to your Shiprocket account through this API.
@@ -280,7 +281,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ListPickupLocationsResponse200]
+        Response[Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429]
      """
 
 
@@ -316,7 +317,7 @@ async def asyncio(
     recent_addresses: bool | Unset = UNSET,
     return_order_creation: bool | Unset = UNSET,
 
-) -> Error | ListPickupLocationsResponse200 | None:
+) -> Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429 | None:
     """ Get All Pickup  Locations
 
      Get a list of all pickup locations that have been added to your Shiprocket account through this API.
@@ -341,7 +342,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ListPickupLocationsResponse200
+        Error | ListPickupLocationsResponse200 | ListPickupLocationsResponse429
      """
 
 

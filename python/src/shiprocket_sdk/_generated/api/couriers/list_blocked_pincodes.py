@@ -55,7 +55,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str | None:
     if response.status_code == 200:
         def _parse_response_200(data: object) -> ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2:
             try:
@@ -101,6 +101,10 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         response_401 = response.text
         return response_401
 
+    if response.status_code == 429:
+        response_429 = cast(Any, None)
+        return response_429
+
     if response.status_code == 500:
         response_500 = ErrorListBlockedPincodes500.from_dict(response.json())
 
@@ -114,7 +118,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -131,7 +135,7 @@ def sync_detailed(
     per_page: int | Unset = 15,
     current_page: int | Unset = 1,
 
-) -> Response[ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]:
+) -> Response[Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]:
     """ List blocked delivery pincodes
 
      Reads your delivery block list. The response mode is selected by the query parameters, in this order
@@ -150,7 +154,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]
+        Response[Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]
      """
 
 
@@ -176,7 +180,7 @@ def sync(
     per_page: int | Unset = 15,
     current_page: int | Unset = 1,
 
-) -> ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str | None:
+) -> Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str | None:
     """ List blocked delivery pincodes
 
      Reads your delivery block list. The response mode is selected by the query parameters, in this order
@@ -195,7 +199,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str
+        Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str
      """
 
 
@@ -216,7 +220,7 @@ async def asyncio_detailed(
     per_page: int | Unset = 15,
     current_page: int | Unset = 1,
 
-) -> Response[ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]:
+) -> Response[Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]:
     """ List blocked delivery pincodes
 
      Reads your delivery block list. The response mode is selected by the query parameters, in this order
@@ -235,7 +239,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]
+        Response[Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str]
      """
 
 
@@ -261,7 +265,7 @@ async def asyncio(
     per_page: int | Unset = 15,
     current_page: int | Unset = 1,
 
-) -> ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str | None:
+) -> Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str | None:
     """ List blocked delivery pincodes
 
      Reads your delivery block list. The response mode is selected by the query parameters, in this order
@@ -280,7 +284,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str
+        Any | ErrorListBlockedPincodes400 | ErrorListBlockedPincodes500 | ListBlockedPincodesResponse200Type0 | ListBlockedPincodesResponse200Type1 | ListBlockedPincodesResponse200Type2 | str
      """
 
 

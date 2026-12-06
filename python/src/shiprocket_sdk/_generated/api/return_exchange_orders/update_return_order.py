@@ -101,7 +101,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorValidation | UpdateReturnOrderResponse200]:
     """ Update Return Order
 
-     Use this API to update your return orders. Please specify the parameters based on the "action" key.
+     **What it does:** Updates an existing return order; the fields you send depend on `action`.
+
+    **When to use it:** Use it to correct a return order. Read it with
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) first.
+
+    **Cost and side effects:** Changes the return order. No wallet charge. A failure can still answer
+    `200`, with `success: false`.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your return orders. Please specify the parameters based on the "action" key.
 
     Args:
         body (UpdateReturnOrderBody):
@@ -134,7 +144,17 @@ def sync(
 ) -> Error | ErrorValidation | UpdateReturnOrderResponse200 | None:
     """ Update Return Order
 
-     Use this API to update your return orders. Please specify the parameters based on the "action" key.
+     **What it does:** Updates an existing return order; the fields you send depend on `action`.
+
+    **When to use it:** Use it to correct a return order. Read it with
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) first.
+
+    **Cost and side effects:** Changes the return order. No wallet charge. A failure can still answer
+    `200`, with `success: false`.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your return orders. Please specify the parameters based on the "action" key.
 
     Args:
         body (UpdateReturnOrderBody):
@@ -162,7 +182,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorValidation | UpdateReturnOrderResponse200]:
     """ Update Return Order
 
-     Use this API to update your return orders. Please specify the parameters based on the "action" key.
+     **What it does:** Updates an existing return order; the fields you send depend on `action`.
+
+    **When to use it:** Use it to correct a return order. Read it with
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) first.
+
+    **Cost and side effects:** Changes the return order. No wallet charge. A failure can still answer
+    `200`, with `success: false`.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your return orders. Please specify the parameters based on the "action" key.
 
     Args:
         body (UpdateReturnOrderBody):
@@ -195,7 +225,17 @@ async def asyncio(
 ) -> Error | ErrorValidation | UpdateReturnOrderResponse200 | None:
     """ Update Return Order
 
-     Use this API to update your return orders. Please specify the parameters based on the "action" key.
+     **What it does:** Updates an existing return order; the fields you send depend on `action`.
+
+    **When to use it:** Use it to correct a return order. Read it with
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) first.
+
+    **Cost and side effects:** Changes the return order. No wallet charge. A failure can still answer
+    `200`, with `success: false`.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your return orders. Please specify the parameters based on the "action" key.
 
     Args:
         body (UpdateReturnOrderBody):

@@ -11,6 +11,7 @@ from ... import errors
 from ...models.error import Error
 from ...models.error_get_order_400 import ErrorGetOrder400
 from ...models.get_order_response_200 import GetOrderResponse200
+from ...models.get_order_response_429 import GetOrderResponse429
 from ...types import UNSET, Unset
 from typing import cast
 
@@ -45,7 +46,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorGetOrder400 | GetOrderResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429 | None:
     if response.status_code == 200:
         response_200 = GetOrderResponse200.from_dict(response.json())
 
@@ -67,13 +68,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_403
 
+    if response.status_code == 429:
+        response_429 = GetOrderResponse429.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorGetOrder400 | GetOrderResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -88,7 +96,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     date: str | Unset = UNSET,
 
-) -> Response[Error | ErrorGetOrder400 | GetOrderResponse200]:
+) -> Response[Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429]:
     """ Get Specific Order Details
 
      Get the order and shipment details of a particular order through this API by passing the Shiprocket
@@ -123,7 +131,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorGetOrder400 | GetOrderResponse200]
+        Response[Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429]
      """
 
 
@@ -145,7 +153,7 @@ def sync(
     client: AuthenticatedClient | Client,
     date: str | Unset = UNSET,
 
-) -> Error | ErrorGetOrder400 | GetOrderResponse200 | None:
+) -> Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429 | None:
     """ Get Specific Order Details
 
      Get the order and shipment details of a particular order through this API by passing the Shiprocket
@@ -180,7 +188,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorGetOrder400 | GetOrderResponse200
+        Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429
      """
 
 
@@ -197,7 +205,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     date: str | Unset = UNSET,
 
-) -> Response[Error | ErrorGetOrder400 | GetOrderResponse200]:
+) -> Response[Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429]:
     """ Get Specific Order Details
 
      Get the order and shipment details of a particular order through this API by passing the Shiprocket
@@ -232,7 +240,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorGetOrder400 | GetOrderResponse200]
+        Response[Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429]
      """
 
 
@@ -254,7 +262,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     date: str | Unset = UNSET,
 
-) -> Error | ErrorGetOrder400 | GetOrderResponse200 | None:
+) -> Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429 | None:
     """ Get Specific Order Details
 
      Get the order and shipment details of a particular order through this API by passing the Shiprocket
@@ -289,7 +297,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorGetOrder400 | GetOrderResponse200
+        Error | ErrorGetOrder400 | GetOrderResponse200 | GetOrderResponse429
      """
 
 

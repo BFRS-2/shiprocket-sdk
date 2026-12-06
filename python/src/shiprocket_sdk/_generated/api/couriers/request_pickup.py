@@ -65,6 +65,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_403
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if response.status_code == 500:
         response_500 = ErrorRequestPickup500.from_dict(response.json())
 
@@ -95,7 +102,19 @@ def sync_detailed(
 ) -> Response[Error | ErrorRequestPickup400 | ErrorRequestPickup500 | RequestPickupResponse200]:
     """ Request for Shipment Pickup
 
-     Use this API to create a pickup request for your order shipment. The API returns the pickup status
+     **What it does:** Asks the courier to pick up one or more shipments that already have an AWB.
+
+    **When to use it:** Use it after [`assignAwb`](/api/v1/ops/assignAwb/) succeeds, then call
+    [`createManifest`](/api/v1/ops/createManifest/).
+
+    **Cost and side effects:** Books a real courier visit to your pickup address. No wallet charge is
+    documented. A shipment already in the pickup queue is refused with `400` `Already in Pickup Queue.`,
+    so a repeat cannot book a second pickup ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a pickup request for your order shipment. The API returns the pickup status
     along with the estimated pickup time.
     You will have to call the 'Generate Manifest' API after the successful response of this API.
 
@@ -138,7 +157,19 @@ def sync(
 ) -> Error | ErrorRequestPickup400 | ErrorRequestPickup500 | RequestPickupResponse200 | None:
     """ Request for Shipment Pickup
 
-     Use this API to create a pickup request for your order shipment. The API returns the pickup status
+     **What it does:** Asks the courier to pick up one or more shipments that already have an AWB.
+
+    **When to use it:** Use it after [`assignAwb`](/api/v1/ops/assignAwb/) succeeds, then call
+    [`createManifest`](/api/v1/ops/createManifest/).
+
+    **Cost and side effects:** Books a real courier visit to your pickup address. No wallet charge is
+    documented. A shipment already in the pickup queue is refused with `400` `Already in Pickup Queue.`,
+    so a repeat cannot book a second pickup ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a pickup request for your order shipment. The API returns the pickup status
     along with the estimated pickup time.
     You will have to call the 'Generate Manifest' API after the successful response of this API.
 
@@ -176,7 +207,19 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorRequestPickup400 | ErrorRequestPickup500 | RequestPickupResponse200]:
     """ Request for Shipment Pickup
 
-     Use this API to create a pickup request for your order shipment. The API returns the pickup status
+     **What it does:** Asks the courier to pick up one or more shipments that already have an AWB.
+
+    **When to use it:** Use it after [`assignAwb`](/api/v1/ops/assignAwb/) succeeds, then call
+    [`createManifest`](/api/v1/ops/createManifest/).
+
+    **Cost and side effects:** Books a real courier visit to your pickup address. No wallet charge is
+    documented. A shipment already in the pickup queue is refused with `400` `Already in Pickup Queue.`,
+    so a repeat cannot book a second pickup ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a pickup request for your order shipment. The API returns the pickup status
     along with the estimated pickup time.
     You will have to call the 'Generate Manifest' API after the successful response of this API.
 
@@ -219,7 +262,19 @@ async def asyncio(
 ) -> Error | ErrorRequestPickup400 | ErrorRequestPickup500 | RequestPickupResponse200 | None:
     """ Request for Shipment Pickup
 
-     Use this API to create a pickup request for your order shipment. The API returns the pickup status
+     **What it does:** Asks the courier to pick up one or more shipments that already have an AWB.
+
+    **When to use it:** Use it after [`assignAwb`](/api/v1/ops/assignAwb/) succeeds, then call
+    [`createManifest`](/api/v1/ops/createManifest/).
+
+    **Cost and side effects:** Books a real courier visit to your pickup address. No wallet charge is
+    documented. A shipment already in the pickup queue is refused with `400` `Already in Pickup Queue.`,
+    so a repeat cannot book a second pickup ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a pickup request for your order shipment. The API returns the pickup status
     along with the estimated pickup time.
     You will have to call the 'Generate Manifest' API after the successful response of this API.
 

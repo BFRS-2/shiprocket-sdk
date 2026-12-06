@@ -82,8 +82,7 @@ class CreateReturnShipmentBody:
             giftwrap_charges (float | Unset): Gift wrap charges. Rounded to 2 decimal places when stored.
             total_discount (float | Unset): The total discount amount in Rupee.
             transaction_charges (float | Unset): Transaction charges. Rounded to 2 decimal places when stored.
-            return_reason (str | Unset): Return reason (id from return_reasons for internal web requests; free string
-                required for Havells marketplace-shipped returns). Send the reason name exactly as listed by Shiprocket (case-
+            return_reason (str | Unset): Return reason. Send the reason name exactly as listed by Shiprocket (case-
                 insensitive), not a numeric id; an unknown value returns 400 with the accepted list.
             request_pickup (int | Unset): Request courier pickup after AWB assignment. Defaults to true; send false to skip
                 the pickup request.

@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.error import Error
 from ...models.error_list_couriers_503 import ErrorListCouriers503
 from ...models.list_couriers_response_200 import ListCouriersResponse200
 from ...models.list_couriers_type import check_list_couriers_type
@@ -49,13 +50,20 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorListCouriers503 | ListCouriersResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorListCouriers503 | ListCouriersResponse200 | None:
     if response.status_code == 200:
         response_200 = ListCouriersResponse200.from_dict(response.json())
 
 
 
         return response_200
+
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
 
     if response.status_code == 503:
         response_503 = ErrorListCouriers503.from_dict(response.json())
@@ -70,7 +78,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorListCouriers503 | ListCouriersResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorListCouriers503 | ListCouriersResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +92,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     type_: ListCouriersType | Unset = UNSET,
 
-) -> Response[ErrorListCouriers503 | ListCouriersResponse200]:
+) -> Response[Error | ErrorListCouriers503 | ListCouriersResponse200]:
     """ List of Couriers
 
      Use this API to check the list of couriers and the related information with Shiprocket based on the
@@ -104,7 +112,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorListCouriers503 | ListCouriersResponse200]
+        Response[Error | ErrorListCouriers503 | ListCouriersResponse200]
      """
 
 
@@ -124,7 +132,7 @@ def sync(
     client: AuthenticatedClient | Client,
     type_: ListCouriersType | Unset = UNSET,
 
-) -> ErrorListCouriers503 | ListCouriersResponse200 | None:
+) -> Error | ErrorListCouriers503 | ListCouriersResponse200 | None:
     """ List of Couriers
 
      Use this API to check the list of couriers and the related information with Shiprocket based on the
@@ -144,7 +152,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorListCouriers503 | ListCouriersResponse200
+        Error | ErrorListCouriers503 | ListCouriersResponse200
      """
 
 
@@ -159,7 +167,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     type_: ListCouriersType | Unset = UNSET,
 
-) -> Response[ErrorListCouriers503 | ListCouriersResponse200]:
+) -> Response[Error | ErrorListCouriers503 | ListCouriersResponse200]:
     """ List of Couriers
 
      Use this API to check the list of couriers and the related information with Shiprocket based on the
@@ -179,7 +187,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorListCouriers503 | ListCouriersResponse200]
+        Response[Error | ErrorListCouriers503 | ListCouriersResponse200]
      """
 
 
@@ -199,7 +207,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     type_: ListCouriersType | Unset = UNSET,
 
-) -> ErrorListCouriers503 | ListCouriersResponse200 | None:
+) -> Error | ErrorListCouriers503 | ListCouriersResponse200 | None:
     """ List of Couriers
 
      Use this API to check the list of couriers and the related information with Shiprocket based on the
@@ -219,7 +227,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorListCouriers503 | ListCouriersResponse200
+        Error | ErrorListCouriers503 | ListCouriersResponse200
      """
 
 

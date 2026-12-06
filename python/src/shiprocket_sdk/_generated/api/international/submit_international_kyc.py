@@ -108,7 +108,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorSubmitInternationalKyc422 | SubmitInternationalKycResponse200]:
     """ International KYC
 
-     Use this API for your international KYC. This API return your KYC status.
+     **What it does:** Submits your international KYC and returns your KYC status.
+
+    **When to use it:** Use it to complete KYC for international shipping.
+
+    **Cost and side effects:** Submits KYC details for your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API for your international KYC. This API return your KYC status.
     Please check the documentation for the documents for KYC.
 
     Args:
@@ -142,7 +152,17 @@ def sync(
 ) -> Error | ErrorSubmitInternationalKyc422 | SubmitInternationalKycResponse200 | None:
     """ International KYC
 
-     Use this API for your international KYC. This API return your KYC status.
+     **What it does:** Submits your international KYC and returns your KYC status.
+
+    **When to use it:** Use it to complete KYC for international shipping.
+
+    **Cost and side effects:** Submits KYC details for your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API for your international KYC. This API return your KYC status.
     Please check the documentation for the documents for KYC.
 
     Args:
@@ -171,7 +191,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorSubmitInternationalKyc422 | SubmitInternationalKycResponse200]:
     """ International KYC
 
-     Use this API for your international KYC. This API return your KYC status.
+     **What it does:** Submits your international KYC and returns your KYC status.
+
+    **When to use it:** Use it to complete KYC for international shipping.
+
+    **Cost and side effects:** Submits KYC details for your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API for your international KYC. This API return your KYC status.
     Please check the documentation for the documents for KYC.
 
     Args:
@@ -205,7 +235,17 @@ async def asyncio(
 ) -> Error | ErrorSubmitInternationalKyc422 | SubmitInternationalKycResponse200 | None:
     """ International KYC
 
-     Use this API for your international KYC. This API return your KYC status.
+     **What it does:** Submits your international KYC and returns your KYC status.
+
+    **When to use it:** Use it to complete KYC for international shipping.
+
+    **Cost and side effects:** Submits KYC details for your account. No wallet charge. What a repeat of
+    the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API for your international KYC. This API return your KYC status.
     Please check the documentation for the documents for KYC.
 
     Args:

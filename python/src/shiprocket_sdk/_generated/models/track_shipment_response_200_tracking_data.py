@@ -34,8 +34,8 @@ class TrackShipmentResponse200TrackingData:
         Attributes:
             track_status (TrackShipmentResponse200TrackingDataTrackStatus): 1 when tracking data is present, 0 when an error
                 message is returned instead.
-            shipment_status (int | Unset): Numeric Shiprocket shipment status; present only in the SR-GO / tracking_details
-                branch (empty string when the shipment status is unset).
+            shipment_status (int | Unset): Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/)); empty
+                string when the shipment status is unset.
             shipment_track (list[TrackShipmentResponse200TrackingDataShipmentTrackItem] | Unset): Shipment-level tracking
                 summary. On the primary path this is a single entry built from the shipment (includes courier_agent_details,
                 courier_name, edd, pod, pod_status, rto_delivered_date); on the legacy path entries carry only id, service,
@@ -46,10 +46,10 @@ class TrackShipmentResponse200TrackingData:
             track_url (str | Unset): Public tracking page URL built from NEW_TRACK_URL + 'tracking/' + AWB (empty string
                 when the shipment has no AWB in the tracking-details branch).
             etd (str | Unset): Estimated delivery date from the shipment record; empty string when absent.
-            error (str | Unset): Present only when track_status=0 from the service-level guard branches. Values seen in
-                source: 'Unauthorized, You do not have permission to perform this action', 'Unauthorized, You can not track
-                hyperlocal shipment', 'Aahh! There is no activities found in our DB. Please have some patience it will be
-                updated soon.', 'Your shipment has got cancelled, kindly reassign it.'
+            error (str | Unset): Present only when track_status=0. Possible values: 'Unauthorized, You do not have
+                permission to perform this action', 'Unauthorized, You can not track hyperlocal shipment', 'Aahh! There is no
+                activities found in our DB. Please have some patience it will be updated soon.', 'Your shipment has got
+                cancelled, kindly reassign it.'
             qc_response (str | TrackShipmentResponse200TrackingDataQcResponseType0 | Unset): QC image and failure reason
                 saved with the order; an empty string when the shipment has no order.
             qc_img_url (list[str] | Unset): Links to the quality-check photos taken for the shipment. Returned by the

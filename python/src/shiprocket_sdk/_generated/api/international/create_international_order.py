@@ -108,7 +108,21 @@ def sync_detailed(
 ) -> Response[CreateInternationalOrderResponse200 | Error | ErrorCreateInternationalOrder422]:
     """ Create order
 
-     Use this API to create a quick custom order. Quick orders are the ones where we do not store the
+     **What it does:** Creates an international custom order and returns its Shiprocket `order_id`.
+
+    **When to use it:** Use it to push an international order. After a timeout, look the order up first
+    with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`).
+
+    **Cost and side effects:** Creates an order. It can also assign an AWB automatically, and an
+    assigned AWB is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). Sending the same `order_id` again on the same channel returns the existing order and
+    creates nothing new ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    Use this API to create a quick custom order. Quick orders are the ones where we do not store the
     product details in the master catalogue.
 
     You have to pass all the required params at the minimum to create a quick custom order. You can add
@@ -163,7 +177,21 @@ def sync(
 ) -> CreateInternationalOrderResponse200 | Error | ErrorCreateInternationalOrder422 | None:
     """ Create order
 
-     Use this API to create a quick custom order. Quick orders are the ones where we do not store the
+     **What it does:** Creates an international custom order and returns its Shiprocket `order_id`.
+
+    **When to use it:** Use it to push an international order. After a timeout, look the order up first
+    with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`).
+
+    **Cost and side effects:** Creates an order. It can also assign an AWB automatically, and an
+    assigned AWB is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). Sending the same `order_id` again on the same channel returns the existing order and
+    creates nothing new ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    Use this API to create a quick custom order. Quick orders are the ones where we do not store the
     product details in the master catalogue.
 
     You have to pass all the required params at the minimum to create a quick custom order. You can add
@@ -213,7 +241,21 @@ async def asyncio_detailed(
 ) -> Response[CreateInternationalOrderResponse200 | Error | ErrorCreateInternationalOrder422]:
     """ Create order
 
-     Use this API to create a quick custom order. Quick orders are the ones where we do not store the
+     **What it does:** Creates an international custom order and returns its Shiprocket `order_id`.
+
+    **When to use it:** Use it to push an international order. After a timeout, look the order up first
+    with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`).
+
+    **Cost and side effects:** Creates an order. It can also assign an AWB automatically, and an
+    assigned AWB is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). Sending the same `order_id` again on the same channel returns the existing order and
+    creates nothing new ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    Use this API to create a quick custom order. Quick orders are the ones where we do not store the
     product details in the master catalogue.
 
     You have to pass all the required params at the minimum to create a quick custom order. You can add
@@ -268,7 +310,21 @@ async def asyncio(
 ) -> CreateInternationalOrderResponse200 | Error | ErrorCreateInternationalOrder422 | None:
     """ Create order
 
-     Use this API to create a quick custom order. Quick orders are the ones where we do not store the
+     **What it does:** Creates an international custom order and returns its Shiprocket `order_id`.
+
+    **When to use it:** Use it to push an international order. After a timeout, look the order up first
+    with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`).
+
+    **Cost and side effects:** Creates an order. It can also assign an AWB automatically, and an
+    assigned AWB is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). Sending the same `order_id` again on the same channel returns the existing order and
+    creates nothing new ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    Use this API to create a quick custom order. Quick orders are the ones where we do not store the
     product details in the master catalogue.
 
     You have to pass all the required params at the minimum to create a quick custom order. You can add

@@ -10,6 +10,7 @@ from ... import errors
 
 from ...models.create_channel_order_body import CreateChannelOrderBody
 from ...models.create_channel_order_response_200 import CreateChannelOrderResponse200
+from ...models.error import Error
 from ...models.error_create_channel_order_400 import ErrorCreateChannelOrder400
 from ...models.error_create_channel_order_422 import ErrorCreateChannelOrder422
 from typing import cast
@@ -42,7 +43,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422 | None:
     if response.status_code == 200:
         response_200 = CreateChannelOrderResponse200.from_dict(response.json())
 
@@ -64,13 +65,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,10 +92,24 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: CreateChannelOrderBody,
 
-) -> Response[CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]:
+) -> Response[CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]:
     """ Create Channel Specific Order
 
-     This API can be used to create a custom order, the same as the Custom order API, except that you
+     **What it does:** Creates an order under the channel you name in `channel_id`.
+
+    **When to use it:** Use it instead of [`createOrder`](/api/v1/ops/createOrder/) when the order must
+    belong to a specific channel; get the channel ids from [`listChannels`](/api/v1/ops/listChannels/).
+    Inventory Sync must be on.
+
+    **Cost and side effects:** Creates an order. No wallet charge is documented. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the order up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you send it again.
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    This API can be used to create a custom order, the same as the Custom order API, except that you
     have to specify and select a custom channel to create the order.
 
     The order created will be added under the specified channel. All the other parameters are the same.
@@ -112,7 +134,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]
+        Response[CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]
      """
 
 
@@ -132,10 +154,24 @@ def sync(
     client: AuthenticatedClient | Client,
     body: CreateChannelOrderBody,
 
-) -> CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422 | None:
+) -> CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422 | None:
     """ Create Channel Specific Order
 
-     This API can be used to create a custom order, the same as the Custom order API, except that you
+     **What it does:** Creates an order under the channel you name in `channel_id`.
+
+    **When to use it:** Use it instead of [`createOrder`](/api/v1/ops/createOrder/) when the order must
+    belong to a specific channel; get the channel ids from [`listChannels`](/api/v1/ops/listChannels/).
+    Inventory Sync must be on.
+
+    **Cost and side effects:** Creates an order. No wallet charge is documented. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the order up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you send it again.
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    This API can be used to create a custom order, the same as the Custom order API, except that you
     have to specify and select a custom channel to create the order.
 
     The order created will be added under the specified channel. All the other parameters are the same.
@@ -160,7 +196,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422
+        CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422
      """
 
 
@@ -175,10 +211,24 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: CreateChannelOrderBody,
 
-) -> Response[CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]:
+) -> Response[CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]:
     """ Create Channel Specific Order
 
-     This API can be used to create a custom order, the same as the Custom order API, except that you
+     **What it does:** Creates an order under the channel you name in `channel_id`.
+
+    **When to use it:** Use it instead of [`createOrder`](/api/v1/ops/createOrder/) when the order must
+    belong to a specific channel; get the channel ids from [`listChannels`](/api/v1/ops/listChannels/).
+    Inventory Sync must be on.
+
+    **Cost and side effects:** Creates an order. No wallet charge is documented. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the order up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you send it again.
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    This API can be used to create a custom order, the same as the Custom order API, except that you
     have to specify and select a custom channel to create the order.
 
     The order created will be added under the specified channel. All the other parameters are the same.
@@ -203,7 +253,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]
+        Response[CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422]
      """
 
 
@@ -223,10 +273,24 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: CreateChannelOrderBody,
 
-) -> CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422 | None:
+) -> CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422 | None:
     """ Create Channel Specific Order
 
-     This API can be used to create a custom order, the same as the Custom order API, except that you
+     **What it does:** Creates an order under the channel you name in `channel_id`.
+
+    **When to use it:** Use it instead of [`createOrder`](/api/v1/ops/createOrder/) when the order must
+    belong to a specific channel; get the channel ids from [`listChannels`](/api/v1/ops/listChannels/).
+    Inventory Sync must be on.
+
+    **Cost and side effects:** Creates an order. No wallet charge is documented. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the order up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you send it again.
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled
+    order stays on your account, and its `order_id` cannot be used for a new order.
+
+    This API can be used to create a custom order, the same as the Custom order API, except that you
     have to specify and select a custom channel to create the order.
 
     The order created will be added under the specified channel. All the other parameters are the same.
@@ -251,7 +315,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CreateChannelOrderResponse200 | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422
+        CreateChannelOrderResponse200 | Error | ErrorCreateChannelOrder400 | ErrorCreateChannelOrder422
      """
 
 

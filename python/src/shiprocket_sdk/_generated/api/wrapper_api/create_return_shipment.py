@@ -64,6 +64,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -87,7 +94,20 @@ def sync_detailed(
 ) -> Response[CreateReturnShipmentResponse200 | Error | ErrorValidation]:
     """ Return
 
-     Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
+     **What it does:** Creates a return order, assigns its AWB and schedules the reverse pickup in one
+    call.
+
+    **When to use it:** Use it when you want the whole return flow in one request. After a timeout,
+    check [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order, books the courier and charges the shipping cost
+    to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
     your Returns.
     The specifications are the same as the custom return order API, with a few exceptions.
 
@@ -128,7 +148,20 @@ def sync(
 ) -> CreateReturnShipmentResponse200 | Error | ErrorValidation | None:
     """ Return
 
-     Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
+     **What it does:** Creates a return order, assigns its AWB and schedules the reverse pickup in one
+    call.
+
+    **When to use it:** Use it when you want the whole return flow in one request. After a timeout,
+    check [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order, books the courier and charges the shipping cost
+    to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
     your Returns.
     The specifications are the same as the custom return order API, with a few exceptions.
 
@@ -164,7 +197,20 @@ async def asyncio_detailed(
 ) -> Response[CreateReturnShipmentResponse200 | Error | ErrorValidation]:
     """ Return
 
-     Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
+     **What it does:** Creates a return order, assigns its AWB and schedules the reverse pickup in one
+    call.
+
+    **When to use it:** Use it when you want the whole return flow in one request. After a timeout,
+    check [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order, books the courier and charges the shipping cost
+    to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
     your Returns.
     The specifications are the same as the custom return order API, with a few exceptions.
 
@@ -205,7 +251,20 @@ async def asyncio(
 ) -> CreateReturnShipmentResponse200 | Error | ErrorValidation | None:
     """ Return
 
-     Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
+     **What it does:** Creates a return order, assigns its AWB and schedules the reverse pickup in one
+    call.
+
+    **When to use it:** Use it when you want the whole return flow in one request. After a timeout,
+    check [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order, books the courier and charges the shipping cost
+    to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for
     your Returns.
     The specifications are the same as the custom return order API, with a few exceptions.
 

@@ -108,7 +108,18 @@ def sync_detailed(
 ) -> Response[CreateManifestResponse200 | Error | ErrorCreateManifest400]:
     """ Generate Manifest
 
-     Using this API, you can generate the manifest for your order.
+     **What it does:** Generates the manifest for shipments and returns its download URL.
+
+    **When to use it:** Use it after the AWB is assigned and the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest for the shipments. No wallet charge. Shipments that
+    fail the checks come back in `check_ids`. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Using this API, you can generate the manifest for your order.
     This API generates the manifest and displays the download URL of the same.
 
     **Note:**
@@ -146,7 +157,18 @@ def sync(
 ) -> CreateManifestResponse200 | Error | ErrorCreateManifest400 | None:
     """ Generate Manifest
 
-     Using this API, you can generate the manifest for your order.
+     **What it does:** Generates the manifest for shipments and returns its download URL.
+
+    **When to use it:** Use it after the AWB is assigned and the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest for the shipments. No wallet charge. Shipments that
+    fail the checks come back in `check_ids`. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Using this API, you can generate the manifest for your order.
     This API generates the manifest and displays the download URL of the same.
 
     **Note:**
@@ -179,7 +201,18 @@ async def asyncio_detailed(
 ) -> Response[CreateManifestResponse200 | Error | ErrorCreateManifest400]:
     """ Generate Manifest
 
-     Using this API, you can generate the manifest for your order.
+     **What it does:** Generates the manifest for shipments and returns its download URL.
+
+    **When to use it:** Use it after the AWB is assigned and the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest for the shipments. No wallet charge. Shipments that
+    fail the checks come back in `check_ids`. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Using this API, you can generate the manifest for your order.
     This API generates the manifest and displays the download URL of the same.
 
     **Note:**
@@ -217,7 +250,18 @@ async def asyncio(
 ) -> CreateManifestResponse200 | Error | ErrorCreateManifest400 | None:
     """ Generate Manifest
 
-     Using this API, you can generate the manifest for your order.
+     **What it does:** Generates the manifest for shipments and returns its download URL.
+
+    **When to use it:** Use it after the AWB is assigned and the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest for the shipments. No wallet charge. Shipments that
+    fail the checks come back in `check_ids`. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Using this API, you can generate the manifest for your order.
     This API generates the manifest and displays the download URL of the same.
 
     **Note:**

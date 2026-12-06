@@ -42,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str | None:
     if response.status_code == 200:
         response_200 = UpdateBlockedPincodesResponse200.from_dict(response.json())
 
@@ -61,6 +61,10 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         response_401 = response.text
         return response_401
 
+    if response.status_code == 429:
+        response_429 = cast(Any, None)
+        return response_429
+
     if response.status_code == 500:
         response_500 = ErrorUpdateBlockedPincodes500.from_dict(response.json())
 
@@ -74,7 +78,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -88,10 +92,20 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: UpdateBlockedPincodesBody,
 
-) -> Response[ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]:
+) -> Response[Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]:
     """ Block or unblock pincodes
 
-     Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
+     **What it does:** Blocks or unblocks delivery to the pincodes you send.
+
+    **When to use it:** Use it to stop, or resume, deliveries to specific pincodes. See the current list
+    with [`listBlockedPincodes`](/api/v1/ops/listBlockedPincodes/).
+
+    **Cost and side effects:** Changes which pincodes couriers deliver to for your account. No wallet
+    charge. Both actions can be repeated safely.
+
+    **How to undo:** Send the same pincodes with the other action (`block` or `unblock`).
+
+    Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
     invalid or duplicate entries are recorded in your Activity Logs as a downloadable CSV instead of
     failing the whole request. `unblock` is all-or-nothing: the first invalid pincode rejects the call.
     Both actions can be repeated safely for pincodes that are already blocked or already removed. The
@@ -105,7 +119,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]
+        Response[Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]
      """
 
 
@@ -125,10 +139,20 @@ def sync(
     client: AuthenticatedClient | Client,
     body: UpdateBlockedPincodesBody,
 
-) -> ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str | None:
+) -> Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str | None:
     """ Block or unblock pincodes
 
-     Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
+     **What it does:** Blocks or unblocks delivery to the pincodes you send.
+
+    **When to use it:** Use it to stop, or resume, deliveries to specific pincodes. See the current list
+    with [`listBlockedPincodes`](/api/v1/ops/listBlockedPincodes/).
+
+    **Cost and side effects:** Changes which pincodes couriers deliver to for your account. No wallet
+    charge. Both actions can be repeated safely.
+
+    **How to undo:** Send the same pincodes with the other action (`block` or `unblock`).
+
+    Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
     invalid or duplicate entries are recorded in your Activity Logs as a downloadable CSV instead of
     failing the whole request. `unblock` is all-or-nothing: the first invalid pincode rejects the call.
     Both actions can be repeated safely for pincodes that are already blocked or already removed. The
@@ -142,7 +166,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str
+        Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str
      """
 
 
@@ -157,10 +181,20 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: UpdateBlockedPincodesBody,
 
-) -> Response[ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]:
+) -> Response[Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]:
     """ Block or unblock pincodes
 
-     Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
+     **What it does:** Blocks or unblocks delivery to the pincodes you send.
+
+    **When to use it:** Use it to stop, or resume, deliveries to specific pincodes. See the current list
+    with [`listBlockedPincodes`](/api/v1/ops/listBlockedPincodes/).
+
+    **Cost and side effects:** Changes which pincodes couriers deliver to for your account. No wallet
+    charge. Both actions can be repeated safely.
+
+    **How to undo:** Send the same pincodes with the other action (`block` or `unblock`).
+
+    Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
     invalid or duplicate entries are recorded in your Activity Logs as a downloadable CSV instead of
     failing the whole request. `unblock` is all-or-nothing: the first invalid pincode rejects the call.
     Both actions can be repeated safely for pincodes that are already blocked or already removed. The
@@ -174,7 +208,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]
+        Response[Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str]
      """
 
 
@@ -194,10 +228,20 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: UpdateBlockedPincodesBody,
 
-) -> ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str | None:
+) -> Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str | None:
     """ Block or unblock pincodes
 
-     Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
+     **What it does:** Blocks or unblocks delivery to the pincodes you send.
+
+    **When to use it:** Use it to stop, or resume, deliveries to specific pincodes. See the current list
+    with [`listBlockedPincodes`](/api/v1/ops/listBlockedPincodes/).
+
+    **Cost and side effects:** Changes which pincodes couriers deliver to for your account. No wallet
+    charge. Both actions can be repeated safely.
+
+    **How to undo:** Send the same pincodes with the other action (`block` or `unblock`).
+
+    Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode;
     invalid or duplicate entries are recorded in your Activity Logs as a downloadable CSV instead of
     failing the whole request. `unblock` is all-or-nothing: the first invalid pincode rejects the call.
     Both actions can be repeated safely for pincodes that are already blocked or already removed. The
@@ -211,7 +255,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str
+        Any | ErrorUpdateBlockedPincodes400 | ErrorUpdateBlockedPincodes500 | UpdateBlockedPincodesResponse200 | str
      """
 
 

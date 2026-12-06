@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AddInternationalBankDetailsData, AddInternationalBankDetailsErrors, AddInternationalBankDetailsResponses, AddOrderInventoryData, AddOrderInventoryResponses, AddPickupLocationData, AddPickupLocationErrors, AddPickupLocationResponses, AssignAwbData, AssignAwbErrors, AssignAwbResponses, AssignInternationalAwbData, AssignInternationalAwbErrors, AssignInternationalAwbResponses, CancelOrdersData, CancelOrdersErrors, CancelOrdersResponses, CancelShipmentsData, CancelShipmentsErrors, CancelShipmentsResponses, CheckInternationalServiceabilityData, CheckInternationalServiceabilityErrors, CheckInternationalServiceabilityResponses, CheckServiceabilityData, CheckServiceabilityErrors, CheckServiceabilityResponses, ConvertToQcProductData, ConvertToQcProductErrors, ConvertToQcProductResponses, CreateChannelOrderData, CreateChannelOrderErrors, CreateChannelOrderResponses, CreateCustomChannelData, CreateCustomChannelErrors, CreateCustomChannelResponses, CreateExchangeOrderData, CreateExchangeOrderErrors, CreateExchangeOrderResponses, CreateForwardShipmentData, CreateForwardShipmentErrors, CreateForwardShipmentResponses, CreateInternationalOrderData, CreateInternationalOrderErrors, CreateInternationalOrderResponses, CreateInternationalShipmentData, CreateInternationalShipmentErrors, CreateInternationalShipmentResponses, CreateManifestData, CreateManifestErrors, CreateManifestResponses, CreateOrderData, CreateOrderErrors, CreateOrderResponses, CreateProductData, CreateProductErrors, CreateProductResponses, CreateReturnOrderData, CreateReturnOrderErrors, CreateReturnOrderResponses, CreateReturnShipmentData, CreateReturnShipmentErrors, CreateReturnShipmentResponses, ExportMappedListingsData, ExportMappedListingsResponses, ExportOrdersData, ExportOrdersResponses, ExportUnmappedListingsData, ExportUnmappedListingsResponses, GenerateAuthTokenData, GenerateAuthTokenErrors, GenerateAuthTokenResponses, GenerateInternationalManifestData, GenerateInternationalManifestErrors, GenerateInternationalManifestResponses, GenerateInvoiceData, GenerateInvoiceErrors, GenerateInvoiceResponses, GenerateLabelData, GenerateLabelErrors, GenerateLabelInvoiceData, GenerateLabelInvoiceErrors, GenerateLabelInvoiceResponses, GenerateLabelResponses, GetAccountStatementData, GetAccountStatementErrors, GetAccountStatementResponses, GetImportResultsData, GetImportResultsErrors, GetImportResultsResponses, GetListingImportSampleData, GetListingImportSampleErrors, GetListingImportSampleResponses, GetNdrShipmentData, GetNdrShipmentErrors, GetNdrShipmentResponses, GetOrderData, GetOrderErrors, GetOrderResponses, GetPostcodeDetailsData, GetPostcodeDetailsErrors, GetPostcodeDetailsResponses, GetProductData, GetProductErrors, GetProductImportSampleData, GetProductImportSampleResponses, GetProductResponses, GetShipmentData, GetShipmentResponses, GetWalletBalanceData, GetWalletBalanceErrors, GetWalletBalanceResponses, ImportListingMappingsData, ImportListingMappingsErrors, ImportListingMappingsResponses, ImportOrdersData, ImportOrdersErrors, ImportOrdersResponses, ImportProductsData, ImportProductsErrors, ImportProductsResponses, ListBillingDiscrepanciesData, ListBillingDiscrepanciesErrors, ListBillingDiscrepanciesResponses, ListBlockedPincodesData, ListBlockedPincodesErrors, ListBlockedPincodesResponses, ListChannelListingsData, ListChannelListingsErrors, ListChannelListingsResponses, ListChannelsData, ListChannelsErrors, ListChannelsResponses, ListCountriesData, ListCountriesErrors, ListCountriesResponses, ListCountryZonesData, ListCountryZonesErrors, ListCountryZonesResponses, ListCouriersData, ListCouriersErrors, ListCouriersResponses, ListInventoryData, ListInventoryErrors, ListInventoryResponses, ListNdrShipmentsData, ListNdrShipmentsErrors, ListNdrShipmentsResponses, ListOrdersData, ListOrdersErrors, ListOrdersResponses, ListPickupLocationsData, ListPickupLocationsErrors, ListPickupLocationsResponses, ListProductsData, ListProductsErrors, ListProductsResponses, ListReturnOrdersData, ListReturnOrdersErrors, ListReturnOrdersResponses, ListShipmentsData, ListShipmentsErrors, ListShipmentsResponses, MapChannelProductData, MapChannelProductErrors, MapChannelProductResponses, MapOrderProductsData, MapOrderProductsErrors, MapOrderProductsResponses, PrintManifestData, PrintManifestErrors, PrintManifestResponses, RequestPickupData, RequestPickupErrors, RequestPickupResponses, RevokeAuthTokenData, RevokeAuthTokenErrors, RevokeAuthTokenResponses, SubmitInternationalKycData, SubmitInternationalKycErrors, SubmitInternationalKycResponses, SubmitNdrActionData, SubmitNdrActionErrors, SubmitNdrActionResponses, TrackAwbData, TrackAwbErrors, TrackAwbResponses, TrackAwbsData, TrackAwbsErrors, TrackAwbsResponses, TrackInternationalOrdersData, TrackInternationalOrdersErrors, TrackInternationalOrdersResponses, TrackOrderData, TrackOrderErrors, TrackOrderResponses, TrackShipmentData, TrackShipmentErrors, TrackShipmentResponses, UpdateBlockedPincodesData, UpdateBlockedPincodesErrors, UpdateBlockedPincodesResponses, UpdateDeliveryAddressData, UpdateDeliveryAddressErrors, UpdateDeliveryAddressResponses, UpdateInternationalOrderData, UpdateInternationalOrderErrors, UpdateInternationalOrderResponses, UpdateInventoryData, UpdateInventoryErrors, UpdateInventoryResponses, UpdateOrderData, UpdateOrderErrors, UpdateOrderPickupLocationData, UpdateOrderPickupLocationErrors, UpdateOrderPickupLocationResponses, UpdateOrderResponses, UpdateReturnOrderData, UpdateReturnOrderErrors, UpdateReturnOrderResponses } from './types.gen';
+import type { AddInternationalBankDetailsData, AddInternationalBankDetailsErrors, AddInternationalBankDetailsResponses, AddOrderInventoryData, AddOrderInventoryErrors, AddOrderInventoryResponses, AddPickupLocationData, AddPickupLocationErrors, AddPickupLocationResponses, AssignAwbData, AssignAwbErrors, AssignAwbResponses, AssignInternationalAwbData, AssignInternationalAwbErrors, AssignInternationalAwbResponses, CancelOrdersData, CancelOrdersErrors, CancelOrdersResponses, CancelShipmentsData, CancelShipmentsErrors, CancelShipmentsResponses, CheckInternationalServiceabilityData, CheckInternationalServiceabilityErrors, CheckInternationalServiceabilityResponses, CheckServiceabilityData, CheckServiceabilityErrors, CheckServiceabilityResponses, ConvertToQcProductData, ConvertToQcProductErrors, ConvertToQcProductResponses, CreateChannelOrderData, CreateChannelOrderErrors, CreateChannelOrderResponses, CreateCustomChannelData, CreateCustomChannelErrors, CreateCustomChannelResponses, CreateExchangeOrderData, CreateExchangeOrderErrors, CreateExchangeOrderResponses, CreateForwardShipmentData, CreateForwardShipmentErrors, CreateForwardShipmentResponses, CreateInternationalOrderData, CreateInternationalOrderErrors, CreateInternationalOrderResponses, CreateInternationalShipmentData, CreateInternationalShipmentErrors, CreateInternationalShipmentResponses, CreateManifestData, CreateManifestErrors, CreateManifestResponses, CreateOrderData, CreateOrderErrors, CreateOrderResponses, CreateProductData, CreateProductErrors, CreateProductResponses, CreateReturnOrderData, CreateReturnOrderErrors, CreateReturnOrderResponses, CreateReturnShipmentData, CreateReturnShipmentErrors, CreateReturnShipmentResponses, ExportMappedListingsData, ExportMappedListingsErrors, ExportMappedListingsResponses, ExportOrdersData, ExportOrdersErrors, ExportOrdersResponses, ExportUnmappedListingsData, ExportUnmappedListingsErrors, ExportUnmappedListingsResponses, GenerateAuthTokenData, GenerateAuthTokenErrors, GenerateAuthTokenResponses, GenerateInternationalManifestData, GenerateInternationalManifestErrors, GenerateInternationalManifestResponses, GenerateInvoiceData, GenerateInvoiceErrors, GenerateInvoiceResponses, GenerateLabelData, GenerateLabelErrors, GenerateLabelInvoiceData, GenerateLabelInvoiceErrors, GenerateLabelInvoiceResponses, GenerateLabelResponses, GetAccountStatementData, GetAccountStatementErrors, GetAccountStatementResponses, GetImportResultsData, GetImportResultsErrors, GetImportResultsResponses, GetListingImportSampleData, GetListingImportSampleErrors, GetListingImportSampleResponses, GetNdrShipmentData, GetNdrShipmentErrors, GetNdrShipmentResponses, GetOrderData, GetOrderErrors, GetOrderResponses, GetPostcodeDetailsData, GetPostcodeDetailsErrors, GetPostcodeDetailsResponses, GetProductData, GetProductErrors, GetProductImportSampleData, GetProductImportSampleErrors, GetProductImportSampleResponses, GetProductResponses, GetShipmentData, GetShipmentErrors, GetShipmentResponses, GetWalletBalanceData, GetWalletBalanceErrors, GetWalletBalanceResponses, ImportListingMappingsData, ImportListingMappingsErrors, ImportListingMappingsResponses, ImportOrdersData, ImportOrdersErrors, ImportOrdersResponses, ImportProductsData, ImportProductsErrors, ImportProductsResponses, ListBillingDiscrepanciesData, ListBillingDiscrepanciesErrors, ListBillingDiscrepanciesResponses, ListBlockedPincodesData, ListBlockedPincodesErrors, ListBlockedPincodesResponses, ListChannelListingsData, ListChannelListingsErrors, ListChannelListingsResponses, ListChannelsData, ListChannelsErrors, ListChannelsResponses, ListCountriesData, ListCountriesErrors, ListCountriesResponses, ListCountryZonesData, ListCountryZonesErrors, ListCountryZonesResponses, ListCouriersData, ListCouriersErrors, ListCouriersResponses, ListInventoryData, ListInventoryErrors, ListInventoryResponses, ListNdrShipmentsData, ListNdrShipmentsErrors, ListNdrShipmentsResponses, ListOrdersData, ListOrdersErrors, ListOrdersResponses, ListPickupLocationsData, ListPickupLocationsErrors, ListPickupLocationsResponses, ListProductsData, ListProductsErrors, ListProductsResponses, ListReturnOrdersData, ListReturnOrdersErrors, ListReturnOrdersResponses, ListShipmentsData, ListShipmentsErrors, ListShipmentsResponses, MapChannelProductData, MapChannelProductErrors, MapChannelProductResponses, MapOrderProductsData, MapOrderProductsErrors, MapOrderProductsResponses, PrintManifestData, PrintManifestErrors, PrintManifestResponses, RequestPickupData, RequestPickupErrors, RequestPickupResponses, RevokeAuthTokenData, RevokeAuthTokenErrors, RevokeAuthTokenResponses, SubmitInternationalKycData, SubmitInternationalKycErrors, SubmitInternationalKycResponses, SubmitNdrActionData, SubmitNdrActionErrors, SubmitNdrActionResponses, TrackAwbData, TrackAwbErrors, TrackAwbResponses, TrackAwbsData, TrackAwbsErrors, TrackAwbsResponses, TrackInternationalOrdersData, TrackInternationalOrdersErrors, TrackInternationalOrdersResponses, TrackOrderData, TrackOrderErrors, TrackOrderResponses, TrackShipmentData, TrackShipmentErrors, TrackShipmentResponses, UpdateBlockedPincodesData, UpdateBlockedPincodesErrors, UpdateBlockedPincodesResponses, UpdateDeliveryAddressData, UpdateDeliveryAddressErrors, UpdateDeliveryAddressResponses, UpdateInternationalOrderData, UpdateInternationalOrderErrors, UpdateInternationalOrderResponses, UpdateInventoryData, UpdateInventoryErrors, UpdateInventoryResponses, UpdateOrderData, UpdateOrderErrors, UpdateOrderPickupLocationData, UpdateOrderPickupLocationErrors, UpdateOrderPickupLocationResponses, UpdateOrderResponses, UpdateReturnOrderData, UpdateReturnOrderErrors, UpdateReturnOrderResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -21,6 +21,14 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 /**
  * Generate Token
  *
+ * **What it does:** Signs in an API user and returns the bearer token every other request needs.
+ *
+ * **When to use it:** Call it at the start of a session and again when a request answers `401`; reuse the token in between.
+ *
+ * **Cost and side effects:** No wallet charge. It creates no order, shipment or courier booking.
+ *
+ * **How to undo:** Nothing to undo. To invalidate the token, call [`revokeAuthToken`](/api/v1/ops/revokeAuthToken/).
+ *
  * Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on every other request as `Authorization: Bearer <token>`; it is the token the try-it panel on this portal uses after you sign in. Cache the token and refresh it when the API answers 401 rather than signing in on every request. Use an API user, created under **Settings › API › Configure** in your Shiprocket account.
  */
 export const generateAuthToken = <ThrowOnError extends boolean = false>(options: Options<GenerateAuthTokenData, ThrowOnError>): RequestResult<GenerateAuthTokenResponses, GenerateAuthTokenErrors, ThrowOnError> => (options.client ?? client).post<GenerateAuthTokenResponses, GenerateAuthTokenErrors, ThrowOnError>({
@@ -35,6 +43,14 @@ export const generateAuthToken = <ThrowOnError extends boolean = false>(options:
 /**
  * Token Logout
  *
+ * **What it does:** Invalidates the API token sent with the request.
+ *
+ * **When to use it:** Call it when you retire an integration or rotate credentials.
+ *
+ * **Cost and side effects:** No wallet charge. Requests that use the same token are rejected afterwards.
+ *
+ * **How to undo:** Sign in again with [`generateAuthToken`](/api/v1/ops/generateAuthToken/) to get a new token.
+ *
  * Invalidates the current API token. Call it when an integration is decommissioned or when you rotate credentials; subsequent requests with the same token are rejected until you sign in again with `POST /auth/login`.
  */
 export const revokeAuthToken = <ThrowOnError extends boolean = false>(options?: Options<RevokeAuthTokenData, ThrowOnError>): RequestResult<RevokeAuthTokenResponses, RevokeAuthTokenErrors, ThrowOnError> => (options?.client ?? client).post<RevokeAuthTokenResponses, RevokeAuthTokenErrors, ThrowOnError>({
@@ -45,6 +61,14 @@ export const revokeAuthToken = <ThrowOnError extends boolean = false>(options?: 
 
 /**
  * Create Custom Order
+ *
+ * **What it does:** Creates a custom order on your account and returns its Shiprocket `order_id` and `shipment_id`.
+ *
+ * **When to use it:** Use it to push a new order into Shiprocket. After a timeout, look the order up first with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`).
+ *
+ * **Cost and side effects:** Creates an order. It can also assign an AWB automatically (the response then carries `awb_code`), and an assigned AWB is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). Sending the same `order_id` again on the same channel returns the existing order and creates nothing new ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled order stays on your account, and its `order_id` cannot be used for a new order.
  *
  * Use this API to create a quick custom order. Quick orders are the ones where we do not store the product details in the master catalogue.
  *
@@ -78,6 +102,14 @@ export const createOrder = <ThrowOnError extends boolean = false>(options: Optio
 /**
  * Create Channel Specific Order
  *
+ * **What it does:** Creates an order under the channel you name in `channel_id`.
+ *
+ * **When to use it:** Use it instead of [`createOrder`](/api/v1/ops/createOrder/) when the order must belong to a specific channel; get the channel ids from [`listChannels`](/api/v1/ops/listChannels/). Inventory Sync must be on.
+ *
+ * **Cost and side effects:** Creates an order. No wallet charge is documented. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)). Look the order up with [`listOrders`](/api/v1/ops/listOrders/) before you send it again.
+ *
+ * **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled order stays on your account, and its `order_id` cannot be used for a new order.
+ *
  * This API can be used to create a custom order, the same as the Custom order API, except that you have to specify and select a custom channel to create the order.
  *
  * The order created will be added under the specified channel. All the other parameters are the same.
@@ -105,13 +137,20 @@ export const createChannelOrder = <ThrowOnError extends boolean = false>(options
 /**
  * Change/Update Pickup Location of Created Orders
  *
+ * **What it does:** Moves one or more existing orders to another pickup location already saved on your account.
+ *
+ * **When to use it:** Use it when orders carry the wrong pickup location; get the location names from [`listPickupLocations`](/api/v1/ops/listPickupLocations/).
+ *
+ * **Cost and side effects:** Changes existing orders. No wallet charge.
+ *
+ * **How to undo:** Send the request again with the previous pickup location.
+ *
  * Using this API, you can modify the pickup location of an already created order. Multiple order ids can be passed to update their pickup location together.
  *
  * **Note:**
  * - Pickup location can only be changed/updated to an already existing pickup location in your account.
  * - The 'order_id' to be passed is the Shiprocket order_id received at the time of order creation.
  * - Multiple order ids can be passed as an array, separated by commas. eg: ["141414,142424,143434"]
- *
  */
 export const updateOrderPickupLocation = <ThrowOnError extends boolean = false>(options: Options<UpdateOrderPickupLocationData, ThrowOnError>): RequestResult<UpdateOrderPickupLocationResponses, UpdateOrderPickupLocationErrors, ThrowOnError> => (options.client ?? client).patch<UpdateOrderPickupLocationResponses, UpdateOrderPickupLocationErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -125,6 +164,14 @@ export const updateOrderPickupLocation = <ThrowOnError extends boolean = false>(
 
 /**
  * Update Customer Delivery Address
+ *
+ * **What it does:** Updates the buyer's name and delivery address on an existing order.
+ *
+ * **When to use it:** Use it to correct a delivery address before pickup. Read the order with [`getOrder`](/api/v1/ops/getOrder/) first: its status decides which fields are accepted.
+ *
+ * **Cost and side effects:** Changes the order and, when it has one, its shipment. No wallet charge; the AWB and courier stay as they are.
+ *
+ * **How to undo:** Send the request again with the previous values.
  *
  * You can update the customer's name and delivery address through this API by passing the Shiprocket order id and the necessary customer details.
  *
@@ -141,7 +188,6 @@ export const updateOrderPickupLocation = <ThrowOnError extends boolean = false>(
  * **After AWB assignment** (READY TO SHIP, PICKUP QUEUE, PICKUP ERROR) the address can still be changed until pickup: the AWB and courier stay as they are, the new address is written to the order and the shipment, and no courier or serviceability re-check is made. Some accounts are exempt from the key restriction in the second row; for them every field is accepted in these statuses and saved with only the address-line checks (for example a missing phone keeps the old phone, and a 5-digit phone or a pincode such as `1` is stored as sent).
  *
  * After the field checks a few more checks answer `400`: Address 1 and Address 2 together over 190 characters, a phone made of one repeated digit (for example `11` or `9999999999`), a COD order moved outside India, an empty country, a missing state for countries that need one, a zero-value international prepaid order, and a name or address that is not UTF-8 or not English.
- *
  */
 export const updateDeliveryAddress = <ThrowOnError extends boolean = false>(options: Options<UpdateDeliveryAddressData, ThrowOnError>): RequestResult<UpdateDeliveryAddressResponses, UpdateDeliveryAddressErrors, ThrowOnError> => (options.client ?? client).post<UpdateDeliveryAddressResponses, UpdateDeliveryAddressErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -155,6 +201,14 @@ export const updateDeliveryAddress = <ThrowOnError extends boolean = false>(opti
 
 /**
  * Update Order
+ *
+ * **What it does:** Changes the items of an existing order: quantities, tax, discount, added or removed products, or the document flag.
+ *
+ * **When to use it:** Use it before an AWB is assigned (before Ready to Ship). Read the current order with [`getOrder`](/api/v1/ops/getOrder/) first.
+ *
+ * **Cost and side effects:** Changes the order. No wallet charge.
+ *
+ * **How to undo:** Send the request again with the previous values.
  *
  * Use this API to update your orders. You have to pass all the required params at the minimum to create a quick custom order. You can add additional parameters as per your preference.
  *
@@ -173,6 +227,16 @@ export const updateOrder = <ThrowOnError extends boolean = false>(options: Optio
 /**
  * Cancel an Order
  *
+ * **What it does:** Cancels one or more orders by Shiprocket order id.
+ *
+ * **When to use it:** Use it when an order will not ship. If you are not sure it went through, check the order with [`getOrder`](/api/v1/ops/getOrder/).
+ *
+ * **Cost and side effects:** Cancels the order. After the AWB is assigned it also asks the courier to cancel the shipment, and the order shows Cancellation Requested until the courier confirms. No wallet charge. An order that is already cancelled is acknowledged again with `is_duplicate_request: 1` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API. A cancelled order stays on your account, and its `order_id` cannot be used for a new order.
+ *
+ * **Cancellation and refunds:** Before an AWB is assigned nothing has been charged, so nothing is credited. After the AWB is assigned and before pickup, the charge applied to the AWB is credited to your wallet once the cancellation is final; the response states that the amount "will be added back automatically to your wallet in 3-4 working days subject to confirmation from the courier". Once the shipment is picked up the call answers `400` (`Cannot cancel order when shipment status is …`) and the order cannot be cancelled ([Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-refunds)).
+ *
  * Use this API to cancel a created order. Multiple order_ids can be passed together as an array to cancel them simultaneously; one id is cancelled at once, several are cancelled in the background, at most the first 500 per call.
  */
 export const cancelOrders = <ThrowOnError extends boolean = false>(options: Options<CancelOrdersData, ThrowOnError>): RequestResult<CancelOrdersResponses, CancelOrdersErrors, ThrowOnError> => (options.client ?? client).post<CancelOrdersResponses, CancelOrdersErrors, ThrowOnError>({
@@ -188,15 +252,22 @@ export const cancelOrders = <ThrowOnError extends boolean = false>(options: Opti
 /**
  * Add Inventory for Ordered Product
  *
+ * **What it does:** Adds inventory for an ordered product that is out of stock or low on quantity.
+ *
+ * **When to use it:** Use it when an order is held for stock. Inventory sync must be on; read the order with [`getOrder`](/api/v1/ops/getOrder/) first.
+ *
+ * **Cost and side effects:** Changes the product's inventory on your account. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Use this API to add inventory for ordered products that are out of stock or low on quantity. You have to pass the order id and order product id. You can also specify the number of items.
  *
  * **Notes:**
  * - Inventory sync of your account must be turned on to use this API.
  * - The order_id to be passed is the shiprocket order id.
  * If you don't know the product id, Use the 'Get Product Details' API to get details about all the existing products.
- *
  */
-export const addOrderInventory = <ThrowOnError extends boolean = false>(options: Options<AddOrderInventoryData, ThrowOnError>): RequestResult<AddOrderInventoryResponses, unknown, ThrowOnError> => (options.client ?? client).patch<AddOrderInventoryResponses, unknown, ThrowOnError>({
+export const addOrderInventory = <ThrowOnError extends boolean = false>(options: Options<AddOrderInventoryData, ThrowOnError>): RequestResult<AddOrderInventoryResponses, AddOrderInventoryErrors, ThrowOnError> => (options.client ?? client).patch<AddOrderInventoryResponses, AddOrderInventoryErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/orders/fulfill',
     ...options,
@@ -209,12 +280,19 @@ export const addOrderInventory = <ThrowOnError extends boolean = false>(options:
 /**
  * Map Unmapped Products
  *
+ * **What it does:** Maps unmapped inventory products.
+ *
+ * **When to use it:** Use it when products are still unmapped. Inventory sync must be on.
+ *
+ * **Cost and side effects:** Changes product mapping on your account. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * This API maps your unmapped inventory products.
  *
  * **Note:**
  * - Products must be unmapped to run this API successfully.
  * - Inventory sync must be turned on to use this API.
- *
  */
 export const mapOrderProducts = <ThrowOnError extends boolean = false>(options: Options<MapOrderProductsData, ThrowOnError>): RequestResult<MapOrderProductsResponses, MapOrderProductsErrors, ThrowOnError> => (options.client ?? client).patch<MapOrderProductsResponses, MapOrderProductsErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -228,6 +306,14 @@ export const mapOrderProducts = <ThrowOnError extends boolean = false>(options: 
 
 /**
  * Import Orders in Bulk
+ *
+ * **What it does:** Imports orders in bulk from a CSV file and adds them to your account.
+ *
+ * **When to use it:** Use it for bulk uploads. Check the result with [`getImportResults`](/api/v1/ops/getImportResults/).
+ *
+ * **Cost and side effects:** Creates one order per CSV row. No wallet charge is documented. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)). Look the orders up with [`listOrders`](/api/v1/ops/listOrders/) before you upload the same file again.
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The imported orders are automatically added to your panel.
  */
@@ -245,8 +331,17 @@ export const importOrders = <ThrowOnError extends boolean = false>(options: Opti
 /**
  * Generate AWB for Shipment
  *
- * This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique number that helps you track the shipment and get details about it.
+ * **What it does:** Assigns a courier and an AWB to a shipment.
  *
+ * **When to use it:** Use it after the order is created, with its `shipment_id`; to choose the courier, get a `courier_id` from [`checkServiceability`](/api/v1/ops/checkServiceability/). Read the shipment with [`getShipment`](/api/v1/ops/getShipment/) first and do not call it when `awb` is already set. To see what each courier will cost before you are charged, quote first with `checkServiceability` ([Quote before you buy](/guides/order-lifecycle/#quote-before-you-buy)).
+ *
+ * **Cost and side effects:** Books the courier and charges the shipment's freight to your wallet. A minimum wallet balance is needed: below it, no AWB is assigned and the `200` response carries `status_code: 350` ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). A second assignment charges the wallet again, so never retry blindly ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cancel the shipment with [`cancelShipments`](/api/v1/ops/cancelShipments/) before it is Out for Pickup.
+ *
+ * **Cancellation and refunds:** With `status: "reassign"`, the charge applied to the previous AWB is credited to your wallet at once and the charge for the new AWB is debited; the passbook shows the credit as "Awb Re-Assigned to …; Freight Charges Reversed" ([Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-refunds)).
+ *
+ * This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique number that helps you track the shipment and get details about it.
  */
 export const assignAwb = <ThrowOnError extends boolean = false>(options: Options<AssignAwbData, ThrowOnError>): RequestResult<AssignAwbResponses, AssignAwbErrors, ThrowOnError> => (options.client ?? client).post<AssignAwbResponses, AssignAwbErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -294,6 +389,14 @@ export const checkServiceability = <ThrowOnError extends boolean = false>(option
 /**
  * Request for Shipment Pickup
  *
+ * **What it does:** Asks the courier to pick up one or more shipments that already have an AWB.
+ *
+ * **When to use it:** Use it after [`assignAwb`](/api/v1/ops/assignAwb/) succeeds, then call [`createManifest`](/api/v1/ops/createManifest/).
+ *
+ * **Cost and side effects:** Books a real courier visit to your pickup address. No wallet charge is documented. A shipment already in the pickup queue is refused with `400` `Already in Pickup Queue.`, so a repeat cannot book a second pickup ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Use this API to create a pickup request for your order shipment. The API returns the pickup status along with the estimated pickup time.
  * You will have to call the 'Generate Manifest' API after the successful response of this API.
  *
@@ -315,6 +418,14 @@ export const requestPickup = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * Block or unblock pincodes
+ *
+ * **What it does:** Blocks or unblocks delivery to the pincodes you send.
+ *
+ * **When to use it:** Use it to stop, or resume, deliveries to specific pincodes. See the current list with [`listBlockedPincodes`](/api/v1/ops/listBlockedPincodes/).
+ *
+ * **Cost and side effects:** Changes which pincodes couriers deliver to for your account. No wallet charge. Both actions can be repeated safely.
+ *
+ * **How to undo:** Send the same pincodes with the other action (`block` or `unblock`).
  *
  * Adds pincodes to your delivery block list, or removes them. `block` saves every valid pincode; invalid or duplicate entries are recorded in your Activity Logs as a downloadable CSV instead of failing the whole request. `unblock` is all-or-nothing: the first invalid pincode rejects the call. Both actions can be repeated safely for pincodes that are already blocked or already removed. The request body is limited to 1 MiB.
  */
@@ -393,12 +504,20 @@ export const getOrder = <ThrowOnError extends boolean = false>(options: Options<
 /**
  * Export your orders
  *
+ * **What it does:** Builds a CSV of all orders on your account and emails the download link to the API user's email address.
+ *
+ * **When to use it:** Use it for a full export. To read orders inside your integration, use [`listOrders`](/api/v1/ops/listOrders/) instead.
+ *
+ * **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier bookings or money.
+ *
+ * **How to undo:** Nothing to undo: the call changes nothing on your account.
+ *
  * This API downloads and creates a CSV file of all the orders in your Shiprocket account and sends the download URL to the linked email account of the API user.
  *
  * The CSV file containing is accessible via this URL.
  * No parameters are required to access this API.
  */
-export const exportOrders = <ThrowOnError extends boolean = false>(options: Options<ExportOrdersData, ThrowOnError>): RequestResult<ExportOrdersResponses, unknown, ThrowOnError> => (options.client ?? client).post<ExportOrdersResponses, unknown, ThrowOnError>({
+export const exportOrders = <ThrowOnError extends boolean = false>(options: Options<ExportOrdersData, ThrowOnError>): RequestResult<ExportOrdersResponses, ExportOrdersErrors, ThrowOnError> => (options.client ?? client).post<ExportOrdersResponses, ExportOrdersErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/orders/export',
     ...options,
@@ -410,6 +529,14 @@ export const exportOrders = <ThrowOnError extends boolean = false>(options: Opti
 
 /**
  * Create a Return Order
+ *
+ * **What it does:** Creates a return order: a shipment from the buyer back to you.
+ *
+ * **When to use it:** Use it when a buyer returns an order, then assign the AWB with [`assignAwb`](/api/v1/ops/assignAwb/) and request pickup. After a timeout, check [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+ *
+ * **Cost and side effects:** Creates a return order. The call itself charges nothing; the AWB you assign next is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Use this API to create a new return order in your Shiprocket panel. Return orders are created in case the buyer refuses/rejects/returns a specific order.
  * The parameter specifications are the same as the custom order API, with a few exceptions.
@@ -477,6 +604,14 @@ export const createReturnOrder = <ThrowOnError extends boolean = false>(options:
 /**
  * Create Exchange Order
  *
+ * **What it does:** Creates an exchange order for a buyer who needs an item replaced.
+ *
+ * **When to use it:** Use it for a size mismatch, a wrong product or a defective product.
+ *
+ * **Cost and side effects:** Creates an exchange order. It can assign an AWB (the response then carries `awb_code`), and an assigned AWB is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in case the buyer needs to replace an item due to reasons such as size mismatch, wrong product received, or defective product. This API helps sellers seamlessly process exchange requests while ensuring the correct quality checks and logistics handling
  */
 export const createExchangeOrder = <ThrowOnError extends boolean = false>(options: Options<CreateExchangeOrderData, ThrowOnError>): RequestResult<CreateExchangeOrderResponses, CreateExchangeOrderErrors, ThrowOnError> => (options.client ?? client).post<CreateExchangeOrderResponses, CreateExchangeOrderErrors, ThrowOnError>({
@@ -491,6 +626,14 @@ export const createExchangeOrder = <ThrowOnError extends boolean = false>(option
 
 /**
  * Update Return Order
+ *
+ * **What it does:** Updates an existing return order; the fields you send depend on `action`.
+ *
+ * **When to use it:** Use it to correct a return order. Read it with [`listReturnOrders`](/api/v1/ops/listReturnOrders/) first.
+ *
+ * **Cost and side effects:** Changes the return order. No wallet charge. A failure can still answer `200`, with `success: false`.
+ *
+ * **How to undo:** Send the request again with the previous values.
  *
  * Use this API to update your return orders. Please specify the parameters based on the "action" key.
  */
@@ -536,7 +679,7 @@ export const listShipments = <ThrowOnError extends boolean = false>(options?: Op
  *
  * Returns the full detail record of one shipment on your account: the order and channel it belongs to, the courier and AWB, the invoice number, the pickup, delivery and return dates, the label and manifest links, and a `charges` block with the rate zone, the applied and charged weight and the amounts billed for the forward and RTO legs. A charge that has not been billed yet comes back as the string `N/A`. Pass the Shiprocket `shipment_id` — the value `GET /shipments` and the order APIs return, not your own order number. A shipment id that does not exist, or belongs to another account, answers with an empty body, so treat an empty response as “not found”.
  */
-export const getShipment = <ThrowOnError extends boolean = false>(options: Options<GetShipmentData, ThrowOnError>): RequestResult<GetShipmentResponses, unknown, ThrowOnError> => (options.client ?? client).get<GetShipmentResponses, unknown, ThrowOnError>({
+export const getShipment = <ThrowOnError extends boolean = false>(options: Options<GetShipmentData, ThrowOnError>): RequestResult<GetShipmentResponses, GetShipmentErrors, ThrowOnError> => (options.client ?? client).get<GetShipmentResponses, GetShipmentErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/shipments/{shipment_id}',
     ...options
@@ -544,6 +687,16 @@ export const getShipment = <ThrowOnError extends boolean = false>(options: Optio
 
 /**
  * Cancel a Shipment
+ *
+ * **What it does:** Cancels shipments by AWB, before they are Out for Pickup.
+ *
+ * **When to use it:** Use it when a shipment will not be sent. Read it with [`getShipment`](/api/v1/ops/getShipment/) first.
+ *
+ * **Cost and side effects:** Cancels the shipment with the courier and releases its AWB; the order goes back to New so you can assign a courier again. No wallet charge. The response may say only that cancellation is in progress, so read each shipment afterwards to confirm. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
+ * **Cancellation and refunds:** The charge applied to the AWB is credited to your wallet: at once when the shipment has only an AWB, otherwise when the courier confirms the cancellation (the response then says the cancellation is in progress). Shipments already picked up, and AWBs that already received a freight refund, are not cancelled (`AWB cannot be cancelled`) ([Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-refunds)).
  *
  * Use this API to cancel a created shipment before the "Out for Pickup" state. Multiple AWBs can be passed together as an array to cancel them simultaneously.
  *
@@ -562,13 +715,20 @@ export const cancelShipments = <ThrowOnError extends boolean = false>(options: O
 /**
  * Generate Manifest
  *
+ * **What it does:** Generates the manifest for shipments and returns its download URL.
+ *
+ * **When to use it:** Use it after the AWB is assigned and the pickup is requested with [`requestPickup`](/api/v1/ops/requestPickup/).
+ *
+ * **Cost and side effects:** Creates a manifest for the shipments. No wallet charge. Shipments that fail the checks come back in `check_ids`. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Using this API, you can generate the manifest for your order.
  * This API generates the manifest and displays the download URL of the same.
  *
  * **Note:**
  * - Multiple ids can also be passed as an array for bulk generation of manifests.
  * - AWB must be assigned and pickup requested on the shipment id to generate manifest.
- *
  */
 export const createManifest = <ThrowOnError extends boolean = false>(options: Options<CreateManifestData, ThrowOnError>): RequestResult<CreateManifestResponses, CreateManifestErrors, ThrowOnError> => (options.client ?? client).post<CreateManifestResponses, CreateManifestErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -582,6 +742,14 @@ export const createManifest = <ThrowOnError extends boolean = false>(options: Op
 
 /**
  * Print Manifest
+ *
+ * **What it does:** Returns the URL of a manifest that was already generated, for the orders you send.
+ *
+ * **When to use it:** Use it after [`createManifest`](/api/v1/ops/createManifest/) to get the printable manifest.
+ *
+ * **Cost and side effects:** No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Use this API to print the generated manifest of orders at an individual level.
  *
@@ -602,13 +770,20 @@ export const printManifest = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Generate Label
  *
+ * **What it does:** Generates the shipping label PDF for shipments and returns its URL.
+ *
+ * **When to use it:** Use it after the AWB is assigned with [`assignAwb`](/api/v1/ops/assignAwb/).
+ *
+ * **Cost and side effects:** Creates the label. No wallet charge. A failure shows as `label_created: 0`. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Generate the label of order by passing the shipment id in the form of an array.
  * This API displays the URL of the generated label.
  *
  * **Note:**
  * - The AWB must be assigned to the shipment to generate the label.
  * - 'shipment_id' must be passed as an array.
- *
  */
 export const generateLabel = <ThrowOnError extends boolean = false>(options: Options<GenerateLabelData, ThrowOnError>): RequestResult<GenerateLabelResponses, GenerateLabelErrors, ThrowOnError> => (options.client ?? client).post<GenerateLabelResponses, GenerateLabelErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -622,6 +797,14 @@ export const generateLabel = <ThrowOnError extends boolean = false>(options: Opt
 
 /**
  * Generate Label + Invoice (Combined)
+ *
+ * **What it does:** Generates one PDF that holds the label and the invoice of every shipment you send.
+ *
+ * **When to use it:** Use it when you want both documents in one file, for 1 to 200 shipments.
+ *
+ * **Cost and side effects:** Creates the PDF. No wallet charge. A run that produced nothing still answers `200`, with `success_count` 0. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Generates one PDF that carries, for every shipment you send, the shipping label followed by that shipment's invoice on the next page, in the order you sent the ids. Send between 1 and 200 `shipment_ids`; repeated ids are counted once. The document is built while your request is open, so the answer carries the result rather than a job id: `file_url` is the combined PDF, `error_file_url` is a file listing the shipments that could not be produced, and `success_count` / `error_count` say how many of each there were. `completed` only tells you the run finished inside the request — a run that produced nothing still answers 200, with `success_count` 0 and an empty `file_url`, so read the counts before you use the file. Combined label and invoice is not available on reseller accounts: those requests are refused with 400.
  */
@@ -637,6 +820,14 @@ export const generateLabelInvoice = <ThrowOnError extends boolean = false>(optio
 
 /**
  * Generate Invoice
+ *
+ * **What it does:** Generates the invoice PDF for orders and returns its URL.
+ *
+ * **When to use it:** Use it when you need the invoice for one or more Shiprocket order ids.
+ *
+ * **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier bookings or money.
+ *
+ * **How to undo:** Nothing to undo: the call changes nothing on your account.
  *
  * Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
  *
@@ -658,6 +849,16 @@ export const generateInvoice = <ThrowOnError extends boolean = false>(options: O
 
 /**
  * Forward
+ *
+ * **What it does:** Creates an order, assigns the courier and AWB, requests pickup and generates the label and manifest in one call.
+ *
+ * **When to use it:** Use it when you want the whole forward flow in one request. Before you send it again, read the order with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`) and check whether `awb` is already set. To see what each courier will cost before you are charged, quote first with `checkServiceability` ([Quote before you buy](/guides/order-lifecycle/#quote-before-you-buy)).
+ *
+ * **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). A second request with the same `order_id` within 60 seconds is rejected (`status: 0`, parallel request). After that, a repeat does not create a second order, but it can assign a new AWB to the existing shipment, and the earlier AWB is not cancelled by that call ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is assigned, this also cancels the shipment with the courier.
+ *
+ * **Cancellation and refunds:** To cancel what this call created, use [`cancelOrders`](/api/v1/ops/cancelOrders/) or [`cancelShipments`](/api/v1/ops/cancelShipments/); what is credited back, and when, is described in [Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-refunds).
  *
  * Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment, and finally generating the label and the manifest for the same order.
  *
@@ -683,6 +884,14 @@ export const createForwardShipment = <ThrowOnError extends boolean = false>(opti
 
 /**
  * Return
+ *
+ * **What it does:** Creates a return order, assigns its AWB and schedules the reverse pickup in one call.
+ *
+ * **When to use it:** Use it when you want the whole return flow in one request. After a timeout, check [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+ *
+ * **Cost and side effects:** Creates a return order, books the courier and charges the shipping cost to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Use this API to perform multiple tasks like Create, AWB generation & scheduling reverse pickups for your Returns.
  * The specifications are the same as the custom return order API, with a few exceptions.
@@ -738,6 +947,14 @@ export const getNdrShipment = <ThrowOnError extends boolean = false>(options: Op
 /**
  * Action NDR
  *
+ * **What it does:** Acts on a shipment in NDR: re-attempt delivery, report a fake attempt, or return it to origin (RTO).
+ *
+ * **When to use it:** Use it after a failed delivery attempt. Read the NDR with [`getNdrShipment`](/api/v1/ops/getNdrShipment/) first.
+ *
+ * **Cost and side effects:** Sends the instruction to the courier. No wallet charge is documented. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
  */
 export const submitNdrAction = <ThrowOnError extends boolean = false>(options: Options<SubmitNdrActionData, ThrowOnError>): RequestResult<SubmitNdrActionResponses, SubmitNdrActionErrors, ThrowOnError> => (options.client ?? client).post<SubmitNdrActionResponses, SubmitNdrActionErrors, ThrowOnError>({
@@ -763,6 +980,8 @@ export const submitNdrAction = <ThrowOnError extends boolean = false>(options: O
  * |                 **EXAMPLE**                	|
  * |:------------------------------------------:	|
  * | https://apiv2.shiprocket.in/v1/external/courier/track/awb/788830567028 	|
+ *
+ * Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
  */
 export const trackAwb = <ThrowOnError extends boolean = false>(options: Options<TrackAwbData, ThrowOnError>): RequestResult<TrackAwbResponses, TrackAwbErrors, ThrowOnError> => (options.client ?? client).get<TrackAwbResponses, TrackAwbErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -773,6 +992,14 @@ export const trackAwb = <ThrowOnError extends boolean = false>(options: Options<
 /**
  * Get Tracking Data for Multiple AWBS
  *
+ * **What it does:** Returns tracking for up to 50 AWBs in one call.
+ *
+ * **When to use it:** Use it to check several shipments at once; for one AWB use [`trackAwb`](/api/v1/ops/trackAwb/).
+ *
+ * **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier bookings or money.
+ *
+ * **How to undo:** Nothing to undo: the call changes nothing on your account.
+ *
  * Get the tracking details of multiple shipments by entering their AWB codes together as an array.
  *
  * The response is displayed in JSON format.
@@ -780,6 +1007,8 @@ export const trackAwb = <ThrowOnError extends boolean = false>(options: Options<
  * **Notes:**
  * - Data must be passed as a string array.
  * - Maximum of 50 AWB codes is supported at a time.
+ *
+ * Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
  */
 export const trackAwbs = <ThrowOnError extends boolean = false>(options: Options<TrackAwbsData, ThrowOnError>): RequestResult<TrackAwbsResponses, TrackAwbsErrors, ThrowOnError> => (options.client ?? client).post<TrackAwbsResponses, TrackAwbsErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -804,6 +1033,8 @@ export const trackAwbs = <ThrowOnError extends boolean = false>(options: Options
  * |                 **EXAMPLE**                	|
  * |:------------------------------------------:	|
  * | https://apiv2.shiprocket.in/v1/external/courier/track/shipment/16104408 	|
+ *
+ * Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
  */
 export const trackShipment = <ThrowOnError extends boolean = false>(options: Options<TrackShipmentData, ThrowOnError>): RequestResult<TrackShipmentResponses, TrackShipmentErrors, ThrowOnError> => (options.client ?? client).get<TrackShipmentResponses, TrackShipmentErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -824,6 +1055,8 @@ export const trackShipment = <ThrowOnError extends boolean = false>(options: Opt
  * |                 **EXAMPLE**                	|
  * |:------------------------------------------:	|
  * | https://apiv2.shiprocket.in/v1/external/courier/track?order_id=123&channel_id=12345  |
+ *
+ * Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
  */
 export const trackOrder = <ThrowOnError extends boolean = false>(options: Options<TrackOrderData, ThrowOnError>): RequestResult<TrackOrderResponses, TrackOrderErrors, ThrowOnError> => (options.client ?? client).get<TrackOrderResponses, TrackOrderErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -846,6 +1079,14 @@ export const listPickupLocations = <ThrowOnError extends boolean = false>(option
 
 /**
  * Add a New Pickup Location
+ *
+ * **What it does:** Adds a pickup location to your account.
+ *
+ * **When to use it:** Use it when you ship from a new address. Check [`listPickupLocations`](/api/v1/ops/listPickupLocations/) first so you do not add it twice.
+ *
+ * **Cost and side effects:** Creates a pickup location. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * This API can be used to add a new pickup location to your account.
  * Pass the minimum required parameters to add the location.
@@ -875,6 +1116,14 @@ export const trackInternationalOrders = <ThrowOnError extends boolean = false>(o
 /**
  * International KYC
  *
+ * **What it does:** Submits your international KYC and returns your KYC status.
+ *
+ * **When to use it:** Use it to complete KYC for international shipping.
+ *
+ * **Cost and side effects:** Submits KYC details for your account. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Use this API for your international KYC. This API return your KYC status.
  * Please check the documentation for the documents for KYC.
  */
@@ -891,6 +1140,14 @@ export const submitInternationalKyc = <ThrowOnError extends boolean = false>(opt
 /**
  * Add Bank Details
  *
+ * **What it does:** Adds bank details to your international settings.
+ *
+ * **When to use it:** Use it to save the bank account for international shipping.
+ *
+ * **Cost and side effects:** Saves bank details on your account. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * This documentation provides information about the Bank Details API, which allows you to add bank details for international settings. The API endpoint, parameters, request sample data, success response and failed response are outlined below.
  */
 export const addInternationalBankDetails = <ThrowOnError extends boolean = false>(options: Options<AddInternationalBankDetailsData, ThrowOnError>): RequestResult<AddInternationalBankDetailsResponses, AddInternationalBankDetailsErrors, ThrowOnError> => (options.client ?? client).post<AddInternationalBankDetailsResponses, AddInternationalBankDetailsErrors, ThrowOnError>({
@@ -905,6 +1162,14 @@ export const addInternationalBankDetails = <ThrowOnError extends boolean = false
 
 /**
  * Create order
+ *
+ * **What it does:** Creates an international custom order and returns its Shiprocket `order_id`.
+ *
+ * **When to use it:** Use it to push an international order. After a timeout, look the order up first with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`).
+ *
+ * **Cost and side effects:** Creates an order. It can also assign an AWB automatically, and an assigned AWB is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). Sending the same `order_id` again on the same channel returns the existing order and creates nothing new ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). The cancelled order stays on your account, and its `order_id` cannot be used for a new order.
  *
  * Use this API to create a quick custom order. Quick orders are the ones where we do not store the product details in the master catalogue.
  *
@@ -935,6 +1200,14 @@ export const createInternationalOrder = <ThrowOnError extends boolean = false>(o
 /**
  * Update order
  *
+ * **What it does:** Changes the items of an existing international order: quantities, tax, discount, added or removed products.
+ *
+ * **When to use it:** Use it before an AWB is assigned (before Ready to Ship). Read the current order with [`getOrder`](/api/v1/ops/getOrder/) first.
+ *
+ * **Cost and side effects:** Changes the order. No wallet charge.
+ *
+ * **How to undo:** Send the request again with the previous values.
+ *
  * Use this API to update your orders. You have to pass all the required params at the minimum to create a quick custom order. You can add additional parameters as per your preference.
  *
  * You can update only the order_items details before assigning the AWB (before Ready to Ship status). You can only update these key-value pairs i.e increase/decrease the quantity, update tax/discount, add/remove product items. Some params specific to international order are.
@@ -951,6 +1224,14 @@ export const updateInternationalOrder = <ThrowOnError extends boolean = false>(o
 
 /**
  * International Wrapper API
+ *
+ * **What it does:** Creates an international order, assigns the AWB, requests pickup and generates the label and manifest in one call.
+ *
+ * **When to use it:** Use it when you want the whole international forward flow in one request. Before you send it again, look the order up with [`listOrders`](/api/v1/ops/listOrders/).
+ *
+ * **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is assigned, this also cancels the shipment with the courier.
  *
  * Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment, pickup generation generating the label and the manifest for the same order.
  *
@@ -984,6 +1265,14 @@ export const checkInternationalServiceability = <ThrowOnError extends boolean = 
 /**
  * AWB Assignment
  *
+ * **What it does:** Assigns a courier and an AWB to an international shipment.
+ *
+ * **When to use it:** Use it after the international order is created. Read the shipment with [`getShipment`](/api/v1/ops/getShipment/) first and do not call it when `awb` is already set.
+ *
+ * **Cost and side effects:** Books the courier and charges the shipping cost to your wallet. Below the minimum wallet balance no AWB is assigned (`status_code: 350`) ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). A shipment that already has an AWB is refused with `AWB is already assigned` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cancel the shipment with [`cancelShipments`](/api/v1/ops/cancelShipments/) before it is Out for Pickup.
+ *
  * This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique number that helps you track the shipment and get details about it.
  */
 export const assignInternationalAwb = <ThrowOnError extends boolean = false>(options: Options<AssignInternationalAwbData, ThrowOnError>): RequestResult<AssignInternationalAwbResponses, AssignInternationalAwbErrors, ThrowOnError> => (options.client ?? client).post<AssignInternationalAwbResponses, AssignInternationalAwbErrors, ThrowOnError>({
@@ -998,6 +1287,14 @@ export const assignInternationalAwb = <ThrowOnError extends boolean = false>(opt
 
 /**
  * Manifest Generation
+ *
+ * **What it does:** Generates the manifest for international shipments and returns its URL.
+ *
+ * **When to use it:** Use it after the pickup is requested with [`requestPickup`](/api/v1/ops/requestPickup/).
+ *
+ * **Cost and side effects:** Creates a manifest. No wallet charge. Shipments that are not ready come back in `check_ids`. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Use this API to generate the manifest for your international shipments. Pass the shipment ids in `shipment_id` as an array (a single id is also accepted); the response carries the manifest URL.
  *
@@ -1043,6 +1340,14 @@ export const listProducts = <ThrowOnError extends boolean = false>(options?: Opt
 /**
  * Add New Products
  *
+ * **What it does:** Adds a product to your catalogue.
+ *
+ * **When to use it:** Use it to add a new product; `sku` must be unique, so check [`listProducts`](/api/v1/ops/listProducts/) first.
+ *
+ * **Cost and side effects:** Creates a product. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Use this API to add a new product to your Shiprocket account.
  * Provide the required product details and any additional info to successfully add a new product to your product list.
  *
@@ -1087,6 +1392,14 @@ export const getProduct = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Convert to QC Product
  *
+ * **What it does:** Converts an existing product into a QC product.
+ *
+ * **When to use it:** Use it with the product `id` from [`listProducts`](/api/v1/ops/listProducts/) or [`getProduct`](/api/v1/ops/getProduct/).
+ *
+ * **Cost and side effects:** Changes the product. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Use this API to convert an existing product to a QC product. The {productID} will be the "id" from the "[Get All Products](/api/v1/#tag/products/GET/products)" or "[Get Specific Product Details](/api/v1/#tag/products/GET/products/show/{product_id})" API.
  */
 export const convertToQcProduct = <ThrowOnError extends boolean = false>(options: Options<ConvertToQcProductData, ThrowOnError>): RequestResult<ConvertToQcProductResponses, ConvertToQcProductErrors, ThrowOnError> => (options.client ?? client).post<ConvertToQcProductResponses, ConvertToQcProductErrors, ThrowOnError>({
@@ -1101,6 +1414,14 @@ export const convertToQcProduct = <ThrowOnError extends boolean = false>(options
 
 /**
  * Bulk Import Products
+ *
+ * **What it does:** Imports products in bulk from a CSV file and returns an import id.
+ *
+ * **When to use it:** Use it for bulk uploads. Get the CSV layout from [`getProductImportSample`](/api/v1/ops/getProductImportSample/) and the result from [`getImportResults`](/api/v1/ops/getImportResults/).
+ *
+ * **Cost and side effects:** Creates products. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Use this API to import your products in bulk from a .csv file.
  * No parameters are required. Choose the target file as required. You will receive an import id upon successful import operation.
@@ -1123,7 +1444,7 @@ export const importProducts = <ThrowOnError extends boolean = false>(options: Op
  *
  * No additional parameters are required.
  */
-export const getProductImportSample = <ThrowOnError extends boolean = false>(options?: Options<GetProductImportSampleData, ThrowOnError>): RequestResult<GetProductImportSampleResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetProductImportSampleResponses, unknown, ThrowOnError>({
+export const getProductImportSample = <ThrowOnError extends boolean = false>(options?: Options<GetProductImportSampleData, ThrowOnError>): RequestResult<GetProductImportSampleResponses, GetProductImportSampleErrors, ThrowOnError> => (options?.client ?? client).get<GetProductImportSampleResponses, GetProductImportSampleErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/products/sample',
     ...options
@@ -1145,6 +1466,14 @@ export const listChannelListings = <ThrowOnError extends boolean = false>(option
 /**
  * Map Channel Product
  *
+ * **What it does:** Maps a product in a channel catalogue to a product in your master catalogue.
+ *
+ * **When to use it:** Use it with a listing id from [`listChannelListings`](/api/v1/ops/listChannelListings/) and a product id from [`listProducts`](/api/v1/ops/listProducts/).
+ *
+ * **Cost and side effects:** Changes the catalogue mapping. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Use this API to map a product present in the channel catalogue to a product present in the master catalogue.
  *
  * Pass the product and listing id for the successful call of the API
@@ -1161,6 +1490,14 @@ export const mapChannelProduct = <ThrowOnError extends boolean = false>(options:
 
 /**
  * Import Catalog Mappings
+ *
+ * **What it does:** Imports channel-to-master catalogue mappings from a CSV file.
+ *
+ * **When to use it:** Use it for bulk mapping. Get the layout from [`getListingImportSample`](/api/v1/ops/getListingImportSample/) and the result from [`getImportResults`](/api/v1/ops/getImportResults/).
+ *
+ * **Cost and side effects:** Changes catalogue mappings. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
  *
  * Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
  *
@@ -1185,7 +1522,7 @@ export const importListingMappings = <ThrowOnError extends boolean = false>(opti
  * The downloaded CSV file URL is shared as the response.
  * No other body parameters are required.
  */
-export const exportMappedListings = <ThrowOnError extends boolean = false>(options?: Options<ExportMappedListingsData, ThrowOnError>): RequestResult<ExportMappedListingsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ExportMappedListingsResponses, unknown, ThrowOnError>({
+export const exportMappedListings = <ThrowOnError extends boolean = false>(options?: Options<ExportMappedListingsData, ThrowOnError>): RequestResult<ExportMappedListingsResponses, ExportMappedListingsErrors, ThrowOnError> => (options?.client ?? client).get<ExportMappedListingsResponses, ExportMappedListingsErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/listings/export/mapped',
     ...options
@@ -1199,7 +1536,7 @@ export const exportMappedListings = <ThrowOnError extends boolean = false>(optio
  * The list is downloaded into a CSV file, and the download URL is displayed as the response.
  * No other body parameters are required.
  */
-export const exportUnmappedListings = <ThrowOnError extends boolean = false>(options?: Options<ExportUnmappedListingsData, ThrowOnError>): RequestResult<ExportUnmappedListingsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ExportUnmappedListingsResponses, unknown, ThrowOnError>({
+export const exportUnmappedListings = <ThrowOnError extends boolean = false>(options?: Options<ExportUnmappedListingsData, ThrowOnError>): RequestResult<ExportUnmappedListingsResponses, ExportUnmappedListingsErrors, ThrowOnError> => (options?.client ?? client).get<ExportUnmappedListingsResponses, ExportUnmappedListingsErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/listings/export/unmapped',
     ...options
@@ -1234,6 +1571,14 @@ export const listChannels = <ThrowOnError extends boolean = false>(options?: Opt
 /**
  * Create a custom channel
  *
+ * **What it does:** Creates a custom channel on your account and returns its id.
+ *
+ * **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check [`listChannels`](/api/v1/ops/listChannels/) first.
+ *
+ * **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+ *
+ * **How to undo:** Cannot be undone through the API.
+ *
  * Creates a custom channel on your account and returns its id. The channel is always a custom (manual) channel: order, inventory and catalogue sync stay off, and you push orders to it yourself. `name` must be unique on your account and at most 12 characters. Send `order_status_mapper` as `true` to have order-status updates pushed to the channel, and `payment_status_mapper` as `true` for payment-status updates. Channel creation over the API is off by default — until it is enabled for your account every request answers 403 with a message pointing at your account manager or Tech Support. A name that is already taken, or a request that would take you past the channel limit of your plan, is refused before the channel is created.
  */
 export const createCustomChannel = <ThrowOnError extends boolean = false>(options: Options<CreateCustomChannelData, ThrowOnError>): RequestResult<CreateCustomChannelResponses, CreateCustomChannelErrors, ThrowOnError> => (options.client ?? client).post<CreateCustomChannelResponses, CreateCustomChannelErrors, ThrowOnError>({
@@ -1262,6 +1607,14 @@ export const listInventory = <ThrowOnError extends boolean = false>(options?: Op
 
 /**
  * Update Your Inventory
+ *
+ * **What it does:** Changes the inventory quantity of one product.
+ *
+ * **When to use it:** Use it to keep stock in step with your own system. Get the `product_id` from [`listInventory`](/api/v1/ops/listInventory/) first.
+ *
+ * **Cost and side effects:** Changes the product's inventory. No wallet charge.
+ *
+ * **How to undo:** Send the request again to set the previous quantity.
  *
  * This API is used to update your product inventory details.
  *

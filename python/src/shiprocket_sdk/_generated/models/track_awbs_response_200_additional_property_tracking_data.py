@@ -33,7 +33,7 @@ class TrackAwbsResponse200AdditionalPropertyTrackingData:
         Attributes:
             track_status (int | Unset): 1 when tracking activities exist, 0 when none were found or the tracking lookup
                 failed.
-            shipment_status (int | Unset): Numeric Shiprocket shipment status code.
+            shipment_status (int | Unset): Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/)).
             shipment_track (list[TrackAwbsResponse200AdditionalPropertyTrackingDataShipmentTrackItem] | Unset): Single-
                 element array with the shipment summary.
             shipment_track_activities (list[TrackAwbsResponse200AdditionalPropertyTrackingDataShipmentTrackActivitiesItem] |

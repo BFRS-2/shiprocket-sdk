@@ -9,6 +9,7 @@ from ...types import Response, UNSET
 from ... import errors
 
 from ...models.add_order_inventory_response_200_item import AddOrderInventoryResponse200Item
+from ...models.error import Error
 from ...models.order_inventory_update import OrderInventoryUpdate
 from typing import cast
 
@@ -40,7 +41,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> list[AddOrderInventoryResponse200Item] | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | list[AddOrderInventoryResponse200Item] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -53,13 +54,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_200
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[list[AddOrderInventoryResponse200Item]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | list[AddOrderInventoryResponse200Item]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,10 +81,21 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: OrderInventoryUpdate,
 
-) -> Response[list[AddOrderInventoryResponse200Item]]:
+) -> Response[Error | list[AddOrderInventoryResponse200Item]]:
     """ Add Inventory for Ordered Product
 
-     Use this API to add inventory for ordered products that are out of stock or low on quantity. You
+     **What it does:** Adds inventory for an ordered product that is out of stock or low on quantity.
+
+    **When to use it:** Use it when an order is held for stock. Inventory sync must be on; read the
+    order with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the product's inventory on your account. No wallet charge. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add inventory for ordered products that are out of stock or low on quantity. You
     have to pass the order id and order product id. You can also specify the number of items.
 
     **Notes:**
@@ -93,7 +112,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[AddOrderInventoryResponse200Item]]
+        Response[Error | list[AddOrderInventoryResponse200Item]]
      """
 
 
@@ -113,10 +132,21 @@ def sync(
     client: AuthenticatedClient | Client,
     body: OrderInventoryUpdate,
 
-) -> list[AddOrderInventoryResponse200Item] | None:
+) -> Error | list[AddOrderInventoryResponse200Item] | None:
     """ Add Inventory for Ordered Product
 
-     Use this API to add inventory for ordered products that are out of stock or low on quantity. You
+     **What it does:** Adds inventory for an ordered product that is out of stock or low on quantity.
+
+    **When to use it:** Use it when an order is held for stock. Inventory sync must be on; read the
+    order with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the product's inventory on your account. No wallet charge. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add inventory for ordered products that are out of stock or low on quantity. You
     have to pass the order id and order product id. You can also specify the number of items.
 
     **Notes:**
@@ -133,7 +163,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[AddOrderInventoryResponse200Item]
+        Error | list[AddOrderInventoryResponse200Item]
      """
 
 
@@ -148,10 +178,21 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: OrderInventoryUpdate,
 
-) -> Response[list[AddOrderInventoryResponse200Item]]:
+) -> Response[Error | list[AddOrderInventoryResponse200Item]]:
     """ Add Inventory for Ordered Product
 
-     Use this API to add inventory for ordered products that are out of stock or low on quantity. You
+     **What it does:** Adds inventory for an ordered product that is out of stock or low on quantity.
+
+    **When to use it:** Use it when an order is held for stock. Inventory sync must be on; read the
+    order with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the product's inventory on your account. No wallet charge. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add inventory for ordered products that are out of stock or low on quantity. You
     have to pass the order id and order product id. You can also specify the number of items.
 
     **Notes:**
@@ -168,7 +209,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[AddOrderInventoryResponse200Item]]
+        Response[Error | list[AddOrderInventoryResponse200Item]]
      """
 
 
@@ -188,10 +229,21 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: OrderInventoryUpdate,
 
-) -> list[AddOrderInventoryResponse200Item] | None:
+) -> Error | list[AddOrderInventoryResponse200Item] | None:
     """ Add Inventory for Ordered Product
 
-     Use this API to add inventory for ordered products that are out of stock or low on quantity. You
+     **What it does:** Adds inventory for an ordered product that is out of stock or low on quantity.
+
+    **When to use it:** Use it when an order is held for stock. Inventory sync must be on; read the
+    order with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the product's inventory on your account. No wallet charge. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add inventory for ordered products that are out of stock or low on quantity. You
     have to pass the order id and order product id. You can also specify the number of items.
 
     **Notes:**
@@ -208,7 +260,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[AddOrderInventoryResponse200Item]
+        Error | list[AddOrderInventoryResponse200Item]
      """
 
 

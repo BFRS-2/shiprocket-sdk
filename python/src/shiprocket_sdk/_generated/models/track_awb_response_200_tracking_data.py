@@ -36,7 +36,8 @@ class TrackAwbResponse200TrackingData:
         Attributes:
             track_status (TrackAwbResponse200TrackingDataTrackStatus | Unset): 1 when tracking activities exist, 0 when none
                 were found or the tracking lookup failed.
-            shipment_status (int | str | Unset): Shipment status code; empty string when unknown.
+            shipment_status (int | str | Unset): Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/));
+                empty string when unknown.
             shipment_track (list[ShipmentTrack] | Unset):
             shipment_track_activities (list[TrackAwbResponse200TrackingDataShipmentTrackActivitiesItem] | Unset):
             track_url (str | Unset): Public tracking page URL built from config env_key.NEW_TRACK_URL + 'tracking/' + AWB;

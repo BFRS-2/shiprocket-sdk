@@ -129,7 +129,28 @@ def sync_detailed(
 ) -> Response[Any | CancelOrdersResponse200 | Error | ErrorCancelOrders400 | ErrorCancelOrders404 | ErrorCancelOrders422 | ErrorMinimal]:
     """ Cancel an Order
 
-     Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
+     **What it does:** Cancels one or more orders by Shiprocket order id.
+
+    **When to use it:** Use it when an order will not ship. If you are not sure it went through, check
+    the order with [`getOrder`](/api/v1/ops/getOrder/).
+
+    **Cost and side effects:** Cancels the order. After the AWB is assigned it also asks the courier to
+    cancel the shipment, and the order shows Cancellation Requested until the courier confirms. No
+    wallet charge. An order that is already cancelled is acknowledged again with `is_duplicate_request:
+    1` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API. A cancelled order stays on your account, and its
+    `order_id` cannot be used for a new order.
+
+    **Cancellation and refunds:** Before an AWB is assigned nothing has been charged, so nothing is
+    credited. After the AWB is assigned and before pickup, the charge applied to the AWB is credited to
+    your wallet once the cancellation is final; the response states that the amount "will be added back
+    automatically to your wallet in 3-4 working days subject to confirmation from the courier". Once the
+    shipment is picked up the call answers `400` (`Cannot cancel order when shipment status is …`) and
+    the order cannot be cancelled ([Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-
+    refunds)).
+
+    Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
     cancel them simultaneously; one id is cancelled at once, several are cancelled in the background, at
     most the first 500 per call.
 
@@ -164,7 +185,28 @@ def sync(
 ) -> Any | CancelOrdersResponse200 | Error | ErrorCancelOrders400 | ErrorCancelOrders404 | ErrorCancelOrders422 | ErrorMinimal | None:
     """ Cancel an Order
 
-     Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
+     **What it does:** Cancels one or more orders by Shiprocket order id.
+
+    **When to use it:** Use it when an order will not ship. If you are not sure it went through, check
+    the order with [`getOrder`](/api/v1/ops/getOrder/).
+
+    **Cost and side effects:** Cancels the order. After the AWB is assigned it also asks the courier to
+    cancel the shipment, and the order shows Cancellation Requested until the courier confirms. No
+    wallet charge. An order that is already cancelled is acknowledged again with `is_duplicate_request:
+    1` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API. A cancelled order stays on your account, and its
+    `order_id` cannot be used for a new order.
+
+    **Cancellation and refunds:** Before an AWB is assigned nothing has been charged, so nothing is
+    credited. After the AWB is assigned and before pickup, the charge applied to the AWB is credited to
+    your wallet once the cancellation is final; the response states that the amount "will be added back
+    automatically to your wallet in 3-4 working days subject to confirmation from the courier". Once the
+    shipment is picked up the call answers `400` (`Cannot cancel order when shipment status is …`) and
+    the order cannot be cancelled ([Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-
+    refunds)).
+
+    Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
     cancel them simultaneously; one id is cancelled at once, several are cancelled in the background, at
     most the first 500 per call.
 
@@ -194,7 +236,28 @@ async def asyncio_detailed(
 ) -> Response[Any | CancelOrdersResponse200 | Error | ErrorCancelOrders400 | ErrorCancelOrders404 | ErrorCancelOrders422 | ErrorMinimal]:
     """ Cancel an Order
 
-     Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
+     **What it does:** Cancels one or more orders by Shiprocket order id.
+
+    **When to use it:** Use it when an order will not ship. If you are not sure it went through, check
+    the order with [`getOrder`](/api/v1/ops/getOrder/).
+
+    **Cost and side effects:** Cancels the order. After the AWB is assigned it also asks the courier to
+    cancel the shipment, and the order shows Cancellation Requested until the courier confirms. No
+    wallet charge. An order that is already cancelled is acknowledged again with `is_duplicate_request:
+    1` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API. A cancelled order stays on your account, and its
+    `order_id` cannot be used for a new order.
+
+    **Cancellation and refunds:** Before an AWB is assigned nothing has been charged, so nothing is
+    credited. After the AWB is assigned and before pickup, the charge applied to the AWB is credited to
+    your wallet once the cancellation is final; the response states that the amount "will be added back
+    automatically to your wallet in 3-4 working days subject to confirmation from the courier". Once the
+    shipment is picked up the call answers `400` (`Cannot cancel order when shipment status is …`) and
+    the order cannot be cancelled ([Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-
+    refunds)).
+
+    Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
     cancel them simultaneously; one id is cancelled at once, several are cancelled in the background, at
     most the first 500 per call.
 
@@ -229,7 +292,28 @@ async def asyncio(
 ) -> Any | CancelOrdersResponse200 | Error | ErrorCancelOrders400 | ErrorCancelOrders404 | ErrorCancelOrders422 | ErrorMinimal | None:
     """ Cancel an Order
 
-     Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
+     **What it does:** Cancels one or more orders by Shiprocket order id.
+
+    **When to use it:** Use it when an order will not ship. If you are not sure it went through, check
+    the order with [`getOrder`](/api/v1/ops/getOrder/).
+
+    **Cost and side effects:** Cancels the order. After the AWB is assigned it also asks the courier to
+    cancel the shipment, and the order shows Cancellation Requested until the courier confirms. No
+    wallet charge. An order that is already cancelled is acknowledged again with `is_duplicate_request:
+    1` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API. A cancelled order stays on your account, and its
+    `order_id` cannot be used for a new order.
+
+    **Cancellation and refunds:** Before an AWB is assigned nothing has been charged, so nothing is
+    credited. After the AWB is assigned and before pickup, the charge applied to the AWB is credited to
+    your wallet once the cancellation is final; the response states that the amount "will be added back
+    automatically to your wallet in 3-4 working days subject to confirmation from the courier". Once the
+    shipment is picked up the call answers `400` (`Cannot cancel order when shipment status is …`) and
+    the order cannot be cancelled ([Cancellation and refunds](/guides/order-lifecycle/#cancellation-and-
+    refunds)).
+
+    Use this API to cancel a created order. Multiple order_ids can be passed together as an array to
     cancel them simultaneously; one id is cancelled at once, several are cancelled in the background, at
     most the first 500 per call.
 

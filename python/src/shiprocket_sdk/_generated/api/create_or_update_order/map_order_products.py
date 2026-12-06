@@ -113,7 +113,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorMapOrderProducts400 | list[MapOrderProductsResponse200Item]]:
     """ Map Unmapped Products
 
-     This API maps your unmapped inventory products.
+     **What it does:** Maps unmapped inventory products.
+
+    **When to use it:** Use it when products are still unmapped. Inventory sync must be on.
+
+    **Cost and side effects:** Changes product mapping on your account. No wallet charge. What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API maps your unmapped inventory products.
 
     **Note:**
     - Products must be unmapped to run this API successfully.
@@ -150,7 +160,17 @@ def sync(
 ) -> Error | ErrorMapOrderProducts400 | list[MapOrderProductsResponse200Item] | None:
     """ Map Unmapped Products
 
-     This API maps your unmapped inventory products.
+     **What it does:** Maps unmapped inventory products.
+
+    **When to use it:** Use it when products are still unmapped. Inventory sync must be on.
+
+    **Cost and side effects:** Changes product mapping on your account. No wallet charge. What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API maps your unmapped inventory products.
 
     **Note:**
     - Products must be unmapped to run this API successfully.
@@ -182,7 +202,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorMapOrderProducts400 | list[MapOrderProductsResponse200Item]]:
     """ Map Unmapped Products
 
-     This API maps your unmapped inventory products.
+     **What it does:** Maps unmapped inventory products.
+
+    **When to use it:** Use it when products are still unmapped. Inventory sync must be on.
+
+    **Cost and side effects:** Changes product mapping on your account. No wallet charge. What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API maps your unmapped inventory products.
 
     **Note:**
     - Products must be unmapped to run this API successfully.
@@ -219,7 +249,17 @@ async def asyncio(
 ) -> Error | ErrorMapOrderProducts400 | list[MapOrderProductsResponse200Item] | None:
     """ Map Unmapped Products
 
-     This API maps your unmapped inventory products.
+     **What it does:** Maps unmapped inventory products.
+
+    **When to use it:** Use it when products are still unmapped. Inventory sync must be on.
+
+    **Cost and side effects:** Changes product mapping on your account. No wallet charge. What a repeat
+    of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API maps your unmapped inventory products.
 
     **Note:**
     - Products must be unmapped to run this API successfully.

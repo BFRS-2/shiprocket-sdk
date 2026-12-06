@@ -100,7 +100,19 @@ def sync_detailed(
 ) -> Response[Error | ErrorImportProducts422 | ImportProductsResponse200]:
     """ Bulk Import Products
 
-     Use this API to import your products in bulk from a .csv file.
+     **What it does:** Imports products in bulk from a CSV file and returns an import id.
+
+    **When to use it:** Use it for bulk uploads. Get the CSV layout from
+    [`getProductImportSample`](/api/v1/ops/getProductImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates products. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import your products in bulk from a .csv file.
     No parameters are required. Choose the target file as required. You will receive an import id upon
     successful import operation.
 
@@ -135,7 +147,19 @@ def sync(
 ) -> Error | ErrorImportProducts422 | ImportProductsResponse200 | None:
     """ Bulk Import Products
 
-     Use this API to import your products in bulk from a .csv file.
+     **What it does:** Imports products in bulk from a CSV file and returns an import id.
+
+    **When to use it:** Use it for bulk uploads. Get the CSV layout from
+    [`getProductImportSample`](/api/v1/ops/getProductImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates products. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import your products in bulk from a .csv file.
     No parameters are required. Choose the target file as required. You will receive an import id upon
     successful import operation.
 
@@ -165,7 +189,19 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorImportProducts422 | ImportProductsResponse200]:
     """ Bulk Import Products
 
-     Use this API to import your products in bulk from a .csv file.
+     **What it does:** Imports products in bulk from a CSV file and returns an import id.
+
+    **When to use it:** Use it for bulk uploads. Get the CSV layout from
+    [`getProductImportSample`](/api/v1/ops/getProductImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates products. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import your products in bulk from a .csv file.
     No parameters are required. Choose the target file as required. You will receive an import id upon
     successful import operation.
 
@@ -200,7 +236,19 @@ async def asyncio(
 ) -> Error | ErrorImportProducts422 | ImportProductsResponse200 | None:
     """ Bulk Import Products
 
-     Use this API to import your products in bulk from a .csv file.
+     **What it does:** Imports products in bulk from a CSV file and returns an import id.
+
+    **When to use it:** Use it for bulk uploads. Get the CSV layout from
+    [`getProductImportSample`](/api/v1/ops/getProductImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates products. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import your products in bulk from a .csv file.
     No parameters are required. Choose the target file as required. You will receive an import id upon
     successful import operation.
 

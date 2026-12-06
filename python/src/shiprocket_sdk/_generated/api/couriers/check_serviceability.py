@@ -136,7 +136,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422 | None:
     if response.status_code == 200:
         response_200 = CheckServiceabilityResponse200.from_dict(response.json())
 
@@ -166,10 +166,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_422
 
     if response.status_code == 429:
-        response_429 = Error.from_dict(response.json())
-
-
-
+        response_429 = cast(Any, None)
         return response_429
 
     if response.status_code == 500:
@@ -185,7 +182,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -222,7 +219,7 @@ def sync_detailed(
     is_document: int | Unset = UNSET,
     qc_check: CheckServiceabilityQcCheck | Unset = UNSET,
 
-) -> Response[CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]:
+) -> Response[Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]:
     """ Check Courier Serviceability
 
      Use this API to check the availability of couriers between the pickup and delivery postal codes.
@@ -265,7 +262,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]
+        Response[Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]
      """
 
 
@@ -331,7 +328,7 @@ def sync(
     is_document: int | Unset = UNSET,
     qc_check: CheckServiceabilityQcCheck | Unset = UNSET,
 
-) -> CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422 | None:
+) -> Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422 | None:
     """ Check Courier Serviceability
 
      Use this API to check the availability of couriers between the pickup and delivery postal codes.
@@ -374,7 +371,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422
+        Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422
      """
 
 
@@ -435,7 +432,7 @@ async def asyncio_detailed(
     is_document: int | Unset = UNSET,
     qc_check: CheckServiceabilityQcCheck | Unset = UNSET,
 
-) -> Response[CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]:
+) -> Response[Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]:
     """ Check Courier Serviceability
 
      Use this API to check the availability of couriers between the pickup and delivery postal codes.
@@ -478,7 +475,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]
+        Response[Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422]
      """
 
 
@@ -544,7 +541,7 @@ async def asyncio(
     is_document: int | Unset = UNSET,
     qc_check: CheckServiceabilityQcCheck | Unset = UNSET,
 
-) -> CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422 | None:
+) -> Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422 | None:
     """ Check Courier Serviceability
 
      Use this API to check the availability of couriers between the pickup and delivery postal codes.
@@ -587,7 +584,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422
+        Any | CheckServiceabilityResponse200 | Error | ErrorCheckServiceability422
      """
 
 

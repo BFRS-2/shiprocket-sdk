@@ -34,8 +34,8 @@ class TrackOrderResponse200ItemTrackingData:
         Attributes:
             track_status (TrackOrderResponse200ItemTrackingDataTrackStatus | Unset): Always 1 on this route; tracking
                 activities are available.
-            shipment_status (int | Unset): Numeric Shiprocket shipment status code (empty string if the shipment has no
-                status).
+            shipment_status (int | Unset): Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/)); empty
+                string if the shipment has no status.
             shipment_track (list[TrackOrderResponse200ItemTrackingDataShipmentTrackItem] | Unset):
             shipment_track_activities (list[TrackOrderResponse200ItemTrackingDataShipmentTrackActivitiesItem] | Unset):
                 Courier scan history sorted newest first (forward AWB activities merged with return AWB activities when

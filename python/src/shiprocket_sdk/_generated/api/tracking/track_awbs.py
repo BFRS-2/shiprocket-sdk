@@ -42,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorMinimal | TrackAwbsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | Error | ErrorMinimal | TrackAwbsResponse200 | None:
     if response.status_code == 200:
         response_200 = TrackAwbsResponse200.from_dict(response.json())
 
@@ -57,6 +57,10 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_400
 
+    if response.status_code == 429:
+        response_429 = cast(Any, None)
+        return response_429
+
     if response.status_code == 500:
         response_500 = ErrorMinimal.from_dict(response.json())
 
@@ -70,7 +74,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorMinimal | TrackAwbsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | Error | ErrorMinimal | TrackAwbsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,16 +88,28 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: TrackAwbsBody,
 
-) -> Response[Error | ErrorMinimal | TrackAwbsResponse200]:
+) -> Response[Any | Error | ErrorMinimal | TrackAwbsResponse200]:
     """ Get Tracking Data for Multiple AWBS
 
-     Get the tracking details of multiple shipments by entering their AWB codes together as an array.
+     **What it does:** Returns tracking for up to 50 AWBs in one call.
+
+    **When to use it:** Use it to check several shipments at once; for one AWB use
+    [`trackAwb`](/api/v1/ops/trackAwb/).
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Get the tracking details of multiple shipments by entering their AWB codes together as an array.
 
     The response is displayed in JSON format.
 
     **Notes:**
     - Data must be passed as a string array.
     - Maximum of 50 AWB codes is supported at a time.
+
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
 
     Args:
         body (TrackAwbsBody):
@@ -103,7 +119,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorMinimal | TrackAwbsResponse200]
+        Response[Any | Error | ErrorMinimal | TrackAwbsResponse200]
      """
 
 
@@ -123,16 +139,28 @@ def sync(
     client: AuthenticatedClient | Client,
     body: TrackAwbsBody,
 
-) -> Error | ErrorMinimal | TrackAwbsResponse200 | None:
+) -> Any | Error | ErrorMinimal | TrackAwbsResponse200 | None:
     """ Get Tracking Data for Multiple AWBS
 
-     Get the tracking details of multiple shipments by entering their AWB codes together as an array.
+     **What it does:** Returns tracking for up to 50 AWBs in one call.
+
+    **When to use it:** Use it to check several shipments at once; for one AWB use
+    [`trackAwb`](/api/v1/ops/trackAwb/).
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Get the tracking details of multiple shipments by entering their AWB codes together as an array.
 
     The response is displayed in JSON format.
 
     **Notes:**
     - Data must be passed as a string array.
     - Maximum of 50 AWB codes is supported at a time.
+
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
 
     Args:
         body (TrackAwbsBody):
@@ -142,7 +170,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorMinimal | TrackAwbsResponse200
+        Any | Error | ErrorMinimal | TrackAwbsResponse200
      """
 
 
@@ -157,16 +185,28 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: TrackAwbsBody,
 
-) -> Response[Error | ErrorMinimal | TrackAwbsResponse200]:
+) -> Response[Any | Error | ErrorMinimal | TrackAwbsResponse200]:
     """ Get Tracking Data for Multiple AWBS
 
-     Get the tracking details of multiple shipments by entering their AWB codes together as an array.
+     **What it does:** Returns tracking for up to 50 AWBs in one call.
+
+    **When to use it:** Use it to check several shipments at once; for one AWB use
+    [`trackAwb`](/api/v1/ops/trackAwb/).
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Get the tracking details of multiple shipments by entering their AWB codes together as an array.
 
     The response is displayed in JSON format.
 
     **Notes:**
     - Data must be passed as a string array.
     - Maximum of 50 AWB codes is supported at a time.
+
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
 
     Args:
         body (TrackAwbsBody):
@@ -176,7 +216,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorMinimal | TrackAwbsResponse200]
+        Response[Any | Error | ErrorMinimal | TrackAwbsResponse200]
      """
 
 
@@ -196,16 +236,28 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: TrackAwbsBody,
 
-) -> Error | ErrorMinimal | TrackAwbsResponse200 | None:
+) -> Any | Error | ErrorMinimal | TrackAwbsResponse200 | None:
     """ Get Tracking Data for Multiple AWBS
 
-     Get the tracking details of multiple shipments by entering their AWB codes together as an array.
+     **What it does:** Returns tracking for up to 50 AWBs in one call.
+
+    **When to use it:** Use it to check several shipments at once; for one AWB use
+    [`trackAwb`](/api/v1/ops/trackAwb/).
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Get the tracking details of multiple shipments by entering their AWB codes together as an array.
 
     The response is displayed in JSON format.
 
     **Notes:**
     - Data must be passed as a string array.
     - Maximum of 50 AWB codes is supported at a time.
+
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
 
     Args:
         body (TrackAwbsBody):
@@ -215,7 +267,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorMinimal | TrackAwbsResponse200
+        Any | Error | ErrorMinimal | TrackAwbsResponse200
      """
 
 

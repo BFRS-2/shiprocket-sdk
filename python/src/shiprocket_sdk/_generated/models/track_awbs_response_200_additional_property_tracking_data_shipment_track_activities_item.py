@@ -27,8 +27,10 @@ class TrackAwbsResponse200AdditionalPropertyTrackingDataShipmentTrackActivitiesI
             status (str | Unset):
             activity (str | Unset):
             location (str | Unset):
-            sr_status (str | Unset): Shiprocket status code for the scan
-            sr_status_label (str | Unset):
+            sr_status (str | Unset): Shipment status ID the scan maps to, or `NA` when it maps to none. See [Tracking
+                statuses](/guides/tracking-statuses/).
+            sr_status_label (str | Unset): Label for `sr-status` (the same labels as the webhook `shipment_status`), or
+                `NA`. May be absent on older scans from some couriers.
             latitude (str | Unset): Latitude the scan was recorded at, when the courier shares it.
             longitude (str | Unset): Longitude the scan was recorded at, when the courier shares it.
      """

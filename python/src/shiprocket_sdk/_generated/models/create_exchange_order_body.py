@@ -84,13 +84,9 @@ class CreateExchangeOrderBody:
             total_discount (float | Unset): Total order discount.
             transaction_charges (float | Unset): Transaction charges (default 0).
             qc_check (str | Unset):
-            forward_order_id (str | Unset): Optional channel order ID of the original forward (non-return) order on
-                channel_id for the company. Must exist; the validator then errors with 'Order X is not delivered.' when the
-                order's status is DELIVERED (the check is inverted in code), and each order_items SKU must be a product of that
-                order. When present, the matched order's internal ID is merged as existing_order_id. Must be an order on
-                `channel_id` for your account, and every `order_items[].sku` must exist on it. Currently a forward order in
-                DELIVERED status is refused with "Order X is not delivered." (inverted check); do not send this key until that
-                is fixed.
+            forward_order_id (str | Unset): Must be an order on `channel_id` for your account, and every `order_items[].sku`
+                must exist on it. Currently a forward order in DELIVERED status is refused with "Order X is not delivered."
+                (inverted check); do not send this key until that is fixed.
             buyer_country (str | Unset): Country of the buyer address, used to pick the pincode rule: send `India` and
                 `buyer_shipping_pincode` must be 6 digits. Only chooses the pincode validation; send `India` together with
                 `buyer_shipping_country: India`. The address itself uses `buyer_shipping_country`.

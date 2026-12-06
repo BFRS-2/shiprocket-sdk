@@ -64,6 +64,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -87,7 +94,20 @@ def sync_detailed(
 ) -> Response[CreateReturnOrderResponse200 | Error | ErrorCreateReturnOrder422]:
     """ Create a Return Order
 
-     Use this API to create a new return order in your Shiprocket panel. Return orders are created in
+     **What it does:** Creates a return order: a shipment from the buyer back to you.
+
+    **When to use it:** Use it when a buyer returns an order, then assign the AWB with
+    [`assignAwb`](/api/v1/ops/assignAwb/) and request pickup. After a timeout, check
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order. The call itself charges nothing; the AWB you
+    assign next is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new return order in your Shiprocket panel. Return orders are created in
     case the buyer refuses/rejects/returns a specific order.
     The parameter specifications are the same as the custom order API, with a few exceptions.
 
@@ -172,7 +192,20 @@ def sync(
 ) -> CreateReturnOrderResponse200 | Error | ErrorCreateReturnOrder422 | None:
     """ Create a Return Order
 
-     Use this API to create a new return order in your Shiprocket panel. Return orders are created in
+     **What it does:** Creates a return order: a shipment from the buyer back to you.
+
+    **When to use it:** Use it when a buyer returns an order, then assign the AWB with
+    [`assignAwb`](/api/v1/ops/assignAwb/) and request pickup. After a timeout, check
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order. The call itself charges nothing; the AWB you
+    assign next is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new return order in your Shiprocket panel. Return orders are created in
     case the buyer refuses/rejects/returns a specific order.
     The parameter specifications are the same as the custom order API, with a few exceptions.
 
@@ -252,7 +285,20 @@ async def asyncio_detailed(
 ) -> Response[CreateReturnOrderResponse200 | Error | ErrorCreateReturnOrder422]:
     """ Create a Return Order
 
-     Use this API to create a new return order in your Shiprocket panel. Return orders are created in
+     **What it does:** Creates a return order: a shipment from the buyer back to you.
+
+    **When to use it:** Use it when a buyer returns an order, then assign the AWB with
+    [`assignAwb`](/api/v1/ops/assignAwb/) and request pickup. After a timeout, check
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order. The call itself charges nothing; the AWB you
+    assign next is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new return order in your Shiprocket panel. Return orders are created in
     case the buyer refuses/rejects/returns a specific order.
     The parameter specifications are the same as the custom order API, with a few exceptions.
 
@@ -337,7 +383,20 @@ async def asyncio(
 ) -> CreateReturnOrderResponse200 | Error | ErrorCreateReturnOrder422 | None:
     """ Create a Return Order
 
-     Use this API to create a new return order in your Shiprocket panel. Return orders are created in
+     **What it does:** Creates a return order: a shipment from the buyer back to you.
+
+    **When to use it:** Use it when a buyer returns an order, then assign the AWB with
+    [`assignAwb`](/api/v1/ops/assignAwb/) and request pickup. After a timeout, check
+    [`listReturnOrders`](/api/v1/ops/listReturnOrders/) before you send it again.
+
+    **Cost and side effects:** Creates a return order. The call itself charges nothing; the AWB you
+    assign next is charged to your wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-
+    environment)). What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new return order in your Shiprocket panel. Return orders are created in
     case the buyer refuses/rejects/returns a specific order.
     The parameter specifications are the same as the custom order API, with a few exceptions.
 

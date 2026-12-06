@@ -108,7 +108,18 @@ def sync_detailed(
 ) -> Response[AddPickupLocationResponse200 | Error | ErrorAddPickupLocation422]:
     """ Add a New Pickup Location
 
-     This API can be used to add a new pickup location to your account.
+     **What it does:** Adds a pickup location to your account.
+
+    **When to use it:** Use it when you ship from a new address. Check
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/) first so you do not add it twice.
+
+    **Cost and side effects:** Creates a pickup location. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API can be used to add a new pickup location to your account.
     Pass the minimum required parameters to add the location.
     Further details to the address can be added if required.
 
@@ -143,7 +154,18 @@ def sync(
 ) -> AddPickupLocationResponse200 | Error | ErrorAddPickupLocation422 | None:
     """ Add a New Pickup Location
 
-     This API can be used to add a new pickup location to your account.
+     **What it does:** Adds a pickup location to your account.
+
+    **When to use it:** Use it when you ship from a new address. Check
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/) first so you do not add it twice.
+
+    **Cost and side effects:** Creates a pickup location. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API can be used to add a new pickup location to your account.
     Pass the minimum required parameters to add the location.
     Further details to the address can be added if required.
 
@@ -173,7 +195,18 @@ async def asyncio_detailed(
 ) -> Response[AddPickupLocationResponse200 | Error | ErrorAddPickupLocation422]:
     """ Add a New Pickup Location
 
-     This API can be used to add a new pickup location to your account.
+     **What it does:** Adds a pickup location to your account.
+
+    **When to use it:** Use it when you ship from a new address. Check
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/) first so you do not add it twice.
+
+    **Cost and side effects:** Creates a pickup location. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API can be used to add a new pickup location to your account.
     Pass the minimum required parameters to add the location.
     Further details to the address can be added if required.
 
@@ -208,7 +241,18 @@ async def asyncio(
 ) -> AddPickupLocationResponse200 | Error | ErrorAddPickupLocation422 | None:
     """ Add a New Pickup Location
 
-     This API can be used to add a new pickup location to your account.
+     **What it does:** Adds a pickup location to your account.
+
+    **When to use it:** Use it when you ship from a new address. Check
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/) first so you do not add it twice.
+
+    **Cost and side effects:** Creates a pickup location. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API can be used to add a new pickup location to your account.
     Pass the minimum required parameters to add the location.
     Further details to the address can be added if required.
 

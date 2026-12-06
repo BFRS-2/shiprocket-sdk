@@ -42,7 +42,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200 | None:
     if response.status_code == 200:
         response_200 = GenerateAuthTokenResponse200.from_dict(response.json())
 
@@ -64,13 +64,17 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = cast(Any, None)
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,10 +88,20 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: GenerateAuthTokenBody,
 
-) -> Response[Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]:
+) -> Response[Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]:
     """ Generate Token
 
-     Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
+     **What it does:** Signs in an API user and returns the bearer token every other request needs.
+
+    **When to use it:** Call it at the start of a session and again when a request answers `401`; reuse
+    the token in between.
+
+    **Cost and side effects:** No wallet charge. It creates no order, shipment or courier booking.
+
+    **How to undo:** Nothing to undo. To invalidate the token, call
+    [`revokeAuthToken`](/api/v1/ops/revokeAuthToken/).
+
+    Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
     every other request as `Authorization: Bearer <token>`; it is the token the try-it panel on this
     portal uses after you sign in. Cache the token and refresh it when the API answers 401 rather than
     signing in on every request. Use an API user, created under **Settings › API › Configure** in your
@@ -101,7 +115,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]
+        Response[Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]
      """
 
 
@@ -121,10 +135,20 @@ def sync(
     client: AuthenticatedClient | Client,
     body: GenerateAuthTokenBody,
 
-) -> Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200 | None:
+) -> Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200 | None:
     """ Generate Token
 
-     Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
+     **What it does:** Signs in an API user and returns the bearer token every other request needs.
+
+    **When to use it:** Call it at the start of a session and again when a request answers `401`; reuse
+    the token in between.
+
+    **Cost and side effects:** No wallet charge. It creates no order, shipment or courier booking.
+
+    **How to undo:** Nothing to undo. To invalidate the token, call
+    [`revokeAuthToken`](/api/v1/ops/revokeAuthToken/).
+
+    Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
     every other request as `Authorization: Bearer <token>`; it is the token the try-it panel on this
     portal uses after you sign in. Cache the token and refresh it when the API answers 401 rather than
     signing in on every request. Use an API user, created under **Settings › API › Configure** in your
@@ -138,7 +162,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200
+        Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200
      """
 
 
@@ -153,10 +177,20 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: GenerateAuthTokenBody,
 
-) -> Response[Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]:
+) -> Response[Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]:
     """ Generate Token
 
-     Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
+     **What it does:** Signs in an API user and returns the bearer token every other request needs.
+
+    **When to use it:** Call it at the start of a session and again when a request answers `401`; reuse
+    the token in between.
+
+    **Cost and side effects:** No wallet charge. It creates no order, shipment or courier booking.
+
+    **How to undo:** Nothing to undo. To invalidate the token, call
+    [`revokeAuthToken`](/api/v1/ops/revokeAuthToken/).
+
+    Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
     every other request as `Authorization: Bearer <token>`; it is the token the try-it panel on this
     portal uses after you sign in. Cache the token and refresh it when the API answers 401 rather than
     signing in on every request. Use an API user, created under **Settings › API › Configure** in your
@@ -170,7 +204,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]
+        Response[Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200]
      """
 
 
@@ -190,10 +224,20 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: GenerateAuthTokenBody,
 
-) -> Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200 | None:
+) -> Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200 | None:
     """ Generate Token
 
-     Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
+     **What it does:** Signs in an API user and returns the bearer token every other request needs.
+
+    **When to use it:** Call it at the start of a session and again when a request answers `401`; reuse
+    the token in between.
+
+    **Cost and side effects:** No wallet charge. It creates no order, shipment or courier booking.
+
+    **How to undo:** Nothing to undo. To invalidate the token, call
+    [`revokeAuthToken`](/api/v1/ops/revokeAuthToken/).
+
+    Exchange the email and password of a Shiprocket **API user** for a JSON Web Token. Send the token on
     every other request as `Authorization: Bearer <token>`; it is the token the try-it panel on this
     portal uses after you sign in. Cache the token and refresh it when the API answers 401 rather than
     signing in on every request. Use an API user, created under **Settings › API › Configure** in your
@@ -207,7 +251,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200
+        Any | Error | ErrorGenerateAuthToken422 | GenerateAuthTokenResponse200
      """
 
 

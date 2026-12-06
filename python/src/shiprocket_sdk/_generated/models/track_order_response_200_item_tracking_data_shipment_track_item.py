@@ -37,8 +37,11 @@ class TrackOrderResponse200ItemTrackingDataShipmentTrackItem:
             delivered_date (None | str | Unset):
             weight (float | str | Unset):
             packages (int | Unset): MPS package count, defaults to 1.
-            current_status (str | Unset): Human-readable shipment status; in-transit/undelivered statuses may be suffixed
-                with '-<sub-status>'.
+            current_status (str | Unset): Shipment status label. It comes from a different label list than `shipment_status`
+                and `sr-status-label`: often mixed case (for example `Delivered`, `Canceled`), and for in-transit and
+                undelivered shipments a `-<sub status>` suffix can follow (for example `In Transit-AT SOURCE HUB`). Empty for a
+                few statuses. Compare `shipment_status` rather than this label; see [Tracking statuses](/guides/tracking-
+                statuses/).
             delivered_to (str | Unset): Delivery city.
             destination (str | Unset): Delivery city.
             consignee_name (str | Unset): Customer first name; empty string unless the caller's company owns the shipment.

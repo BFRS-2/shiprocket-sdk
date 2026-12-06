@@ -112,7 +112,19 @@ def sync_detailed(
 ) -> Response[Any | Error | ErrorMapChannelProduct400 | MapChannelProductResponse200]:
     """ Map Channel Product
 
-     Use this API to map a product present in the channel catalogue to a product present in the master
+     **What it does:** Maps a product in a channel catalogue to a product in your master catalogue.
+
+    **When to use it:** Use it with a listing id from
+    [`listChannelListings`](/api/v1/ops/listChannelListings/) and a product id from
+    [`listProducts`](/api/v1/ops/listProducts/).
+
+    **Cost and side effects:** Changes the catalogue mapping. No wallet charge. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to map a product present in the channel catalogue to a product present in the master
     catalogue.
 
     Pass the product and listing id for the successful call of the API
@@ -148,7 +160,19 @@ def sync(
 ) -> Any | Error | ErrorMapChannelProduct400 | MapChannelProductResponse200 | None:
     """ Map Channel Product
 
-     Use this API to map a product present in the channel catalogue to a product present in the master
+     **What it does:** Maps a product in a channel catalogue to a product in your master catalogue.
+
+    **When to use it:** Use it with a listing id from
+    [`listChannelListings`](/api/v1/ops/listChannelListings/) and a product id from
+    [`listProducts`](/api/v1/ops/listProducts/).
+
+    **Cost and side effects:** Changes the catalogue mapping. No wallet charge. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to map a product present in the channel catalogue to a product present in the master
     catalogue.
 
     Pass the product and listing id for the successful call of the API
@@ -179,7 +203,19 @@ async def asyncio_detailed(
 ) -> Response[Any | Error | ErrorMapChannelProduct400 | MapChannelProductResponse200]:
     """ Map Channel Product
 
-     Use this API to map a product present in the channel catalogue to a product present in the master
+     **What it does:** Maps a product in a channel catalogue to a product in your master catalogue.
+
+    **When to use it:** Use it with a listing id from
+    [`listChannelListings`](/api/v1/ops/listChannelListings/) and a product id from
+    [`listProducts`](/api/v1/ops/listProducts/).
+
+    **Cost and side effects:** Changes the catalogue mapping. No wallet charge. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to map a product present in the channel catalogue to a product present in the master
     catalogue.
 
     Pass the product and listing id for the successful call of the API
@@ -215,7 +251,19 @@ async def asyncio(
 ) -> Any | Error | ErrorMapChannelProduct400 | MapChannelProductResponse200 | None:
     """ Map Channel Product
 
-     Use this API to map a product present in the channel catalogue to a product present in the master
+     **What it does:** Maps a product in a channel catalogue to a product in your master catalogue.
+
+    **When to use it:** Use it with a listing id from
+    [`listChannelListings`](/api/v1/ops/listChannelListings/) and a product id from
+    [`listProducts`](/api/v1/ops/listProducts/).
+
+    **Cost and side effects:** Changes the catalogue mapping. No wallet charge. What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to map a product present in the channel catalogue to a product present in the master
     catalogue.
 
     Pass the product and listing id for the successful call of the API

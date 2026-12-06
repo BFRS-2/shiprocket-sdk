@@ -104,7 +104,19 @@ def sync_detailed(
 ) -> Response[Error | ErrorSubmitNdrAction403 | SubmitNdrActionResponse200 | SubmitNdrActionResponse202]:
     """ Action NDR
 
-     This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
+     **What it does:** Acts on a shipment in NDR: re-attempt delivery, report a fake attempt, or return
+    it to origin (RTO).
+
+    **When to use it:** Use it after a failed delivery attempt. Read the NDR with
+    [`getNdrShipment`](/api/v1/ops/getNdrShipment/) first.
+
+    **Cost and side effects:** Sends the instruction to the courier. No wallet charge is documented.
+    What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
 
     Args:
         awb (str):
@@ -140,7 +152,19 @@ def sync(
 ) -> Error | ErrorSubmitNdrAction403 | SubmitNdrActionResponse200 | SubmitNdrActionResponse202 | None:
     """ Action NDR
 
-     This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
+     **What it does:** Acts on a shipment in NDR: re-attempt delivery, report a fake attempt, or return
+    it to origin (RTO).
+
+    **When to use it:** Use it after a failed delivery attempt. Read the NDR with
+    [`getNdrShipment`](/api/v1/ops/getNdrShipment/) first.
+
+    **Cost and side effects:** Sends the instruction to the courier. No wallet charge is documented.
+    What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
 
     Args:
         awb (str):
@@ -171,7 +195,19 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorSubmitNdrAction403 | SubmitNdrActionResponse200 | SubmitNdrActionResponse202]:
     """ Action NDR
 
-     This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
+     **What it does:** Acts on a shipment in NDR: re-attempt delivery, report a fake attempt, or return
+    it to origin (RTO).
+
+    **When to use it:** Use it after a failed delivery attempt. Read the NDR with
+    [`getNdrShipment`](/api/v1/ops/getNdrShipment/) first.
+
+    **Cost and side effects:** Sends the instruction to the courier. No wallet charge is documented.
+    What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
 
     Args:
         awb (str):
@@ -207,7 +243,19 @@ async def asyncio(
 ) -> Error | ErrorSubmitNdrAction403 | SubmitNdrActionResponse200 | SubmitNdrActionResponse202 | None:
     """ Action NDR
 
-     This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
+     **What it does:** Acts on a shipment in NDR: re-attempt delivery, report a fake attempt, or return
+    it to origin (RTO).
+
+    **When to use it:** Use it after a failed delivery attempt. Read the NDR with
+    [`getNdrShipment`](/api/v1/ops/getNdrShipment/) first.
+
+    **Cost and side effects:** Sends the instruction to the courier. No wallet charge is documented.
+    What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    This API will let you take actions like Reattempt and RTO on the shipments that are in NDR.
 
     Args:
         awb (str):

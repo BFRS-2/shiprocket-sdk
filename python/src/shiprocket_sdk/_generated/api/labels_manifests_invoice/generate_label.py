@@ -78,6 +78,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -101,7 +108,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorGenerateLabel422 | GenerateLabelResponse200]:
     """ Generate Label
 
-     Generate the label of order by passing the shipment id in the form of an array.
+     **What it does:** Generates the shipping label PDF for shipments and returns its URL.
+
+    **When to use it:** Use it after the AWB is assigned with [`assignAwb`](/api/v1/ops/assignAwb/).
+
+    **Cost and side effects:** Creates the label. No wallet charge. A failure shows as `label_created:
+    0`. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generate the label of order by passing the shipment id in the form of an array.
     This API displays the URL of the generated label.
 
     **Note:**
@@ -139,7 +156,17 @@ def sync(
 ) -> Error | ErrorGenerateLabel422 | GenerateLabelResponse200 | None:
     """ Generate Label
 
-     Generate the label of order by passing the shipment id in the form of an array.
+     **What it does:** Generates the shipping label PDF for shipments and returns its URL.
+
+    **When to use it:** Use it after the AWB is assigned with [`assignAwb`](/api/v1/ops/assignAwb/).
+
+    **Cost and side effects:** Creates the label. No wallet charge. A failure shows as `label_created:
+    0`. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generate the label of order by passing the shipment id in the form of an array.
     This API displays the URL of the generated label.
 
     **Note:**
@@ -172,7 +199,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorGenerateLabel422 | GenerateLabelResponse200]:
     """ Generate Label
 
-     Generate the label of order by passing the shipment id in the form of an array.
+     **What it does:** Generates the shipping label PDF for shipments and returns its URL.
+
+    **When to use it:** Use it after the AWB is assigned with [`assignAwb`](/api/v1/ops/assignAwb/).
+
+    **Cost and side effects:** Creates the label. No wallet charge. A failure shows as `label_created:
+    0`. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generate the label of order by passing the shipment id in the form of an array.
     This API displays the URL of the generated label.
 
     **Note:**
@@ -210,7 +247,17 @@ async def asyncio(
 ) -> Error | ErrorGenerateLabel422 | GenerateLabelResponse200 | None:
     """ Generate Label
 
-     Generate the label of order by passing the shipment id in the form of an array.
+     **What it does:** Generates the shipping label PDF for shipments and returns its URL.
+
+    **When to use it:** Use it after the AWB is assigned with [`assignAwb`](/api/v1/ops/assignAwb/).
+
+    **Cost and side effects:** Creates the label. No wallet charge. A failure shows as `label_created:
+    0`. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-
+    limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generate the label of order by passing the shipment id in the form of an array.
     This API displays the URL of the generated label.
 
     **Note:**

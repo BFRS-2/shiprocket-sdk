@@ -108,7 +108,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorValidation | GenerateLabelInvoiceResponse200]:
     """ Generate Label + Invoice (Combined)
 
-     Generates one PDF that carries, for every shipment you send, the shipping label followed by that
+     **What it does:** Generates one PDF that holds the label and the invoice of every shipment you send.
+
+    **When to use it:** Use it when you want both documents in one file, for 1 to 200 shipments.
+
+    **Cost and side effects:** Creates the PDF. No wallet charge. A run that produced nothing still
+    answers `200`, with `success_count` 0. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generates one PDF that carries, for every shipment you send, the shipping label followed by that
     shipment's invoice on the next page, in the order you sent the ids. Send between 1 and 200
     `shipment_ids`; repeated ids are counted once. The document is built while your request is open, so
     the answer carries the result rather than a job id: `file_url` is the combined PDF, `error_file_url`
@@ -149,7 +159,17 @@ def sync(
 ) -> Error | ErrorValidation | GenerateLabelInvoiceResponse200 | None:
     """ Generate Label + Invoice (Combined)
 
-     Generates one PDF that carries, for every shipment you send, the shipping label followed by that
+     **What it does:** Generates one PDF that holds the label and the invoice of every shipment you send.
+
+    **When to use it:** Use it when you want both documents in one file, for 1 to 200 shipments.
+
+    **Cost and side effects:** Creates the PDF. No wallet charge. A run that produced nothing still
+    answers `200`, with `success_count` 0. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generates one PDF that carries, for every shipment you send, the shipping label followed by that
     shipment's invoice on the next page, in the order you sent the ids. Send between 1 and 200
     `shipment_ids`; repeated ids are counted once. The document is built while your request is open, so
     the answer carries the result rather than a job id: `file_url` is the combined PDF, `error_file_url`
@@ -185,7 +205,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorValidation | GenerateLabelInvoiceResponse200]:
     """ Generate Label + Invoice (Combined)
 
-     Generates one PDF that carries, for every shipment you send, the shipping label followed by that
+     **What it does:** Generates one PDF that holds the label and the invoice of every shipment you send.
+
+    **When to use it:** Use it when you want both documents in one file, for 1 to 200 shipments.
+
+    **Cost and side effects:** Creates the PDF. No wallet charge. A run that produced nothing still
+    answers `200`, with `success_count` 0. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generates one PDF that carries, for every shipment you send, the shipping label followed by that
     shipment's invoice on the next page, in the order you sent the ids. Send between 1 and 200
     `shipment_ids`; repeated ids are counted once. The document is built while your request is open, so
     the answer carries the result rather than a job id: `file_url` is the combined PDF, `error_file_url`
@@ -226,7 +256,17 @@ async def asyncio(
 ) -> Error | ErrorValidation | GenerateLabelInvoiceResponse200 | None:
     """ Generate Label + Invoice (Combined)
 
-     Generates one PDF that carries, for every shipment you send, the shipping label followed by that
+     **What it does:** Generates one PDF that holds the label and the invoice of every shipment you send.
+
+    **When to use it:** Use it when you want both documents in one file, for 1 to 200 shipments.
+
+    **Cost and side effects:** Creates the PDF. No wallet charge. A run that produced nothing still
+    answers `200`, with `success_count` 0. What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Generates one PDF that carries, for every shipment you send, the shipping label followed by that
     shipment's invoice on the next page, in the order you sent the ids. Send between 1 and 200
     `shipment_ids`; repeated ids are counted once. The document is built while your request is open, so
     the answer carries the result rather than a job id: `file_url` is the combined PDF, `error_file_url`

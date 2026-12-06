@@ -110,7 +110,16 @@ def sync_detailed(
 ) -> Response[Error | ErrorUpdateInventory400 | UpdateInventoryResponse200]:
     """ Update Your Inventory
 
-     This API is used to update your product inventory details.
+     **What it does:** Changes the inventory quantity of one product.
+
+    **When to use it:** Use it to keep stock in step with your own system. Get the `product_id` from
+    [`listInventory`](/api/v1/ops/listInventory/) first.
+
+    **Cost and side effects:** Changes the product's inventory. No wallet charge.
+
+    **How to undo:** Send the request again to set the previous quantity.
+
+    This API is used to update your product inventory details.
 
     First, you need to pass the product_id of the product in the endpoint URL.
     You can then set the quantity and action you want to perform on the existing inventory of the
@@ -160,7 +169,16 @@ def sync(
 ) -> Error | ErrorUpdateInventory400 | UpdateInventoryResponse200 | None:
     """ Update Your Inventory
 
-     This API is used to update your product inventory details.
+     **What it does:** Changes the inventory quantity of one product.
+
+    **When to use it:** Use it to keep stock in step with your own system. Get the `product_id` from
+    [`listInventory`](/api/v1/ops/listInventory/) first.
+
+    **Cost and side effects:** Changes the product's inventory. No wallet charge.
+
+    **How to undo:** Send the request again to set the previous quantity.
+
+    This API is used to update your product inventory details.
 
     First, you need to pass the product_id of the product in the endpoint URL.
     You can then set the quantity and action you want to perform on the existing inventory of the
@@ -205,7 +223,16 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorUpdateInventory400 | UpdateInventoryResponse200]:
     """ Update Your Inventory
 
-     This API is used to update your product inventory details.
+     **What it does:** Changes the inventory quantity of one product.
+
+    **When to use it:** Use it to keep stock in step with your own system. Get the `product_id` from
+    [`listInventory`](/api/v1/ops/listInventory/) first.
+
+    **Cost and side effects:** Changes the product's inventory. No wallet charge.
+
+    **How to undo:** Send the request again to set the previous quantity.
+
+    This API is used to update your product inventory details.
 
     First, you need to pass the product_id of the product in the endpoint URL.
     You can then set the quantity and action you want to perform on the existing inventory of the
@@ -255,7 +282,16 @@ async def asyncio(
 ) -> Error | ErrorUpdateInventory400 | UpdateInventoryResponse200 | None:
     """ Update Your Inventory
 
-     This API is used to update your product inventory details.
+     **What it does:** Changes the inventory quantity of one product.
+
+    **When to use it:** Use it to keep stock in step with your own system. Get the `product_id` from
+    [`listInventory`](/api/v1/ops/listInventory/) first.
+
+    **Cost and side effects:** Changes the product's inventory. No wallet charge.
+
+    **How to undo:** Send the request again to set the previous quantity.
+
+    This API is used to update your product inventory details.
 
     First, you need to pass the product_id of the product in the endpoint URL.
     You can then set the quantity and action you want to perform on the existing inventory of the

@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
-from ...models.error import Error
 from ...models.error_get_postcode_details_403 import ErrorGetPostcodeDetails403
 from ...models.error_get_postcode_details_422 import ErrorGetPostcodeDetails422
 from ...models.get_postcode_details_response_200 import GetPostcodeDetailsResponse200
@@ -44,7 +43,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200 | None:
     if response.status_code == 200:
         response_200 = GetPostcodeDetailsResponse200.from_dict(response.json())
 
@@ -67,10 +66,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_422
 
     if response.status_code == 429:
-        response_429 = Error.from_dict(response.json())
-
-
-
+        response_429 = cast(Any, None)
         return response_429
 
     if client.raise_on_unexpected_status:
@@ -79,7 +75,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -93,7 +89,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     postcode: str,
 
-) -> Response[Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]:
+) -> Response[Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]:
     """ Get Locality Details
 
      Use this API to get further locality details of any given postcode.
@@ -107,7 +103,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]
+        Response[Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]
      """
 
 
@@ -127,7 +123,7 @@ def sync(
     client: AuthenticatedClient | Client,
     postcode: str,
 
-) -> Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200 | None:
+) -> Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200 | None:
     """ Get Locality Details
 
      Use this API to get further locality details of any given postcode.
@@ -141,7 +137,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200
+        Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200
      """
 
 
@@ -156,7 +152,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     postcode: str,
 
-) -> Response[Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]:
+) -> Response[Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]:
     """ Get Locality Details
 
      Use this API to get further locality details of any given postcode.
@@ -170,7 +166,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]
+        Response[Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200]
      """
 
 
@@ -190,7 +186,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     postcode: str,
 
-) -> Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200 | None:
+) -> Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200 | None:
     """ Get Locality Details
 
      Use this API to get further locality details of any given postcode.
@@ -204,7 +200,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200
+        Any | ErrorGetPostcodeDetails403 | ErrorGetPostcodeDetails422 | GetPostcodeDetailsResponse200
      """
 
 

@@ -65,6 +65,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_403
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if response.status_code == 500:
         response_500 = ErrorMinimal.from_dict(response.json())
 
@@ -95,7 +102,16 @@ def sync_detailed(
 ) -> Response[Error | ErrorGenerateInvoice400 | ErrorMinimal | GenerateInvoiceResponse200]:
     """ Generate Invoice
 
-     Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
+     **What it does:** Generates the invoice PDF for orders and returns its URL.
+
+    **When to use it:** Use it when you need the invoice for one or more Shiprocket order ids.
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
 
     The generated invoice URL is displayed as a response.
     Multiple ids can be passed together as an array.
@@ -134,7 +150,16 @@ def sync(
 ) -> Error | ErrorGenerateInvoice400 | ErrorMinimal | GenerateInvoiceResponse200 | None:
     """ Generate Invoice
 
-     Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
+     **What it does:** Generates the invoice PDF for orders and returns its URL.
+
+    **When to use it:** Use it when you need the invoice for one or more Shiprocket order ids.
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
 
     The generated invoice URL is displayed as a response.
     Multiple ids can be passed together as an array.
@@ -168,7 +193,16 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorGenerateInvoice400 | ErrorMinimal | GenerateInvoiceResponse200]:
     """ Generate Invoice
 
-     Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
+     **What it does:** Generates the invoice PDF for orders and returns its URL.
+
+    **When to use it:** Use it when you need the invoice for one or more Shiprocket order ids.
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
 
     The generated invoice URL is displayed as a response.
     Multiple ids can be passed together as an array.
@@ -207,7 +241,16 @@ async def asyncio(
 ) -> Error | ErrorGenerateInvoice400 | ErrorMinimal | GenerateInvoiceResponse200 | None:
     """ Generate Invoice
 
-     Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
+     **What it does:** Generates the invoice PDF for orders and returns its URL.
+
+    **When to use it:** Use it when you need the invoice for one or more Shiprocket order ids.
+
+    **Cost and side effects:** No wallet charge. It does not create or change orders, shipments, courier
+    bookings or money.
+
+    **How to undo:** Nothing to undo: the call changes nothing on your account.
+
+    Use this API to generate the invoice for your order by passing the respective Shiprocket order ids.
 
     The generated invoice URL is displayed as a response.
     Multiple ids can be passed together as an array.

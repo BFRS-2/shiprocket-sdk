@@ -35,7 +35,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorTrackingAuth | TrackAwbResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | Error | ErrorTrackingAuth | TrackAwbResponse200 | None:
     if response.status_code == 200:
         response_200 = TrackAwbResponse200.from_dict(response.json())
 
@@ -58,10 +58,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_403
 
     if response.status_code == 429:
-        response_429 = Error.from_dict(response.json())
-
-
-
+        response_429 = cast(Any, None)
         return response_429
 
     if client.raise_on_unexpected_status:
@@ -70,7 +67,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorTrackingAuth | TrackAwbResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | Error | ErrorTrackingAuth | TrackAwbResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -84,7 +81,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Error | ErrorTrackingAuth | TrackAwbResponse200]:
+) -> Response[Any | Error | ErrorTrackingAuth | TrackAwbResponse200]:
     """ Get Tracking through AWB
 
      Get the tracking details of your shipment by entering the AWB code of the same in the endpoint URL
@@ -99,6 +96,8 @@ def sync_detailed(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track/awb/788830567028 	|
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         awb_code (str):
 
@@ -107,7 +106,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorTrackingAuth | TrackAwbResponse200]
+        Response[Any | Error | ErrorTrackingAuth | TrackAwbResponse200]
      """
 
 
@@ -127,7 +126,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Error | ErrorTrackingAuth | TrackAwbResponse200 | None:
+) -> Any | Error | ErrorTrackingAuth | TrackAwbResponse200 | None:
     """ Get Tracking through AWB
 
      Get the tracking details of your shipment by entering the AWB code of the same in the endpoint URL
@@ -142,6 +141,8 @@ def sync(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track/awb/788830567028 	|
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         awb_code (str):
 
@@ -150,7 +151,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorTrackingAuth | TrackAwbResponse200
+        Any | Error | ErrorTrackingAuth | TrackAwbResponse200
      """
 
 
@@ -165,7 +166,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Response[Error | ErrorTrackingAuth | TrackAwbResponse200]:
+) -> Response[Any | Error | ErrorTrackingAuth | TrackAwbResponse200]:
     """ Get Tracking through AWB
 
      Get the tracking details of your shipment by entering the AWB code of the same in the endpoint URL
@@ -180,6 +181,8 @@ async def asyncio_detailed(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track/awb/788830567028 	|
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         awb_code (str):
 
@@ -188,7 +191,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorTrackingAuth | TrackAwbResponse200]
+        Response[Any | Error | ErrorTrackingAuth | TrackAwbResponse200]
      """
 
 
@@ -208,7 +211,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 
-) -> Error | ErrorTrackingAuth | TrackAwbResponse200 | None:
+) -> Any | Error | ErrorTrackingAuth | TrackAwbResponse200 | None:
     """ Get Tracking through AWB
 
      Get the tracking details of your shipment by entering the AWB code of the same in the endpoint URL
@@ -223,6 +226,8 @@ async def asyncio(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track/awb/788830567028 	|
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         awb_code (str):
 
@@ -231,7 +236,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorTrackingAuth | TrackAwbResponse200
+        Any | Error | ErrorTrackingAuth | TrackAwbResponse200
      """
 
 

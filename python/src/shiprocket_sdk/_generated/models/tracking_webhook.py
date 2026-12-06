@@ -37,8 +37,9 @@ class TrackingWebhook:
             current_status (str): Order status label, for example `IN TRANSIT`. See [Order status vs shipment
                 status](/guides/order-lifecycle/#order-status-vs-shipment-status).
             current_status_id (int): Numeric ID of `current_status`.
-            shipment_status (str): Shipment status label.
-            shipment_status_id (int): Numeric ID of `shipment_status`.
+            shipment_status (str): Shipment status label. See [Tracking statuses](/guides/tracking-statuses/).
+            shipment_status_id (int): Numeric ID of `shipment_status`: a shipment status, not the order status in
+                `current_status_id`.
             return_awb_code (str): Return AWB number, when the shipment is coming back to you (RTO) and the courier issued a
                 separate return AWB. Otherwise `""`.
             current_timestamp (str): When Shiprocket sent this webhook, as `DD MM YYYY HH:MM:SS` (for example `23 05 2023

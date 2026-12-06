@@ -64,6 +64,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -87,7 +94,18 @@ def sync_detailed(
 ) -> Response[CreateProductResponse201 | Error | ErrorValidationMinimal]:
     """ Add New Products
 
-     Use this API to add a new product to your Shiprocket account.
+     **What it does:** Adds a product to your catalogue.
+
+    **When to use it:** Use it to add a new product; `sku` must be unique, so check
+    [`listProducts`](/api/v1/ops/listProducts/) first.
+
+    **Cost and side effects:** Creates a product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add a new product to your Shiprocket account.
     Provide the required product details and any additional info to successfully add a new product to
     your product list.
 
@@ -130,7 +148,18 @@ def sync(
 ) -> CreateProductResponse201 | Error | ErrorValidationMinimal | None:
     """ Add New Products
 
-     Use this API to add a new product to your Shiprocket account.
+     **What it does:** Adds a product to your catalogue.
+
+    **When to use it:** Use it to add a new product; `sku` must be unique, so check
+    [`listProducts`](/api/v1/ops/listProducts/) first.
+
+    **Cost and side effects:** Creates a product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add a new product to your Shiprocket account.
     Provide the required product details and any additional info to successfully add a new product to
     your product list.
 
@@ -168,7 +197,18 @@ async def asyncio_detailed(
 ) -> Response[CreateProductResponse201 | Error | ErrorValidationMinimal]:
     """ Add New Products
 
-     Use this API to add a new product to your Shiprocket account.
+     **What it does:** Adds a product to your catalogue.
+
+    **When to use it:** Use it to add a new product; `sku` must be unique, so check
+    [`listProducts`](/api/v1/ops/listProducts/) first.
+
+    **Cost and side effects:** Creates a product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add a new product to your Shiprocket account.
     Provide the required product details and any additional info to successfully add a new product to
     your product list.
 
@@ -211,7 +251,18 @@ async def asyncio(
 ) -> CreateProductResponse201 | Error | ErrorValidationMinimal | None:
     """ Add New Products
 
-     Use this API to add a new product to your Shiprocket account.
+     **What it does:** Adds a product to your catalogue.
+
+    **When to use it:** Use it to add a new product; `sku` must be unique, so check
+    [`listProducts`](/api/v1/ops/listProducts/) first.
+
+    **Cost and side effects:** Creates a product. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to add a new product to your Shiprocket account.
     Provide the required product details and any additional info to successfully add a new product to
     your product list.
 

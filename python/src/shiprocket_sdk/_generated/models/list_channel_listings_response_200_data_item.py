@@ -31,8 +31,7 @@ class ListChannelListingsResponse200DataItem:
         Attributes:
             id (int | Unset): Listing id.
             title (str | Unset): Listing title on the channel.
-            image (None | str | Unset): Image URL; only emitted when hosted on the kr-shipmultichannel-mum bucket, otherwise
-                null.
+            image (None | str | Unset): Image URL; null when the image is not hosted by Shiprocket.
             price (float | Unset): Listing price.
             quantity (str | Unset): Listing quantity; empty string when null.
             sku (str | Unset): Mapped master product SKU; empty string when unmapped.

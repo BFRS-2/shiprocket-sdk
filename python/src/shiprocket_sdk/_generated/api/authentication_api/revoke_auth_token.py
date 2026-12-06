@@ -66,7 +66,17 @@ def sync_detailed(
 ) -> Response[Error | str]:
     """ Token Logout
 
-     Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
+     **What it does:** Invalidates the API token sent with the request.
+
+    **When to use it:** Call it when you retire an integration or rotate credentials.
+
+    **Cost and side effects:** No wallet charge. Requests that use the same token are rejected
+    afterwards.
+
+    **How to undo:** Sign in again with [`generateAuthToken`](/api/v1/ops/generateAuthToken/) to get a
+    new token.
+
+    Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
     credentials; subsequent requests with the same token are rejected until you sign in again with `POST
     /auth/login`.
 
@@ -96,7 +106,17 @@ def sync(
 ) -> Error | str | None:
     """ Token Logout
 
-     Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
+     **What it does:** Invalidates the API token sent with the request.
+
+    **When to use it:** Call it when you retire an integration or rotate credentials.
+
+    **Cost and side effects:** No wallet charge. Requests that use the same token are rejected
+    afterwards.
+
+    **How to undo:** Sign in again with [`generateAuthToken`](/api/v1/ops/generateAuthToken/) to get a
+    new token.
+
+    Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
     credentials; subsequent requests with the same token are rejected until you sign in again with `POST
     /auth/login`.
 
@@ -121,7 +141,17 @@ async def asyncio_detailed(
 ) -> Response[Error | str]:
     """ Token Logout
 
-     Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
+     **What it does:** Invalidates the API token sent with the request.
+
+    **When to use it:** Call it when you retire an integration or rotate credentials.
+
+    **Cost and side effects:** No wallet charge. Requests that use the same token are rejected
+    afterwards.
+
+    **How to undo:** Sign in again with [`generateAuthToken`](/api/v1/ops/generateAuthToken/) to get a
+    new token.
+
+    Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
     credentials; subsequent requests with the same token are rejected until you sign in again with `POST
     /auth/login`.
 
@@ -151,7 +181,17 @@ async def asyncio(
 ) -> Error | str | None:
     """ Token Logout
 
-     Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
+     **What it does:** Invalidates the API token sent with the request.
+
+    **When to use it:** Call it when you retire an integration or rotate credentials.
+
+    **Cost and side effects:** No wallet charge. Requests that use the same token are rejected
+    afterwards.
+
+    **How to undo:** Sign in again with [`generateAuthToken`](/api/v1/ops/generateAuthToken/) to get a
+    new token.
+
+    Invalidates the current API token. Call it when an integration is decommissioned or when you rotate
     credentials; subsequent requests with the same token are rejected until you sign in again with `POST
     /auth/login`.
 

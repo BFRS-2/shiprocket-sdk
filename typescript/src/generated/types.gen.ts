@@ -29,11 +29,11 @@ export type TrackingWebhook = {
      */
     current_status_id: number;
     /**
-     * Shipment status label.
+     * Shipment status label. See [Tracking statuses](/guides/tracking-statuses/).
      */
     shipment_status: string;
     /**
-     * Numeric ID of `shipment_status`.
+     * Numeric ID of `shipment_status`: a shipment status, not the order status in `current_status_id`.
      */
     shipment_status_id: number;
     /**
@@ -1554,21 +1554,21 @@ export type Courier = {
      */
     courier_name?: string;
     /**
-     * Freight rate for this courier.
+     * Total charge for this courier for the weight, dimensions and payment method you sent, from your account's rate card. The string `"N/A"` when no rate is found for this courier.
      */
-    rate?: number;
+    rate?: number | string;
     etd?: string;
     etd_hours?: number;
     /**
-     * Observed on the live API as string; the internal schema says number. Observed on the live API as string; the internal schema says string.
+     * Returned as a string on the live API.
      */
     base_weight?: string;
     /**
-     * Observed on the live API as string; the internal schema says integer. Observed on the live API as string; the internal schema says string.
+     * Returned as a string on the live API.
      */
     rank?: string;
     /**
-     * Return-to-origin charges.
+     * Return-to-origin (RTO) charge, debited only if the shipment comes back to you.
      */
     rto_charges?: number;
     /**
@@ -1577,8 +1577,14 @@ export type Courier = {
     is_hyperlocal?: boolean;
     estimated_delivery_days?: string;
     cod?: number;
+    /**
+     * COD charge part of `rate`. `0` when no rate is found.
+     */
     cod_charges?: number;
     cod_multiplier?: number;
+    /**
+     * Shipping (freight) part of `rate`. `0` when no rate is found.
+     */
     freight_charge?: number | number;
     is_custom_rate?: number;
     min_weight?: number;
@@ -1614,6 +1620,9 @@ export type Courier = {
     region?: number;
     local_region?: number;
     metro?: number;
+    /**
+     * Coverage fee, when it applies.
+     */
     coverage_charges?: number | number;
     description?: string;
     blocked?: number;
@@ -1622,6 +1631,14 @@ export type Courier = {
     pickup_availability?: string;
     cost?: string;
     pickup_priority?: string;
+    /**
+     * Other charges.
+     */
+    other_charges?: number;
+    /**
+     * The weight the rate was computed on. `0` when no rate is found.
+     */
+    charge_weight?: number;
 };
 
 export type InternationalCourier = {
@@ -1729,6 +1746,9 @@ export type ShipmentTrack = {
     delivered_date?: string | null;
     weight?: number | string;
     packages?: number;
+    /**
+     * Shipment status label. It comes from a different label list than `shipment_status` and `sr-status-label`: often mixed case (for example `Delivered`, `Canceled`), and for in-transit and undelivered shipments a `-<sub status>` suffix can follow (for example `In Transit-AT SOURCE HUB`). Empty for a few statuses. Compare `shipment_status` rather than this label; see [Tracking statuses](/guides/tracking-statuses/).
+     */
     current_status?: string;
     delivered_to?: string;
     destination?: string;
@@ -2752,6 +2772,10 @@ export type GenerateAuthTokenErrors = {
      * A required field is missing.
      */
     422: ErrorGenerateAuthToken422;
+    /**
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
+     */
+    429: unknown;
 };
 
 export type GenerateAuthTokenError = GenerateAuthTokenErrors[keyof GenerateAuthTokenErrors];
@@ -2794,7 +2818,7 @@ export type RevokeAuthTokenData = {
 
 export type RevokeAuthTokenErrors = {
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. For this operation the limit is counted per client IP address, not per API user, over a one-minute window: integrations that share one outbound IP address share the count. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -3316,7 +3340,7 @@ export type CreateOrderErrors = {
      */
     422: ErrorCreateOrder422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -3673,6 +3697,10 @@ export type CreateChannelOrderErrors = {
      * The request failed validation; the body names the fields in error.
      */
     422: ErrorCreateChannelOrder422;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type CreateChannelOrderError = CreateChannelOrderErrors[keyof CreateChannelOrderErrors];
@@ -3741,7 +3769,7 @@ export type UpdateOrderPickupLocationErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -3874,6 +3902,10 @@ export type UpdateDeliveryAddressErrors = {
      * The request failed validation; the body names the fields in error.
      */
     422: ErrorValidationMinimal;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type UpdateDeliveryAddressError = UpdateDeliveryAddressErrors[keyof UpdateDeliveryAddressErrors];
@@ -4193,7 +4225,7 @@ export type UpdateOrderErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -4342,7 +4374,7 @@ export type CancelOrdersErrors = {
      */
     422: ErrorCancelOrders422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -4400,6 +4432,15 @@ export type AddOrderInventoryData = {
     query?: never;
     url: '/orders/fulfill';
 };
+
+export type AddOrderInventoryErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
+};
+
+export type AddOrderInventoryError = AddOrderInventoryErrors[keyof AddOrderInventoryErrors];
 
 export type AddOrderInventoryResponses = {
     /**
@@ -4469,7 +4510,7 @@ export type MapOrderProductsErrors = {
      */
     404: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -4558,7 +4599,7 @@ export type ImportOrdersErrors = {
      */
     422: ErrorValidationMinimal;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -4666,7 +4707,7 @@ export type AssignAwbErrors = {
      */
     422: ErrorAssignAwb422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -4732,6 +4773,10 @@ export type ListCouriersData = {
 };
 
 export type ListCouriersErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
     /**
      * The courier list is temporarily unavailable.
      *
@@ -4993,9 +5038,9 @@ export type CheckServiceabilityErrors = {
      */
     422: ErrorCheckServiceability422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
      */
-    429: Error;
+    429: unknown;
     /**
      * No shipping plan could be found for your account (`Plan ID not found`).
      */
@@ -5135,6 +5180,10 @@ export type RequestPickupErrors = {
      */
     403: Error;
     /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
+    /**
      * The pickup could not be requested.
      *
      * - Example: `Duplicate request for pickup generation`.
@@ -5270,6 +5319,10 @@ export type UpdateBlockedPincodesErrors = {
      */
     401: ErrorUpdateBlockedPincodes401;
     /**
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
+     */
+    429: unknown;
+    /**
      * The block list could not be read or updated (`failed to update blocked pincodes`).
      */
     500: ErrorUpdateBlockedPincodes500;
@@ -5343,6 +5396,10 @@ export type ListBlockedPincodesErrors = {
      * - The body is plain text (`Unauthorized` or `Invalid Token`); JSON is returned only when the token resolves to no account.
      */
     401: ErrorListBlockedPincodes401;
+    /**
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
+     */
+    429: unknown;
     /**
      * The block list could not be read, or the CSV failed (`failed to generate download link`).
      */
@@ -5627,6 +5684,10 @@ export type ListOrdersErrors = {
      * - An unexpected failure returns `Something went wrong.`.
      */
     422: ErrorListOrders422;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type ListOrdersError = ListOrdersErrors[keyof ListOrdersErrors];
@@ -6146,6 +6207,13 @@ export type GetOrderErrors = {
      * The API user does not have permission for this operation.
      */
     403: Error;
+    /**
+     * Too many requests. The limit is counted per API user over a one-minute window. This operation sends no `Retry-After`: wait 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: {
+        status?: number;
+        message?: string;
+    };
 };
 
 export type GetOrderError = GetOrderErrors[keyof GetOrderErrors];
@@ -6190,6 +6258,15 @@ export type ExportOrdersData = {
     query?: never;
     url: '/orders/export';
 };
+
+export type ExportOrdersErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
+};
+
+export type ExportOrdersError = ExportOrdersErrors[keyof ExportOrdersErrors];
 
 export type ExportOrdersResponses = {
     /**
@@ -6388,6 +6465,10 @@ export type CreateReturnOrderErrors = {
      * The request failed validation; the body names the fields in error.
      */
     422: ErrorCreateReturnOrder422;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type CreateReturnOrderError = CreateReturnOrderErrors[keyof CreateReturnOrderErrors];
@@ -6666,7 +6747,7 @@ export type CreateExchangeOrderData = {
         return_weight: number;
         qc_check?: string;
         /**
-         * Optional channel order ID of the original forward (non-return) order on channel_id for the company. Must exist; the validator then errors with 'Order X is not delivered.' when the order's status is DELIVERED (the check is inverted in code), and each order_items SKU must be a product of that order. When present, the matched order's internal ID is merged as existing_order_id. Must be an order on `channel_id` for your account, and every `order_items[].sku` must exist on it. Currently a forward order in DELIVERED status is refused with "Order X is not delivered." (inverted check); do not send this key until that is fixed.
+         * Must be an order on `channel_id` for your account, and every `order_items[].sku` must exist on it. Currently a forward order in DELIVERED status is refused with "Order X is not delivered." (inverted check); do not send this key until that is fixed.
          */
         forward_order_id?: string;
         /**
@@ -6704,7 +6785,7 @@ export type CreateExchangeOrderErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -7224,7 +7305,7 @@ export type UpdateReturnOrderErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -7390,6 +7471,10 @@ export type ListReturnOrdersErrors = {
      * The paging values are out of range: `per_page` above 500, or `page` above 100.
      */
     422: Error;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type ListReturnOrdersError = ListReturnOrdersErrors[keyof ListReturnOrdersErrors];
@@ -7569,7 +7654,7 @@ export type ListShipmentsData = {
          */
         to?: string;
         /**
-         * Pickup address code (max 255 chars, trimmed); resolved on read replica to a non-inactive shipping address of the company and used to filter shipments by pickup_address_id. Unknown codes are silently ignored (no filter applied).
+         * Pickup address code (max 255 chars, trimmed); resolved to an active pickup address of your account and used to filter shipments by pickup_address_id. Unknown codes are silently ignored (no filter applied).
          */
         pickup_location?: string;
         /**
@@ -7600,7 +7685,7 @@ export type ListShipmentsErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -7741,6 +7826,15 @@ export type GetShipmentData = {
     url: '/shipments/{shipment_id}';
 };
 
+export type GetShipmentErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
+};
+
+export type GetShipmentError = GetShipmentErrors[keyof GetShipmentErrors];
+
 export type GetShipmentResponses = {
     /**
      * The shipment's details; an empty object means no matching shipment.
@@ -7800,7 +7894,7 @@ export type CancelShipmentsErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -7871,7 +7965,7 @@ export type CreateManifestErrors = {
      */
     404: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -7955,7 +8049,7 @@ export type PrintManifestErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -8027,6 +8121,10 @@ export type GenerateLabelErrors = {
      * - Examples: `The shipment id must be an array.`, `The shipment id field is required.`.
      */
     422: ErrorGenerateLabel422;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type GenerateLabelError = GenerateLabelErrors[keyof GenerateLabelErrors];
@@ -8100,7 +8198,7 @@ export type GenerateLabelInvoiceErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -8173,6 +8271,10 @@ export type GenerateInvoiceErrors = {
      * The API user does not have permission for this operation.
      */
     403: Error;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
     /**
      * Something went wrong on our side; retry, and contact support if it persists.
      */
@@ -8515,6 +8617,10 @@ export type CreateForwardShipmentErrors = {
      * The request failed validation; the body names the fields in error.
      */
     422: ErrorCreateForwardShipment422;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type CreateForwardShipmentError = CreateForwardShipmentErrors[keyof CreateForwardShipmentErrors];
@@ -8842,7 +8948,7 @@ export type CreateReturnShipmentData = {
          */
         weight: number;
         /**
-         * Return reason (id from return_reasons for internal web requests; free string required for Havells marketplace-shipped returns). Send the reason name exactly as listed by Shiprocket (case-insensitive), not a numeric id; an unknown value returns 400 with the accepted list.
+         * Return reason. Send the reason name exactly as listed by Shiprocket (case-insensitive), not a numeric id; an unknown value returns 400 with the accepted list.
          */
         return_reason?: string;
         /**
@@ -8887,6 +8993,10 @@ export type CreateReturnShipmentErrors = {
      * The request failed validation; the body names the fields in error.
      */
     422: ErrorValidation;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type CreateReturnShipmentError = CreateReturnShipmentErrors[keyof CreateReturnShipmentErrors];
@@ -9072,6 +9182,10 @@ export type ListNdrShipmentsErrors = {
      * - The NDR operations answer 403, not 401, for token problems, so check the token first.
      */
     403: ErrorMinimal;
+    /**
+     * Too many requests. For this operation the limit is counted per client IP address, not per API user, over a one-minute window: integrations that share one outbound IP address share the count. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
     /**
      * The request failed because of a filter combination that does not work on this operation.
      *
@@ -9314,7 +9428,7 @@ export type GetNdrShipmentErrors = {
      */
     403: ErrorMinimal;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. For this operation the limit is counted per client IP address, not per API user, over a one-minute window: integrations that share one outbound IP address share the count. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -9537,7 +9651,7 @@ export type SubmitNdrActionErrors = {
      */
     403: ErrorSubmitNdrAction403;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. For this operation the limit is counted per client IP address, not per API user, over a one-minute window: integrations that share one outbound IP address share the count. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -9617,9 +9731,9 @@ export type TrackAwbErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
      */
-    429: Error;
+    429: unknown;
 };
 
 export type TrackAwbError = TrackAwbErrors[keyof TrackAwbErrors];
@@ -9640,7 +9754,7 @@ export type TrackAwbResponses = {
              */
             track_status?: 0 | 1;
             /**
-             * Shipment status code; empty string when unknown.
+             * Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/)); empty string when unknown.
              */
             shipment_status?: number | string;
             shipment_track?: Array<ShipmentTrack>;
@@ -9649,9 +9763,12 @@ export type TrackAwbResponses = {
                 status?: string;
                 activity?: string;
                 location?: string;
+                /**
+                 * Shipment status ID the scan maps to, or `NA` when it maps to none. See [Tracking statuses](/guides/tracking-statuses/).
+                 */
                 'sr-status'?: string;
                 /**
-                 * Added only for DTDC couriers (or non-production) when sr-status is present.
+                 * Label for `sr-status` (the same labels as the webhook `shipment_status`), or `NA`. May be absent on older scans from some couriers.
                  */
                 'sr-status-label'?: string;
                 /**
@@ -9733,6 +9850,10 @@ export type TrackAwbsErrors = {
      */
     400: Error;
     /**
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
+     */
+    429: unknown;
+    /**
      * Something went wrong on our side; retry, and contact support if it persists.
      */
     500: ErrorMinimal;
@@ -9765,7 +9886,7 @@ export type TrackAwbsResponses = {
                  */
                 track_status?: number;
                 /**
-                 * Numeric Shiprocket shipment status code.
+                 * Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/)).
                  */
                 shipment_status?: number;
                 /**
@@ -9794,7 +9915,7 @@ export type TrackAwbsResponses = {
                      */
                     packages?: number;
                     /**
-                     * Human-readable status; for in-transit/undelivered a '-<sub_status>' suffix is appended when present.
+                     * Shipment status label. It comes from a different label list than `shipment_status` and `sr-status-label`: often mixed case (for example `Delivered`, `Canceled`), and for in-transit and undelivered shipments a `-<sub status>` suffix can follow (for example `In Transit-AT SOURCE HUB`). Empty for a few statuses. Compare `shipment_status` rather than this label; see [Tracking statuses](/guides/tracking-statuses/).
                      */
                     current_status?: string;
                     /**
@@ -9858,9 +9979,12 @@ export type TrackAwbsResponses = {
                     activity?: string;
                     location?: string;
                     /**
-                     * Shiprocket status code for the scan
+                     * Shipment status ID the scan maps to, or `NA` when it maps to none. See [Tracking statuses](/guides/tracking-statuses/).
                      */
                     'sr-status'?: string;
+                    /**
+                     * Label for `sr-status` (the same labels as the webhook `shipment_status`), or `NA`. May be absent on older scans from some couriers.
+                     */
                     'sr-status-label'?: string;
                     /**
                      * Latitude the scan was recorded at, when the courier shares it.
@@ -9956,9 +10080,12 @@ export type TrackShipmentErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user over a one-minute window. This operation sends no `Retry-After`: wait 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
-    429: Error;
+    429: {
+        status?: number;
+        message?: string;
+    };
 };
 
 export type TrackShipmentError = TrackShipmentErrors[keyof TrackShipmentErrors];
@@ -9978,7 +10105,7 @@ export type TrackShipmentResponses = {
              */
             track_status: 0 | 1;
             /**
-             * Numeric Shiprocket shipment status; present only in the SR-GO / tracking_details branch (empty string when the shipment status is unset).
+             * Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/)); empty string when the shipment status is unset.
              */
             shipment_status?: number;
             /**
@@ -9994,6 +10121,9 @@ export type TrackShipmentResponses = {
                 delivered_date?: string | null;
                 weight?: number | string;
                 packages?: number;
+                /**
+                 * Shipment status label. It comes from a different label list than `shipment_status` and `sr-status-label`: often mixed case (for example `Delivered`, `Canceled`), and for in-transit and undelivered shipments a `-<sub status>` suffix can follow (for example `In Transit-AT SOURCE HUB`). Empty for a few statuses. Compare `shipment_status` rather than this label; see [Tracking statuses](/guides/tracking-statuses/).
+                 */
                 current_status?: string;
                 delivered_to?: string;
                 destination?: string;
@@ -10053,9 +10183,15 @@ export type TrackShipmentResponses = {
                 status?: string;
                 activity?: string;
                 location?: string;
+                /**
+                 * Shipment status ID the scan maps to, or `NA` when it maps to none. See [Tracking statuses](/guides/tracking-statuses/).
+                 */
                 'sr-status'?: string;
                 id?: number;
                 ship_track_id?: number;
+                /**
+                 * Label for `sr-status` (the same labels as the webhook `shipment_status`), or `NA`. May be absent on older scans from some couriers.
+                 */
                 'sr-status-label'?: string;
                 /**
                  * Latitude the scan was recorded at, when the courier shares it. Returned by the tracking service; absent or empty when the courier has not supplied the data.
@@ -10075,7 +10211,7 @@ export type TrackShipmentResponses = {
              */
             etd?: string;
             /**
-             * Present only when track_status=0 from the service-level guard branches. Values seen in source: 'Unauthorized, You do not have permission to perform this action', 'Unauthorized, You can not track hyperlocal shipment', 'Aahh! There is no activities found in our DB. Please have some patience it will be updated soon.', 'Your shipment has got cancelled, kindly reassign it.'
+             * Present only when track_status=0. Possible values: 'Unauthorized, You do not have permission to perform this action', 'Unauthorized, You can not track hyperlocal shipment', 'Aahh! There is no activities found in our DB. Please have some patience it will be updated soon.', 'Your shipment has got cancelled, kindly reassign it.'
              */
             error?: string;
             /**
@@ -10149,9 +10285,9 @@ export type TrackOrderErrors = {
      */
     404: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
      */
-    429: Error;
+    429: unknown;
 };
 
 export type TrackOrderError = TrackOrderErrors[keyof TrackOrderErrors];
@@ -10170,7 +10306,7 @@ export type TrackOrderResponses = {
              */
             track_status?: 1;
             /**
-             * Numeric Shiprocket shipment status code (empty string if the shipment has no status).
+             * Shipment status ID (see [Tracking statuses](/guides/tracking-statuses/)); empty string if the shipment has no status.
              */
             shipment_status?: number;
             shipment_track?: Array<{
@@ -10199,7 +10335,7 @@ export type TrackOrderResponses = {
                  */
                 packages?: number;
                 /**
-                 * Human-readable shipment status; in-transit/undelivered statuses may be suffixed with '-<sub-status>'.
+                 * Shipment status label. It comes from a different label list than `shipment_status` and `sr-status-label`: often mixed case (for example `Delivered`, `Canceled`), and for in-transit and undelivered shipments a `-<sub status>` suffix can follow (for example `In Transit-AT SOURCE HUB`). Empty for a few statuses. Compare `shipment_status` rather than this label; see [Tracking statuses](/guides/tracking-statuses/).
                  */
                 current_status?: string;
                 /**
@@ -10262,7 +10398,13 @@ export type TrackOrderResponses = {
                 status?: string;
                 activity?: string;
                 location?: string;
+                /**
+                 * Shipment status ID the scan maps to, or `NA` when it maps to none. See [Tracking statuses](/guides/tracking-statuses/).
+                 */
                 'sr-status'?: string;
+                /**
+                 * Label for `sr-status` (the same labels as the webhook `shipment_status`), or `NA`. May be absent on older scans from some couriers.
+                 */
                 'sr-status-label'?: string;
                 /**
                  * Latitude the scan was recorded at, when the courier shares it. Returned by the tracking service; absent or empty when the courier has not supplied the data.
@@ -10375,9 +10517,12 @@ export type ListPickupLocationsErrors = {
      */
     422: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user over a one-minute window. This operation sends no `Retry-After`: wait 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
-    429: Error;
+    429: {
+        status?: number;
+        message?: string;
+    };
 };
 
 export type ListPickupLocationsError = ListPickupLocationsErrors[keyof ListPickupLocationsErrors];
@@ -10691,7 +10836,7 @@ export type AddPickupLocationErrors = {
      */
     422: ErrorAddPickupLocation422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -10838,7 +10983,7 @@ export type TrackInternationalOrdersErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -11237,7 +11382,7 @@ export type SubmitInternationalKycErrors = {
      */
     422: ErrorSubmitInternationalKyc422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -11324,7 +11469,7 @@ export type AddInternationalBankDetailsErrors = {
      */
     422: ErrorAddInternationalBankDetails422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -11729,7 +11874,7 @@ export type CreateInternationalOrderErrors = {
      */
     422: ErrorCreateInternationalOrder422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -12159,7 +12304,7 @@ export type UpdateInternationalOrderErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -12553,7 +12698,7 @@ export type CreateInternationalShipmentErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -12798,7 +12943,7 @@ export type CheckInternationalServiceabilityErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -13006,7 +13151,7 @@ export type AssignInternationalAwbErrors = {
      */
     424: ErrorAssignInternationalAwb424;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -13195,7 +13340,7 @@ export type GenerateInternationalManifestErrors = {
      */
     404: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -13253,7 +13398,7 @@ export type GetWalletBalanceErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -13345,6 +13490,10 @@ export type ListProductsErrors = {
      * The paging values are out of range: `per_page` above 500, or `page` above 100.
      */
     422: Error;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type ListProductsError = ListProductsErrors[keyof ListProductsErrors];
@@ -13629,6 +13778,10 @@ export type CreateProductErrors = {
      * The request failed validation; the body names the fields in error.
      */
     422: ErrorValidationMinimal;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type CreateProductError = CreateProductErrors[keyof CreateProductErrors];
@@ -13676,7 +13829,7 @@ export type GetProductErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -13789,7 +13942,7 @@ export type ConvertToQcProductErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -13846,7 +13999,7 @@ export type ImportProductsErrors = {
      */
     422: ErrorImportProducts422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -13875,6 +14028,15 @@ export type GetProductImportSampleData = {
     query?: never;
     url: '/products/sample';
 };
+
+export type GetProductImportSampleErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
+};
+
+export type GetProductImportSampleError = GetProductImportSampleErrors[keyof GetProductImportSampleErrors];
 
 export type GetProductImportSampleResponses = {
     /**
@@ -13933,6 +14095,10 @@ export type ListChannelListingsErrors = {
      * The paging values are out of range: `per_page` above 500, or `page` above 100.
      */
     422: Error;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type ListChannelListingsError = ListChannelListingsErrors[keyof ListChannelListingsErrors];
@@ -13952,7 +14118,7 @@ export type ListChannelListingsResponses = {
              */
             title?: string;
             /**
-             * Image URL; only emitted when hosted on the kr-shipmultichannel-mum bucket, otherwise null.
+             * Image URL; null when the image is not hosted by Shiprocket.
              */
             image?: string | null;
             /**
@@ -14104,7 +14270,7 @@ export type MapChannelProductErrors = {
      */
     404: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -14161,7 +14327,7 @@ export type ImportListingMappingsErrors = {
      */
     404: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -14191,6 +14357,15 @@ export type ExportMappedListingsData = {
     url: '/listings/export/mapped';
 };
 
+export type ExportMappedListingsErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
+};
+
+export type ExportMappedListingsError = ExportMappedListingsErrors[keyof ExportMappedListingsErrors];
+
 export type ExportMappedListingsResponses = {
     /**
      * The `download_url` of a CSV of your mapped products.
@@ -14206,6 +14381,15 @@ export type ExportUnmappedListingsData = {
     query?: never;
     url: '/listings/export/unmapped';
 };
+
+export type ExportUnmappedListingsErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
+};
+
+export type ExportUnmappedListingsError = ExportUnmappedListingsErrors[keyof ExportUnmappedListingsErrors];
 
 export type ExportUnmappedListingsResponses = {
     /**
@@ -14233,7 +14417,7 @@ export type GetListingImportSampleErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -14275,6 +14459,10 @@ export type ListChannelsData = {
 };
 
 export type ListChannelsErrors = {
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
     /**
      * Your channels could not be fetched; retry, and contact support if it persists.
      */
@@ -14513,7 +14701,7 @@ export type CreateCustomChannelErrors = {
      */
     422: ErrorValidation;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**
@@ -14678,7 +14866,7 @@ export type ListInventoryErrors = {
      */
     422: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -14786,7 +14974,7 @@ export type UpdateInventoryErrors = {
      */
     404: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -14828,7 +15016,7 @@ export type ListCountriesData = {
 
 export type ListCountriesErrors = {
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. For this operation the limit is counted per client IP address, not per API user, over a one-minute window: integrations that share one outbound IP address share the count. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -14910,7 +15098,7 @@ export type ListCountryZonesData = {
 
 export type ListCountryZonesErrors = {
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. For this operation the limit is counted per client IP address, not per API user, over a one-minute window: integrations that share one outbound IP address share the count. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -14988,9 +15176,9 @@ export type GetPostcodeDetailsErrors = {
      */
     422: ErrorGetPostcodeDetails422;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The response has no body and no rate-limit headers: wait 60 seconds, then retry the same request.
      */
-    429: Error;
+    429: unknown;
 };
 
 export type GetPostcodeDetailsError = GetPostcodeDetailsErrors[keyof GetPostcodeDetailsErrors];
@@ -15063,7 +15251,7 @@ export type GetAccountStatementErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
 };
@@ -15201,6 +15389,10 @@ export type ListBillingDiscrepanciesErrors = {
      * The paging values are out of range: `per_page` above 500, or `page` above 100.
      */
     422: Error;
+    /**
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
+     */
+    429: Error;
 };
 
 export type ListBillingDiscrepanciesError = ListBillingDiscrepanciesErrors[keyof ListBillingDiscrepanciesErrors];
@@ -15331,7 +15523,7 @@ export type GetImportResultsErrors = {
      */
     403: Error;
     /**
-     * Too many requests — retry after the interval in the rate-limit headers.
+     * Too many requests. The limit is counted per API user, shared across operations, over a one-minute window. Wait the number of seconds in `Retry-After` when it is present, otherwise 60 seconds, then retry the same request. A `429` can also come with no body and no rate-limit headers: wait 60 seconds, then retry.
      */
     429: Error;
     /**

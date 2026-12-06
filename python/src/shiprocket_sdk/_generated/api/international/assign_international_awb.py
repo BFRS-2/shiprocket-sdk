@@ -131,7 +131,21 @@ def sync_detailed(
 ) -> Response[AssignInternationalAwbResponse200 | Error | ErrorAssignInternationalAwb400 | ErrorAssignInternationalAwb424 | ErrorValidation]:
     """ AWB Assignment
 
-     This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
+     **What it does:** Assigns a courier and an AWB to an international shipment.
+
+    **When to use it:** Use it after the international order is created. Read the shipment with
+    [`getShipment`](/api/v1/ops/getShipment/) first and do not call it when `awb` is already set.
+
+    **Cost and side effects:** Books the courier and charges the shipping cost to your wallet. Below the
+    minimum wallet balance no AWB is assigned (`status_code: 350`) ([wallet costs](/guides/rate-limits-
+    and-retries/#no-test-environment)). A shipment that already has an AWB is refused with `AWB is
+    already assigned` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the shipment with [`cancelShipments`](/api/v1/ops/cancelShipments/) before
+    it is Out for Pickup.
+
+    This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
     number that helps you track the shipment and get details about it.
 
     Args:
@@ -165,7 +179,21 @@ def sync(
 ) -> AssignInternationalAwbResponse200 | Error | ErrorAssignInternationalAwb400 | ErrorAssignInternationalAwb424 | ErrorValidation | None:
     """ AWB Assignment
 
-     This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
+     **What it does:** Assigns a courier and an AWB to an international shipment.
+
+    **When to use it:** Use it after the international order is created. Read the shipment with
+    [`getShipment`](/api/v1/ops/getShipment/) first and do not call it when `awb` is already set.
+
+    **Cost and side effects:** Books the courier and charges the shipping cost to your wallet. Below the
+    minimum wallet balance no AWB is assigned (`status_code: 350`) ([wallet costs](/guides/rate-limits-
+    and-retries/#no-test-environment)). A shipment that already has an AWB is refused with `AWB is
+    already assigned` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the shipment with [`cancelShipments`](/api/v1/ops/cancelShipments/) before
+    it is Out for Pickup.
+
+    This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
     number that helps you track the shipment and get details about it.
 
     Args:
@@ -194,7 +222,21 @@ async def asyncio_detailed(
 ) -> Response[AssignInternationalAwbResponse200 | Error | ErrorAssignInternationalAwb400 | ErrorAssignInternationalAwb424 | ErrorValidation]:
     """ AWB Assignment
 
-     This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
+     **What it does:** Assigns a courier and an AWB to an international shipment.
+
+    **When to use it:** Use it after the international order is created. Read the shipment with
+    [`getShipment`](/api/v1/ops/getShipment/) first and do not call it when `awb` is already set.
+
+    **Cost and side effects:** Books the courier and charges the shipping cost to your wallet. Below the
+    minimum wallet balance no AWB is assigned (`status_code: 350`) ([wallet costs](/guides/rate-limits-
+    and-retries/#no-test-environment)). A shipment that already has an AWB is refused with `AWB is
+    already assigned` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the shipment with [`cancelShipments`](/api/v1/ops/cancelShipments/) before
+    it is Out for Pickup.
+
+    This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
     number that helps you track the shipment and get details about it.
 
     Args:
@@ -228,7 +270,21 @@ async def asyncio(
 ) -> AssignInternationalAwbResponse200 | Error | ErrorAssignInternationalAwb400 | ErrorAssignInternationalAwb424 | ErrorValidation | None:
     """ AWB Assignment
 
-     This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
+     **What it does:** Assigns a courier and an AWB to an international shipment.
+
+    **When to use it:** Use it after the international order is created. Read the shipment with
+    [`getShipment`](/api/v1/ops/getShipment/) first and do not call it when `awb` is already set.
+
+    **Cost and side effects:** Books the courier and charges the shipping cost to your wallet. Below the
+    minimum wallet balance no AWB is assigned (`status_code: 350`) ([wallet costs](/guides/rate-limits-
+    and-retries/#no-test-environment)). A shipment that already has an AWB is refused with `AWB is
+    already assigned` ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
+
+    **How to undo:** Cancel the shipment with [`cancelShipments`](/api/v1/ops/cancelShipments/) before
+    it is Out for Pickup.
+
+    This API can be used to assign the AWB (Air Waybill Number) to your shipment. The AWB is a unique
     number that helps you track the shipment and get details about it.
 
     Args:

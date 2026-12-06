@@ -107,7 +107,19 @@ def sync_detailed(
 ) -> Response[Error | ErrorImportListingMappings400 | ImportListingMappingsResponse200]:
     """ Import Catalog Mappings
 
-     Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
+     **What it does:** Imports channel-to-master catalogue mappings from a CSV file.
+
+    **When to use it:** Use it for bulk mapping. Get the layout from
+    [`getListingImportSample`](/api/v1/ops/getListingImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Changes catalogue mappings. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
 
     No other body parameters are required.
 
@@ -142,7 +154,19 @@ def sync(
 ) -> Error | ErrorImportListingMappings400 | ImportListingMappingsResponse200 | None:
     """ Import Catalog Mappings
 
-     Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
+     **What it does:** Imports channel-to-master catalogue mappings from a CSV file.
+
+    **When to use it:** Use it for bulk mapping. Get the layout from
+    [`getListingImportSample`](/api/v1/ops/getListingImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Changes catalogue mappings. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
 
     No other body parameters are required.
 
@@ -172,7 +196,19 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorImportListingMappings400 | ImportListingMappingsResponse200]:
     """ Import Catalog Mappings
 
-     Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
+     **What it does:** Imports channel-to-master catalogue mappings from a CSV file.
+
+    **When to use it:** Use it for bulk mapping. Get the layout from
+    [`getListingImportSample`](/api/v1/ops/getListingImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Changes catalogue mappings. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
 
     No other body parameters are required.
 
@@ -207,7 +243,19 @@ async def asyncio(
 ) -> Error | ErrorImportListingMappings400 | ImportListingMappingsResponse200 | None:
     """ Import Catalog Mappings
 
-     Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
+     **What it does:** Imports channel-to-master catalogue mappings from a CSV file.
+
+    **When to use it:** Use it for bulk mapping. Get the layout from
+    [`getListingImportSample`](/api/v1/ops/getListingImportSample/) and the result from
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Changes catalogue mappings. No wallet charge. What a repeat of the same
+    request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import a CSV file containing channel catalogue to the master catalogue mappings.
 
     No other body parameters are required.
 

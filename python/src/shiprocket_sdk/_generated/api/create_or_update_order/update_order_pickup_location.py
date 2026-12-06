@@ -109,7 +109,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorMinimal | ErrorUpdateOrderPickupLocation400 | UpdateOrderPickupLocationResponse200]:
     """ Change/Update Pickup Location of Created Orders
 
-     Using this API, you can modify the pickup location of an already created order. Multiple order ids
+     **What it does:** Moves one or more existing orders to another pickup location already saved on your
+    account.
+
+    **When to use it:** Use it when orders carry the wrong pickup location; get the location names from
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/).
+
+    **Cost and side effects:** Changes existing orders. No wallet charge.
+
+    **How to undo:** Send the request again with the previous pickup location.
+
+    Using this API, you can modify the pickup location of an already created order. Multiple order ids
     can be passed to update their pickup location together.
 
     **Note:**
@@ -149,7 +159,17 @@ def sync(
 ) -> Error | ErrorMinimal | ErrorUpdateOrderPickupLocation400 | UpdateOrderPickupLocationResponse200 | None:
     """ Change/Update Pickup Location of Created Orders
 
-     Using this API, you can modify the pickup location of an already created order. Multiple order ids
+     **What it does:** Moves one or more existing orders to another pickup location already saved on your
+    account.
+
+    **When to use it:** Use it when orders carry the wrong pickup location; get the location names from
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/).
+
+    **Cost and side effects:** Changes existing orders. No wallet charge.
+
+    **How to undo:** Send the request again with the previous pickup location.
+
+    Using this API, you can modify the pickup location of an already created order. Multiple order ids
     can be passed to update their pickup location together.
 
     **Note:**
@@ -184,7 +204,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorMinimal | ErrorUpdateOrderPickupLocation400 | UpdateOrderPickupLocationResponse200]:
     """ Change/Update Pickup Location of Created Orders
 
-     Using this API, you can modify the pickup location of an already created order. Multiple order ids
+     **What it does:** Moves one or more existing orders to another pickup location already saved on your
+    account.
+
+    **When to use it:** Use it when orders carry the wrong pickup location; get the location names from
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/).
+
+    **Cost and side effects:** Changes existing orders. No wallet charge.
+
+    **How to undo:** Send the request again with the previous pickup location.
+
+    Using this API, you can modify the pickup location of an already created order. Multiple order ids
     can be passed to update their pickup location together.
 
     **Note:**
@@ -224,7 +254,17 @@ async def asyncio(
 ) -> Error | ErrorMinimal | ErrorUpdateOrderPickupLocation400 | UpdateOrderPickupLocationResponse200 | None:
     """ Change/Update Pickup Location of Created Orders
 
-     Using this API, you can modify the pickup location of an already created order. Multiple order ids
+     **What it does:** Moves one or more existing orders to another pickup location already saved on your
+    account.
+
+    **When to use it:** Use it when orders carry the wrong pickup location; get the location names from
+    [`listPickupLocations`](/api/v1/ops/listPickupLocations/).
+
+    **Cost and side effects:** Changes existing orders. No wallet charge.
+
+    **How to undo:** Send the request again with the previous pickup location.
+
+    Using this API, you can modify the pickup location of an already created order. Multiple order ids
     can be passed to update their pickup location together.
 
     **Note:**

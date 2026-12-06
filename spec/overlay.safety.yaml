@@ -2,8 +2,8 @@ overlay: 1.0.0
 info:
   title: "Shiprocket API v1: safety labels"
   version: 1.0.0
-  description: "Adds machine-readable safety labels to every operation of https://apidocs.shiprocket.in/api/v1/openapi.yaml: whether a call changes data, books a courier or moves money (x-side-effect), whether it charges your wallet (x-cost), whether and how it can be undone (x-reversible, x-reversible-how), and whether a repeat is safe (x-idempotent, x-idempotency-key-field, x-retry-safe). What each value means: https://apidocs.shiprocket.in/guides/use-with-ai-agents/#safety-labels"
-extends: https://apidocs.shiprocket.in/api/v1/openapi.yaml
+  description: "Adds machine-readable safety labels to every operation of https://example.com/openapi.yaml: whether a call changes data, books a courier or moves money (x-side-effect), whether it charges your wallet (x-cost), whether and how it can be undone (x-reversible, x-reversible-how), and whether a repeat is safe (x-idempotent, x-idempotency-key-field, x-retry-safe). What each value means: https://example.com/use-with-ai-agents"
+extends: https://example.com/openapi.yaml
 actions:
   - target: $.paths['/auth/login'].post
     description: "generateAuthToken: safety labels"
@@ -12,7 +12,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://example.com/rate-limits-and-retries
   - target: $.paths['/auth/logout'].post
     description: "revokeAuthToken: safety labels"
     update:
@@ -21,7 +21,7 @@ actions:
       x-reversible: true
       x-reversible-how: Sign in again with POST /auth/login to get a new token.
       x-idempotent: false
-      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/create/adhoc'].post
     description: "createOrder: safety labels"
     update:
@@ -31,7 +31,7 @@ actions:
       x-reversible-how: Cancel the order with POST /orders/cancel. The cancelled order stays on your account, and its order_id cannot be used for a new order.
       x-idempotent: true
       x-idempotency-key-field: order_id
-      x-retry-safe: "Yes, with the same order_id: when it already exists on the same channel, the existing order is returned and no new order is created. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries"
+      x-retry-safe: "Yes, with the same order_id: when it already exists on the same channel, the existing order is returned and no new order is created. See https://example.com/rate-limits-and-retries"
   - target: $.paths['/orders/create'].post
     description: "createChannelOrder: safety labels"
     update:
@@ -40,7 +40,7 @@ actions:
       x-reversible: partial
       x-reversible-how: Cancel the order with POST /orders/cancel. The cancelled order stays on your account, and its order_id cannot be used for a new order.
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/address/pickup'].patch
     description: "updateOrderPickupLocation: safety labels"
     update:
@@ -48,7 +48,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/address/update'].post
     description: "updateDeliveryAddress: safety labels"
     update:
@@ -56,7 +56,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/update/adhoc'].post
     description: "updateOrder: safety labels"
     update:
@@ -64,7 +64,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/cancel'].post
     description: "cancelOrders: safety labels"
     update:
@@ -72,7 +72,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: true
-      x-retry-safe: "Yes. An order that is already cancelled is acknowledged again with is_duplicate_request: 1. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries"
+      x-retry-safe: "Yes. An order that is already cancelled is acknowledged again with is_duplicate_request: 1. See https://example.com/rate-limits-and-retries"
   - target: $.paths['/orders/fulfill'].patch
     description: "addOrderInventory: safety labels"
     update:
@@ -80,7 +80,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/mapping'].patch
     description: "mapOrderProducts: safety labels"
     update:
@@ -88,7 +88,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/import'].post
     description: "importOrders: safety labels"
     update:
@@ -96,7 +96,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/assign/awb'].post
     description: "assignAwb: safety labels"
     update:
@@ -105,7 +105,7 @@ actions:
       x-reversible: partial
       x-reversible-how: Cancel the shipment with POST /orders/cancel/shipment/awbs before it is Out for Pickup.
       x-idempotent: false
-      x-retry-safe: No. Read the shipment first; if it already has an AWB, do not assign again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: No. Read the shipment first; if it already has an AWB, do not assign again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/courierListWithCounts'].get
     description: "listCouriers: safety labels"
     update:
@@ -113,7 +113,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/serviceability/'].get
     description: "checkServiceability: safety labels"
     update:
@@ -121,7 +121,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/generate/pickup'].post
     description: "requestPickup: safety labels"
     update:
@@ -129,7 +129,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: true
-      x-retry-safe: Yes. A shipment already in the pickup queue is refused with 400 Already in Pickup Queue., so a repeat cannot book a second pickup. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A shipment already in the pickup queue is refused with 400 Already in Pickup Queue., so a repeat cannot book a second pickup. See https://example.com/rate-limits-and-retries
   - target: $.paths['/blocked-pincodes/upload'].post
     description: "updateBlockedPincodes: safety labels"
     update:
@@ -138,7 +138,7 @@ actions:
       x-reversible: true
       x-reversible-how: Send the same pincodes with the other action (block or unblock).
       x-idempotent: true
-      x-retry-safe: Yes. Both actions can be repeated for pincodes that are already blocked or already removed. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. Both actions can be repeated for pincodes that are already blocked or already removed. See https://example.com/rate-limits-and-retries
   - target: $.paths['/block-pincodes/get'].get
     description: "listBlockedPincodes: safety labels"
     update:
@@ -146,7 +146,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders'].get
     description: "listOrders: safety labels"
     update:
@@ -154,7 +154,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/show/{id}'].get
     description: "getOrder: safety labels"
     update:
@@ -162,7 +162,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/export'].post
     description: "exportOrders: safety labels"
     update:
@@ -170,7 +170,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/create/return'].post
     description: "createReturnOrder: safety labels"
     update:
@@ -178,7 +178,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/create/exchange'].post
     description: "createExchangeOrder: safety labels"
     update:
@@ -186,7 +186,7 @@ actions:
       x-cost: possible-wallet-charge
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/edit'].post
     description: "updateReturnOrder: safety labels"
     update:
@@ -194,7 +194,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/processing/return'].get
     description: "listReturnOrders: safety labels"
     update:
@@ -202,7 +202,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/shipments'].get
     description: "listShipments: safety labels"
     update:
@@ -210,7 +210,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/shipments/{shipment_id}'].get
     description: "getShipment: safety labels"
     update:
@@ -218,7 +218,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/cancel/shipment/awbs'].post
     description: "cancelShipments: safety labels"
     update:
@@ -226,7 +226,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/manifests/generate'].post
     description: "createManifest: safety labels"
     update:
@@ -234,7 +234,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/manifests/print'].post
     description: "printManifest: safety labels"
     update:
@@ -242,7 +242,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/generate/label'].post
     description: "generateLabel: safety labels"
     update:
@@ -250,7 +250,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/generate/label-invoice'].post
     description: "generateLabelInvoice: safety labels"
     update:
@@ -258,7 +258,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/orders/print/invoice'].post
     description: "generateInvoice: safety labels"
     update:
@@ -266,7 +266,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://example.com/rate-limits-and-retries
   - target: $.paths['/shipments/create/forward-shipment'].post
     description: "createForwardShipment: safety labels"
     update:
@@ -275,7 +275,7 @@ actions:
       x-reversible: partial
       x-reversible-how: Cancel the order with POST /orders/cancel. Once an AWB is assigned, this also cancels the shipment with the courier.
       x-idempotent: false
-      x-retry-safe: "Only after you have checked the order: a duplicate order_id is rejected only within 60 seconds of the first request. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries"
+      x-retry-safe: "No. Read the order first and check whether awb is already set: a second request with the same order_id within 60 seconds is rejected, and a later repeat does not create a second order but can assign a new AWB to the existing shipment without cancelling the earlier one. See https://example.com/rate-limits-and-retries"
   - target: $.paths['/shipments/create/return-shipment'].post
     description: "createReturnShipment: safety labels"
     update:
@@ -283,7 +283,7 @@ actions:
       x-cost: wallet-charge
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/ndr/all'].get
     description: "listNdrShipments: safety labels"
     update:
@@ -291,7 +291,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/ndr/{AWB}'].get
     description: "getNdrShipment: safety labels"
     update:
@@ -299,7 +299,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/ndr/{awb}/action'].post
     description: "submitNdrAction: safety labels"
     update:
@@ -307,7 +307,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/track/awb/{awb_code}'].get
     description: "trackAwb: safety labels"
     update:
@@ -315,7 +315,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/track/awbs'].post
     description: "trackAwbs: safety labels"
     update:
@@ -323,7 +323,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. It does not create or change orders, shipments, courier bookings or money. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/track/shipment/{shipment_id}'].get
     description: "trackShipment: safety labels"
     update:
@@ -331,7 +331,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/courier/track'].get
     description: "trackOrder: safety labels"
     update:
@@ -339,7 +339,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/settings/company/pickup'].get
     description: "listPickupLocations: safety labels"
     update:
@@ -347,7 +347,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/settings/company/addpickup'].post
     description: "addPickupLocation: safety labels"
     update:
@@ -355,7 +355,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/orders/track'].get
     description: "trackInternationalOrders: safety labels"
     update:
@@ -363,7 +363,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/settings/international_kyc'].post
     description: "submitInternationalKyc: safety labels"
     update:
@@ -371,7 +371,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/settings/add-bank-details'].post
     description: "addInternationalBankDetails: safety labels"
     update:
@@ -379,7 +379,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/orders/create/adhoc'].post
     description: "createInternationalOrder: safety labels"
     update:
@@ -389,7 +389,7 @@ actions:
       x-reversible-how: Cancel the order with POST /orders/cancel. The cancelled order stays on your account, and its order_id cannot be used for a new order.
       x-idempotent: true
       x-idempotency-key-field: order_id
-      x-retry-safe: "Yes, with the same order_id: when it already exists on the same channel, the existing order is returned and no new order is created. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries"
+      x-retry-safe: "Yes, with the same order_id: when it already exists on the same channel, the existing order is returned and no new order is created. See https://example.com/rate-limits-and-retries"
   - target: $.paths['/international/orders/update/adhoc'].post
     description: "updateInternationalOrder: safety labels"
     update:
@@ -397,7 +397,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/shipments/create/forward-shipment'].post
     description: "createInternationalShipment: safety labels"
     update:
@@ -406,7 +406,7 @@ actions:
       x-reversible: partial
       x-reversible-how: Cancel the order with POST /orders/cancel. Once an AWB is assigned, this also cancels the shipment with the courier.
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/courier/serviceability'].get
     description: "checkInternationalServiceability: safety labels"
     update:
@@ -414,7 +414,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/courier/assign/awb'].post
     description: "assignInternationalAwb: safety labels"
     update:
@@ -423,7 +423,7 @@ actions:
       x-reversible: partial
       x-reversible-how: Cancel the shipment with POST /orders/cancel/shipment/awbs before it is Out for Pickup.
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/international/manifests/generate'].post
     description: "generateInternationalManifest: safety labels"
     update:
@@ -431,7 +431,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/account/details/wallet-balance'].get
     description: "getWalletBalance: safety labels"
     update:
@@ -439,7 +439,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/products'].get
     description: "listProducts: safety labels"
     update:
@@ -447,7 +447,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/products'].post
     description: "createProduct: safety labels"
     update:
@@ -455,7 +455,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/products/show/{product_id}'].get
     description: "getProduct: safety labels"
     update:
@@ -463,7 +463,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/products/qc-product-update/{productID}'].post
     description: "convertToQcProduct: safety labels"
     update:
@@ -471,7 +471,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/products/import'].post
     description: "importProducts: safety labels"
     update:
@@ -479,7 +479,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/products/sample'].get
     description: "getProductImportSample: safety labels"
     update:
@@ -487,7 +487,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/listings'].get
     description: "listChannelListings: safety labels"
     update:
@@ -495,7 +495,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/listings/link'].post
     description: "mapChannelProduct: safety labels"
     update:
@@ -503,7 +503,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/listings/import'].post
     description: "importListingMappings: safety labels"
     update:
@@ -511,7 +511,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/listings/export/mapped'].get
     description: "exportMappedListings: safety labels"
     update:
@@ -519,7 +519,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/listings/export/unmapped'].get
     description: "exportUnmappedListings: safety labels"
     update:
@@ -527,7 +527,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/listings/sample'].get
     description: "getListingImportSample: safety labels"
     update:
@@ -535,7 +535,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/channels'].get
     description: "listChannels: safety labels"
     update:
@@ -543,7 +543,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/channels'].post
     description: "createCustomChannel: safety labels"
     update:
@@ -551,7 +551,7 @@ actions:
       x-cost: none
       x-reversible: false
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/inventory'].get
     description: "listInventory: safety labels"
     update:
@@ -559,7 +559,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/inventory/{product_id}/update'].put
     description: "updateInventory: safety labels"
     update:
@@ -567,7 +567,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: false
-      x-retry-safe: Not documented. Read the current state before you send it again. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Not documented. Read the current state before you send it again. See https://example.com/rate-limits-and-retries
   - target: $.paths['/countries'].get
     description: "listCountries: safety labels"
     update:
@@ -575,7 +575,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/countries/show/{country_id}'].get
     description: "listCountryZones: safety labels"
     update:
@@ -583,7 +583,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/open/postcode/details'].get
     description: "getPostcodeDetails: safety labels"
     update:
@@ -591,7 +591,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/account/details/statement'].get
     description: "getAccountStatement: safety labels"
     update:
@@ -599,7 +599,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/billing/discrepancy'].get
     description: "listBillingDiscrepancies: safety labels"
     update:
@@ -607,7 +607,7 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries
   - target: $.paths['/errors/{import_id}/check'].get
     description: "getImportResults: safety labels"
     update:
@@ -615,4 +615,4 @@ actions:
       x-cost: none
       x-reversible: true
       x-idempotent: true
-      x-retry-safe: Yes. A GET changes nothing. See https://apidocs.shiprocket.in/guides/rate-limits-and-retries/#duplicates-and-retries
+      x-retry-safe: Yes. A GET changes nothing. See https://example.com/rate-limits-and-retries

@@ -116,7 +116,17 @@ def sync_detailed(
 ) -> Response[Error | ErrorUpdateInternationalOrder400 | ErrorValidation | UpdateInternationalOrderResponse200]:
     """ Update order
 
-     Use this API to update your orders. You have to pass all the required params at the minimum to
+     **What it does:** Changes the items of an existing international order: quantities, tax, discount,
+    added or removed products.
+
+    **When to use it:** Use it before an AWB is assigned (before Ready to Ship). Read the current order
+    with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the order. No wallet charge.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your orders. You have to pass all the required params at the minimum to
     create a quick custom order. You can add additional parameters as per your preference.
 
     You can update only the order_items details before assigning the AWB (before Ready to Ship status).
@@ -154,7 +164,17 @@ def sync(
 ) -> Error | ErrorUpdateInternationalOrder400 | ErrorValidation | UpdateInternationalOrderResponse200 | None:
     """ Update order
 
-     Use this API to update your orders. You have to pass all the required params at the minimum to
+     **What it does:** Changes the items of an existing international order: quantities, tax, discount,
+    added or removed products.
+
+    **When to use it:** Use it before an AWB is assigned (before Ready to Ship). Read the current order
+    with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the order. No wallet charge.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your orders. You have to pass all the required params at the minimum to
     create a quick custom order. You can add additional parameters as per your preference.
 
     You can update only the order_items details before assigning the AWB (before Ready to Ship status).
@@ -187,7 +207,17 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorUpdateInternationalOrder400 | ErrorValidation | UpdateInternationalOrderResponse200]:
     """ Update order
 
-     Use this API to update your orders. You have to pass all the required params at the minimum to
+     **What it does:** Changes the items of an existing international order: quantities, tax, discount,
+    added or removed products.
+
+    **When to use it:** Use it before an AWB is assigned (before Ready to Ship). Read the current order
+    with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the order. No wallet charge.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your orders. You have to pass all the required params at the minimum to
     create a quick custom order. You can add additional parameters as per your preference.
 
     You can update only the order_items details before assigning the AWB (before Ready to Ship status).
@@ -225,7 +255,17 @@ async def asyncio(
 ) -> Error | ErrorUpdateInternationalOrder400 | ErrorValidation | UpdateInternationalOrderResponse200 | None:
     """ Update order
 
-     Use this API to update your orders. You have to pass all the required params at the minimum to
+     **What it does:** Changes the items of an existing international order: quantities, tax, discount,
+    added or removed products.
+
+    **When to use it:** Use it before an AWB is assigned (before Ready to Ship). Read the current order
+    with [`getOrder`](/api/v1/ops/getOrder/) first.
+
+    **Cost and side effects:** Changes the order. No wallet charge.
+
+    **How to undo:** Send the request again with the previous values.
+
+    Use this API to update your orders. You have to pass all the required params at the minimum to
     create a quick custom order. You can add additional parameters as per your preference.
 
     You can update only the order_items details before assigning the AWB (before Ready to Ship status).

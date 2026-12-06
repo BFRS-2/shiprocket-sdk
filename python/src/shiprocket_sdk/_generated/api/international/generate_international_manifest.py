@@ -108,7 +108,18 @@ def sync_detailed(
 ) -> Response[Error | ErrorGenerateInternationalManifest400 | GenerateInternationalManifestResponse200]:
     """ Manifest Generation
 
-     Use this API to generate the manifest for your international shipments. Pass the shipment ids in
+     **What it does:** Generates the manifest for international shipments and returns its URL.
+
+    **When to use it:** Use it after the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest. No wallet charge. Shipments that are not ready come
+    back in `check_ids`. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to generate the manifest for your international shipments. Pass the shipment ids in
     `shipment_id` as an array (a single id is also accepted); the response carries the manifest URL.
 
     **Note:**
@@ -149,7 +160,18 @@ def sync(
 ) -> Error | ErrorGenerateInternationalManifest400 | GenerateInternationalManifestResponse200 | None:
     """ Manifest Generation
 
-     Use this API to generate the manifest for your international shipments. Pass the shipment ids in
+     **What it does:** Generates the manifest for international shipments and returns its URL.
+
+    **When to use it:** Use it after the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest. No wallet charge. Shipments that are not ready come
+    back in `check_ids`. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to generate the manifest for your international shipments. Pass the shipment ids in
     `shipment_id` as an array (a single id is also accepted); the response carries the manifest URL.
 
     **Note:**
@@ -185,7 +207,18 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorGenerateInternationalManifest400 | GenerateInternationalManifestResponse200]:
     """ Manifest Generation
 
-     Use this API to generate the manifest for your international shipments. Pass the shipment ids in
+     **What it does:** Generates the manifest for international shipments and returns its URL.
+
+    **When to use it:** Use it after the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest. No wallet charge. Shipments that are not ready come
+    back in `check_ids`. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to generate the manifest for your international shipments. Pass the shipment ids in
     `shipment_id` as an array (a single id is also accepted); the response carries the manifest URL.
 
     **Note:**
@@ -226,7 +259,18 @@ async def asyncio(
 ) -> Error | ErrorGenerateInternationalManifest400 | GenerateInternationalManifestResponse200 | None:
     """ Manifest Generation
 
-     Use this API to generate the manifest for your international shipments. Pass the shipment ids in
+     **What it does:** Generates the manifest for international shipments and returns its URL.
+
+    **When to use it:** Use it after the pickup is requested with
+    [`requestPickup`](/api/v1/ops/requestPickup/).
+
+    **Cost and side effects:** Creates a manifest. No wallet charge. Shipments that are not ready come
+    back in `check_ids`. What a repeat of the same request does is not documented ([Duplicates and
+    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to generate the manifest for your international shipments. Pass the shipment ids in
     `shipment_id` as an array (a single id is also accepted); the response carries the manifest URL.
 
     **Note:**

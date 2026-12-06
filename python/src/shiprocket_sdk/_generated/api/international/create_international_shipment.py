@@ -108,7 +108,21 @@ def sync_detailed(
 ) -> Response[CreateInternationalShipmentResponse200 | Error | ErrorValidation]:
     """ International Wrapper API
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an international order, assigns the AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole international forward flow in one request. Before
+    you send it again, look the order up with [`listOrders`](/api/v1/ops/listOrders/).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     pickup generation generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.
@@ -144,7 +158,21 @@ def sync(
 ) -> CreateInternationalShipmentResponse200 | Error | ErrorValidation | None:
     """ International Wrapper API
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an international order, assigns the AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole international forward flow in one request. Before
+    you send it again, look the order up with [`listOrders`](/api/v1/ops/listOrders/).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     pickup generation generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.
@@ -175,7 +203,21 @@ async def asyncio_detailed(
 ) -> Response[CreateInternationalShipmentResponse200 | Error | ErrorValidation]:
     """ International Wrapper API
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an international order, assigns the AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole international forward flow in one request. Before
+    you send it again, look the order up with [`listOrders`](/api/v1/ops/listOrders/).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     pickup generation generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.
@@ -211,7 +253,21 @@ async def asyncio(
 ) -> CreateInternationalShipmentResponse200 | Error | ErrorValidation | None:
     """ International Wrapper API
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an international order, assigns the AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole international forward flow in one request. Before
+    you send it again, look the order up with [`listOrders`](/api/v1/ops/listOrders/).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). What a repeat of the
+    same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     pickup generation generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.

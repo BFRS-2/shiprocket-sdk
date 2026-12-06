@@ -64,6 +64,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -87,7 +94,31 @@ def sync_detailed(
 ) -> Response[CreateForwardShipmentResponse200 | Error | ErrorCreateForwardShipment422]:
     """ Forward
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an order, assigns the courier and AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole forward flow in one request. Before you send it
+    again, read the order with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`)
+    and check whether `awb` is already set. To see what each courier will cost before you are charged,
+    quote first with `checkServiceability` ([Quote before you buy](/guides/order-lifecycle/#quote-
+    before-you-buy)).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). A second request with
+    the same `order_id` within 60 seconds is rejected (`status: 0`, parallel request). After that, a
+    repeat does not create a second order, but it can assign a new AWB to the existing shipment, and the
+    earlier AWB is not cancelled by that call ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    **Cancellation and refunds:** To cancel what this call created, use
+    [`cancelOrders`](/api/v1/ops/cancelOrders/) or [`cancelShipments`](/api/v1/ops/cancelShipments/);
+    what is credited back, and when, is described in [Cancellation and refunds](/guides/order-
+    lifecycle/#cancellation-and-refunds).
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     and finally generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.
@@ -134,7 +165,31 @@ def sync(
 ) -> CreateForwardShipmentResponse200 | Error | ErrorCreateForwardShipment422 | None:
     """ Forward
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an order, assigns the courier and AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole forward flow in one request. Before you send it
+    again, read the order with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`)
+    and check whether `awb` is already set. To see what each courier will cost before you are charged,
+    quote first with `checkServiceability` ([Quote before you buy](/guides/order-lifecycle/#quote-
+    before-you-buy)).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). A second request with
+    the same `order_id` within 60 seconds is rejected (`status: 0`, parallel request). After that, a
+    repeat does not create a second order, but it can assign a new AWB to the existing shipment, and the
+    earlier AWB is not cancelled by that call ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    **Cancellation and refunds:** To cancel what this call created, use
+    [`cancelOrders`](/api/v1/ops/cancelOrders/) or [`cancelShipments`](/api/v1/ops/cancelShipments/);
+    what is credited back, and when, is described in [Cancellation and refunds](/guides/order-
+    lifecycle/#cancellation-and-refunds).
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     and finally generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.
@@ -176,7 +231,31 @@ async def asyncio_detailed(
 ) -> Response[CreateForwardShipmentResponse200 | Error | ErrorCreateForwardShipment422]:
     """ Forward
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an order, assigns the courier and AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole forward flow in one request. Before you send it
+    again, read the order with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`)
+    and check whether `awb` is already set. To see what each courier will cost before you are charged,
+    quote first with `checkServiceability` ([Quote before you buy](/guides/order-lifecycle/#quote-
+    before-you-buy)).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). A second request with
+    the same `order_id` within 60 seconds is rejected (`status: 0`, parallel request). After that, a
+    repeat does not create a second order, but it can assign a new AWB to the existing shipment, and the
+    earlier AWB is not cancelled by that call ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    **Cancellation and refunds:** To cancel what this call created, use
+    [`cancelOrders`](/api/v1/ops/cancelOrders/) or [`cancelShipments`](/api/v1/ops/cancelShipments/);
+    what is credited back, and when, is described in [Cancellation and refunds](/guides/order-
+    lifecycle/#cancellation-and-refunds).
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     and finally generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.
@@ -223,7 +302,31 @@ async def asyncio(
 ) -> CreateForwardShipmentResponse200 | Error | ErrorCreateForwardShipment422 | None:
     """ Forward
 
-     Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
+     **What it does:** Creates an order, assigns the courier and AWB, requests pickup and generates the
+    label and manifest in one call.
+
+    **When to use it:** Use it when you want the whole forward flow in one request. Before you send it
+    again, read the order with [`listOrders`](/api/v1/ops/listOrders/) (`search` set to your `order_id`)
+    and check whether `awb` is already set. To see what each courier will cost before you are charged,
+    quote first with `checkServiceability` ([Quote before you buy](/guides/order-lifecycle/#quote-
+    before-you-buy)).
+
+    **Cost and side effects:** Creates an order, books the courier and charges the shipping cost to your
+    wallet ([wallet costs](/guides/rate-limits-and-retries/#no-test-environment)). A second request with
+    the same `order_id` within 60 seconds is rejected (`status: 0`, parallel request). After that, a
+    repeat does not create a second order, but it can assign a new AWB to the existing shipment, and the
+    earlier AWB is not cancelled by that call ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)).
+
+    **How to undo:** Cancel the order with [`cancelOrders`](/api/v1/ops/cancelOrders/). Once an AWB is
+    assigned, this also cancels the shipment with the courier.
+
+    **Cancellation and refunds:** To cancel what this call created, use
+    [`cancelOrders`](/api/v1/ops/cancelOrders/) or [`cancelShipments`](/api/v1/ops/cancelShipments/);
+    what is credited back, and when, is described in [Cancellation and refunds](/guides/order-
+    lifecycle/#cancellation-and-refunds).
+
+    Use this API to do multiple tasks in one go, namely creating a quick order, requesting its shipment,
     and finally generating the label and the manifest for the same order.
 
     This API integrates several other APIs to perform all these tasks together.

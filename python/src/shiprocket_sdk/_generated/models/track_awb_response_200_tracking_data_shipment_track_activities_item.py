@@ -28,8 +28,10 @@ class TrackAwbResponse200TrackingDataShipmentTrackActivitiesItem:
             status (str | Unset):
             activity (str | Unset):
             location (str | Unset):
-            sr_status (str | Unset):
-            sr_status_label (str | Unset): Added only for DTDC couriers (or non-production) when sr-status is present.
+            sr_status (str | Unset): Shipment status ID the scan maps to, or `NA` when it maps to none. See [Tracking
+                statuses](/guides/tracking-statuses/).
+            sr_status_label (str | Unset): Label for `sr-status` (the same labels as the webhook `shipment_status`), or
+                `NA`. May be absent on older scans from some couriers.
             id (int | Unset): Legacy shipment_track path only.
             ship_track_id (int | Unset): Legacy shipment_track path only.
             latitude (str | Unset): Latitude the scan was recorded at, when the courier shares it. Returned by the tracking

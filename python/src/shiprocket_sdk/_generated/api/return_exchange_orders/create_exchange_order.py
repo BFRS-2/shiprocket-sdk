@@ -108,7 +108,18 @@ def sync_detailed(
 ) -> Response[CreateExchangeOrderResponse200 | Error | ErrorValidation]:
     """ Create Exchange Order
 
-     Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
+     **What it does:** Creates an exchange order for a buyer who needs an item replaced.
+
+    **When to use it:** Use it for a size mismatch, a wrong product or a defective product.
+
+    **Cost and side effects:** Creates an exchange order. It can assign an AWB (the response then
+    carries `awb_code`), and an assigned AWB is charged to your wallet ([wallet costs](/guides/rate-
+    limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
     case the buyer needs to replace an item due to reasons such as size mismatch, wrong product
     received, or defective product. This API helps sellers seamlessly process exchange requests while
     ensuring the correct quality checks and logistics handling
@@ -144,7 +155,18 @@ def sync(
 ) -> CreateExchangeOrderResponse200 | Error | ErrorValidation | None:
     """ Create Exchange Order
 
-     Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
+     **What it does:** Creates an exchange order for a buyer who needs an item replaced.
+
+    **When to use it:** Use it for a size mismatch, a wrong product or a defective product.
+
+    **Cost and side effects:** Creates an exchange order. It can assign an AWB (the response then
+    carries `awb_code`), and an assigned AWB is charged to your wallet ([wallet costs](/guides/rate-
+    limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
     case the buyer needs to replace an item due to reasons such as size mismatch, wrong product
     received, or defective product. This API helps sellers seamlessly process exchange requests while
     ensuring the correct quality checks and logistics handling
@@ -175,7 +197,18 @@ async def asyncio_detailed(
 ) -> Response[CreateExchangeOrderResponse200 | Error | ErrorValidation]:
     """ Create Exchange Order
 
-     Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
+     **What it does:** Creates an exchange order for a buyer who needs an item replaced.
+
+    **When to use it:** Use it for a size mismatch, a wrong product or a defective product.
+
+    **Cost and side effects:** Creates an exchange order. It can assign an AWB (the response then
+    carries `awb_code`), and an assigned AWB is charged to your wallet ([wallet costs](/guides/rate-
+    limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
     case the buyer needs to replace an item due to reasons such as size mismatch, wrong product
     received, or defective product. This API helps sellers seamlessly process exchange requests while
     ensuring the correct quality checks and logistics handling
@@ -211,7 +244,18 @@ async def asyncio(
 ) -> CreateExchangeOrderResponse200 | Error | ErrorValidation | None:
     """ Create Exchange Order
 
-     Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
+     **What it does:** Creates an exchange order for a buyer who needs an item replaced.
+
+    **When to use it:** Use it for a size mismatch, a wrong product or a defective product.
+
+    **Cost and side effects:** Creates an exchange order. It can assign an AWB (the response then
+    carries `awb_code`), and an assigned AWB is charged to your wallet ([wallet costs](/guides/rate-
+    limits-and-retries/#no-test-environment)). What a repeat of the same request does is not documented
+    ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to create a new exchange order in your Shiprocket panel. Exchange orders are created in
     case the buyer needs to replace an item due to reasons such as size mismatch, wrong product
     received, or defective product. This API helps sellers seamlessly process exchange requests while
     ensuring the correct quality checks and logistics handling

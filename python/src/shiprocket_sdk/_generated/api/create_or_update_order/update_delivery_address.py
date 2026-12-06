@@ -67,6 +67,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -90,7 +97,17 @@ def sync_detailed(
 ) -> Response[Any | Error | ErrorValidationMinimal]:
     """ Update Customer Delivery Address
 
-     You can update the customer's name and delivery address through this API by passing the Shiprocket
+     **What it does:** Updates the buyer's name and delivery address on an existing order.
+
+    **When to use it:** Use it to correct a delivery address before pickup. Read the order with
+    [`getOrder`](/api/v1/ops/getOrder/) first: its status decides which fields are accepted.
+
+    **Cost and side effects:** Changes the order and, when it has one, its shipment. No wallet charge;
+    the AWB and courier stay as they are.
+
+    **How to undo:** Send the request again with the previous values.
+
+    You can update the customer's name and delivery address through this API by passing the Shiprocket
     order id and the necessary customer details.
 
     **How the request is checked depends on the order status.**
@@ -155,7 +172,17 @@ def sync(
 ) -> Any | Error | ErrorValidationMinimal | None:
     """ Update Customer Delivery Address
 
-     You can update the customer's name and delivery address through this API by passing the Shiprocket
+     **What it does:** Updates the buyer's name and delivery address on an existing order.
+
+    **When to use it:** Use it to correct a delivery address before pickup. Read the order with
+    [`getOrder`](/api/v1/ops/getOrder/) first: its status decides which fields are accepted.
+
+    **Cost and side effects:** Changes the order and, when it has one, its shipment. No wallet charge;
+    the AWB and courier stay as they are.
+
+    **How to undo:** Send the request again with the previous values.
+
+    You can update the customer's name and delivery address through this API by passing the Shiprocket
     order id and the necessary customer details.
 
     **How the request is checked depends on the order status.**
@@ -215,7 +242,17 @@ async def asyncio_detailed(
 ) -> Response[Any | Error | ErrorValidationMinimal]:
     """ Update Customer Delivery Address
 
-     You can update the customer's name and delivery address through this API by passing the Shiprocket
+     **What it does:** Updates the buyer's name and delivery address on an existing order.
+
+    **When to use it:** Use it to correct a delivery address before pickup. Read the order with
+    [`getOrder`](/api/v1/ops/getOrder/) first: its status decides which fields are accepted.
+
+    **Cost and side effects:** Changes the order and, when it has one, its shipment. No wallet charge;
+    the AWB and courier stay as they are.
+
+    **How to undo:** Send the request again with the previous values.
+
+    You can update the customer's name and delivery address through this API by passing the Shiprocket
     order id and the necessary customer details.
 
     **How the request is checked depends on the order status.**
@@ -280,7 +317,17 @@ async def asyncio(
 ) -> Any | Error | ErrorValidationMinimal | None:
     """ Update Customer Delivery Address
 
-     You can update the customer's name and delivery address through this API by passing the Shiprocket
+     **What it does:** Updates the buyer's name and delivery address on an existing order.
+
+    **When to use it:** Use it to correct a delivery address before pickup. Read the order with
+    [`getOrder`](/api/v1/ops/getOrder/) first: its status decides which fields are accepted.
+
+    **Cost and side effects:** Changes the order and, when it has one, its shipment. No wallet charge;
+    the AWB and courier stay as they are.
+
+    **How to undo:** Send the request again with the previous values.
+
+    You can update the customer's name and delivery address through this API by passing the Shiprocket
     order id and the necessary customer details.
 
     **How the request is checked depends on the order status.**

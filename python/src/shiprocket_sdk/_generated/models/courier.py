@@ -26,20 +26,19 @@ class Courier:
         Attributes:
             courier_company_id (int | Unset): Courier company identifier.
             courier_name (str | Unset): Courier display name.
-            rate (float | Unset): Freight rate for this courier.
+            rate (float | str | Unset): Total charge for this courier for the weight, dimensions and payment method you
+                sent, from your account's rate card. The string `"N/A"` when no rate is found for this courier.
             etd (str | Unset):
             etd_hours (int | Unset):
-            base_weight (str | Unset): Observed on the live API as string; the internal schema says number. Observed on the
-                live API as string; the internal schema says string.
-            rank (str | Unset): Observed on the live API as string; the internal schema says integer. Observed on the live
-                API as string; the internal schema says string.
-            rto_charges (float | Unset): Return-to-origin charges.
+            base_weight (str | Unset): Returned as a string on the live API.
+            rank (str | Unset): Returned as a string on the live API.
+            rto_charges (float | Unset): Return-to-origin (RTO) charge, debited only if the shipment comes back to you.
             is_hyperlocal (bool | Unset): Whether the courier is a hyperlocal courier.
             estimated_delivery_days (str | Unset):
             cod (int | Unset):
-            cod_charges (int | Unset):
+            cod_charges (int | Unset): COD charge part of `rate`. `0` when no rate is found.
             cod_multiplier (float | Unset):
-            freight_charge (float | int | Unset):
+            freight_charge (float | int | Unset): Shipping (freight) part of `rate`. `0` when no rate is found.
             is_custom_rate (int | Unset):
             min_weight (float | Unset):
             base_courier_id (Any | Unset):
@@ -74,7 +73,7 @@ class Courier:
             region (int | Unset):
             local_region (int | Unset):
             metro (int | Unset):
-            coverage_charges (float | int | Unset):
+            coverage_charges (float | int | Unset): Coverage fee, when it applies.
             description (str | Unset):
             blocked (int | Unset):
             block_reason (Any | Unset):
@@ -82,11 +81,13 @@ class Courier:
             pickup_availability (str | Unset):
             cost (str | Unset):
             pickup_priority (str | Unset):
+            other_charges (int | Unset): Other charges.
+            charge_weight (float | Unset): The weight the rate was computed on. `0` when no rate is found.
      """
 
     courier_company_id: int | Unset = UNSET
     courier_name: str | Unset = UNSET
-    rate: float | Unset = UNSET
+    rate: float | str | Unset = UNSET
     etd: str | Unset = UNSET
     etd_hours: int | Unset = UNSET
     base_weight: str | Unset = UNSET
@@ -140,6 +141,8 @@ class Courier:
     pickup_availability: str | Unset = UNSET
     cost: str | Unset = UNSET
     pickup_priority: str | Unset = UNSET
+    other_charges: int | Unset = UNSET
+    charge_weight: float | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -151,7 +154,11 @@ class Courier:
 
         courier_name = self.courier_name
 
-        rate = self.rate
+        rate: float | str | Unset
+        if isinstance(self.rate, Unset):
+            rate = UNSET
+        else:
+            rate = self.rate
 
         etd = self.etd
 
@@ -279,6 +286,10 @@ class Courier:
 
         pickup_priority = self.pickup_priority
 
+        other_charges = self.other_charges
+
+        charge_weight = self.charge_weight
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -396,6 +407,10 @@ class Courier:
             field_dict["cost"] = cost
         if pickup_priority is not UNSET:
             field_dict["pickup_priority"] = pickup_priority
+        if other_charges is not UNSET:
+            field_dict["other_charges"] = other_charges
+        if charge_weight is not UNSET:
+            field_dict["charge_weight"] = charge_weight
 
         return field_dict
 
@@ -408,7 +423,13 @@ class Courier:
 
         courier_name = d.pop("courier_name", UNSET)
 
-        rate = d.pop("rate", UNSET)
+        def _parse_rate(data: object) -> float | str | Unset:
+            if isinstance(data, Unset):
+                return data
+            return cast(float | str | Unset, data)
+
+        rate = _parse_rate(d.pop("rate", UNSET))
+
 
         etd = d.pop("etd", UNSET)
 
@@ -546,6 +567,10 @@ class Courier:
 
         pickup_priority = d.pop("pickup_priority", UNSET)
 
+        other_charges = d.pop("other_charges", UNSET)
+
+        charge_weight = d.pop("charge_weight", UNSET)
+
         courier = cls(
             courier_company_id=courier_company_id,
             courier_name=courier_name,
@@ -603,6 +628,8 @@ class Courier:
             pickup_availability=pickup_availability,
             cost=cost,
             pickup_priority=pickup_priority,
+            other_charges=other_charges,
+            charge_weight=charge_weight,
         )
 
 

@@ -47,7 +47,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorTrackingAuth | list[TrackOrderResponse200Item] | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
@@ -89,10 +89,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return response_404
 
     if response.status_code == 429:
-        response_429 = Error.from_dict(response.json())
-
-
-
+        response_429 = cast(Any, None)
         return response_429
 
     if client.raise_on_unexpected_status:
@@ -101,7 +98,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -116,7 +113,7 @@ def sync_detailed(
     order_id: str,
     channel_id: int | Unset = UNSET,
 
-) -> Response[Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]:
+) -> Response[Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]:
     """ Get Tracking Data through Order ID
 
      Get the tracking details of your shipment by entering the Order ID of the same in the endpoint URL
@@ -131,6 +128,8 @@ def sync_detailed(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track?order_id=123&channel_id=12345  |
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         order_id (str):
         channel_id (int | Unset):
@@ -140,7 +139,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]
+        Response[Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]
      """
 
 
@@ -162,7 +161,7 @@ def sync(
     order_id: str,
     channel_id: int | Unset = UNSET,
 
-) -> Error | ErrorTrackingAuth | list[TrackOrderResponse200Item] | None:
+) -> Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item] | None:
     """ Get Tracking Data through Order ID
 
      Get the tracking details of your shipment by entering the Order ID of the same in the endpoint URL
@@ -177,6 +176,8 @@ def sync(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track?order_id=123&channel_id=12345  |
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         order_id (str):
         channel_id (int | Unset):
@@ -186,7 +187,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]
+        Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]
      """
 
 
@@ -203,7 +204,7 @@ async def asyncio_detailed(
     order_id: str,
     channel_id: int | Unset = UNSET,
 
-) -> Response[Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]:
+) -> Response[Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]:
     """ Get Tracking Data through Order ID
 
      Get the tracking details of your shipment by entering the Order ID of the same in the endpoint URL
@@ -218,6 +219,8 @@ async def asyncio_detailed(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track?order_id=123&channel_id=12345  |
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         order_id (str):
         channel_id (int | Unset):
@@ -227,7 +230,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]
+        Response[Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]]
      """
 
 
@@ -249,7 +252,7 @@ async def asyncio(
     order_id: str,
     channel_id: int | Unset = UNSET,
 
-) -> Error | ErrorTrackingAuth | list[TrackOrderResponse200Item] | None:
+) -> Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item] | None:
     """ Get Tracking Data through Order ID
 
      Get the tracking details of your shipment by entering the Order ID of the same in the endpoint URL
@@ -264,6 +267,8 @@ async def asyncio(
     |:------------------------------------------:	|
     | https://apiv2.shiprocket.in/v1/external/courier/track?order_id=123&channel_id=12345  |
 
+    Status IDs and labels: see [Tracking statuses](/guides/tracking-statuses/).
+
     Args:
         order_id (str):
         channel_id (int | Unset):
@@ -273,7 +278,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]
+        Any | Error | ErrorTrackingAuth | list[TrackOrderResponse200Item]
      """
 
 

@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...types import Response, UNSET
 from ... import errors
 
+from ...models.error import Error
 from ...models.error_list_orders_422 import ErrorListOrders422
 from ...models.list_orders_date_type import check_list_orders_date_type
 from ...models.list_orders_date_type import ListOrdersDateType
@@ -208,7 +209,7 @@ def _get_kwargs(
 
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> ErrorListOrders422 | ListOrdersResponse200 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Error | ErrorListOrders422 | ListOrdersResponse200 | None:
     if response.status_code == 200:
         response_200 = ListOrdersResponse200.from_dict(response.json())
 
@@ -223,13 +224,20 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx2.Re
 
         return response_422
 
+    if response.status_code == 429:
+        response_429 = Error.from_dict(response.json())
+
+
+
+        return response_429
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[ErrorListOrders422 | ListOrdersResponse200]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx2.Response) -> Response[Error | ErrorListOrders422 | ListOrdersResponse200]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -288,7 +296,7 @@ def sync_detailed(
     fbs_all_orders: ListOrdersFbsAllOrders | Unset = UNSET,
     pickup_location: str | Unset = UNSET,
 
-) -> Response[ErrorListOrders422 | ListOrdersResponse200]:
+) -> Response[Error | ErrorListOrders422 | ListOrdersResponse200]:
     """ Get All Orders
 
      This API call will display a list of all created and available orders in your Shiprocket account.
@@ -362,7 +370,7 @@ def sync_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorListOrders422 | ListOrdersResponse200]
+        Response[Error | ErrorListOrders422 | ListOrdersResponse200]
      """
 
 
@@ -472,7 +480,7 @@ def sync(
     fbs_all_orders: ListOrdersFbsAllOrders | Unset = UNSET,
     pickup_location: str | Unset = UNSET,
 
-) -> ErrorListOrders422 | ListOrdersResponse200 | None:
+) -> Error | ErrorListOrders422 | ListOrdersResponse200 | None:
     """ Get All Orders
 
      This API call will display a list of all created and available orders in your Shiprocket account.
@@ -546,7 +554,7 @@ def sync(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorListOrders422 | ListOrdersResponse200
+        Error | ErrorListOrders422 | ListOrdersResponse200
      """
 
 
@@ -651,7 +659,7 @@ async def asyncio_detailed(
     fbs_all_orders: ListOrdersFbsAllOrders | Unset = UNSET,
     pickup_location: str | Unset = UNSET,
 
-) -> Response[ErrorListOrders422 | ListOrdersResponse200]:
+) -> Response[Error | ErrorListOrders422 | ListOrdersResponse200]:
     """ Get All Orders
 
      This API call will display a list of all created and available orders in your Shiprocket account.
@@ -725,7 +733,7 @@ async def asyncio_detailed(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorListOrders422 | ListOrdersResponse200]
+        Response[Error | ErrorListOrders422 | ListOrdersResponse200]
      """
 
 
@@ -835,7 +843,7 @@ async def asyncio(
     fbs_all_orders: ListOrdersFbsAllOrders | Unset = UNSET,
     pickup_location: str | Unset = UNSET,
 
-) -> ErrorListOrders422 | ListOrdersResponse200 | None:
+) -> Error | ErrorListOrders422 | ListOrdersResponse200 | None:
     """ Get All Orders
 
      This API call will display a list of all created and available orders in your Shiprocket account.
@@ -909,7 +917,7 @@ async def asyncio(
         httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorListOrders422 | ListOrdersResponse200
+        Error | ErrorListOrders422 | ListOrdersResponse200
      """
 
 

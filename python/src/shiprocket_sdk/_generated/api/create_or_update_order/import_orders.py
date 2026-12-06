@@ -115,7 +115,19 @@ def sync_detailed(
 ) -> Response[Error | ErrorMinimal | ErrorValidationMinimal | ImportOrdersResponse200]:
     """ Import Orders in Bulk
 
-     Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
+     **What it does:** Imports orders in bulk from a CSV file and adds them to your account.
+
+    **When to use it:** Use it for bulk uploads. Check the result with
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates one order per CSV row. No wallet charge is documented. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the orders up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you upload the same file again.
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
     imported orders are automatically added to your panel.
 
     Args:
@@ -149,7 +161,19 @@ def sync(
 ) -> Error | ErrorMinimal | ErrorValidationMinimal | ImportOrdersResponse200 | None:
     """ Import Orders in Bulk
 
-     Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
+     **What it does:** Imports orders in bulk from a CSV file and adds them to your account.
+
+    **When to use it:** Use it for bulk uploads. Check the result with
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates one order per CSV row. No wallet charge is documented. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the orders up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you upload the same file again.
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
     imported orders are automatically added to your panel.
 
     Args:
@@ -178,7 +202,19 @@ async def asyncio_detailed(
 ) -> Response[Error | ErrorMinimal | ErrorValidationMinimal | ImportOrdersResponse200]:
     """ Import Orders in Bulk
 
-     Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
+     **What it does:** Imports orders in bulk from a CSV file and adds them to your account.
+
+    **When to use it:** Use it for bulk uploads. Check the result with
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates one order per CSV row. No wallet charge is documented. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the orders up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you upload the same file again.
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
     imported orders are automatically added to your panel.
 
     Args:
@@ -212,7 +248,19 @@ async def asyncio(
 ) -> Error | ErrorMinimal | ErrorValidationMinimal | ImportOrdersResponse200 | None:
     """ Import Orders in Bulk
 
-     Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
+     **What it does:** Imports orders in bulk from a CSV file and adds them to your account.
+
+    **When to use it:** Use it for bulk uploads. Check the result with
+    [`getImportResults`](/api/v1/ops/getImportResults/).
+
+    **Cost and side effects:** Creates one order per CSV row. No wallet charge is documented. What a
+    repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-
+    retries/#duplicates-and-retries)). Look the orders up with [`listOrders`](/api/v1/ops/listOrders/)
+    before you upload the same file again.
+
+    **How to undo:** Cannot be undone through the API.
+
+    Use this API to import orders in bulk to your Shiprocket account from an existing '.csv' file. The
     imported orders are automatically added to your panel.
 
     Args:
