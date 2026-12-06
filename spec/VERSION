@@ -1,4 +1,4 @@
-source: apidoc branch feat/score-agent-ready @ cdf60ed47b097c9dce0684ce605fcebd5dc02d06 (built web/public/api/v1/openapi.json; re-sync from apidocs.shiprocket.in once deployed)
+source: https://apidocs-test.shiprocket.in/api/v1/openapi.json (apidoc main 4558559, deployed to apidocs-test; re-sync from apidocs.shiprocket.in after production go-live)
 public_url: https://apidocs.shiprocket.in/api/v1/openapi.json
 synced: 2026-12-06
 operations: 75
