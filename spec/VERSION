@@ -1,0 +1,9 @@
+source: apidoc branch s10/spec @ bfe30f38e4fa52f9f0a3e84189bacc3b1965b777 (unpushed preview branch; built web/public/api/v1/openapi.json, not yet on apidocs.shiprocket.in)
+public_url: https://apidocs.shiprocket.in/api/v1/openapi.json
+synced: 2026-12-06
+operations: 75
+upstream_openapi_sha256: dd76a374a0f14fc3474c70e469ed189cfac31f3aa82538603e2c46d4f893ad87
+upstream_overlay_sha256: 83feef50b6123b7fdd70c4a68d3572af46abf672c7e07c742f02caae210ba418
+snapshot_openapi_sha256: 3da42343e3a6c1f06b08f2093b8581c468e45748b3bd856245c2ab1f2e26d466
+snapshot_overlay_sha256: 2d2198542ccf431d7affa5310e92381d427351fd87d09e0ec91f8fef711e3658
+scrub: scripts/lib/scrub.mjs (rules in spec/README.md)

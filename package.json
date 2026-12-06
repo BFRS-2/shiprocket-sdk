@@ -1,0 +1,17 @@
+{
+  "name": "shiprocket-sdk-tooling",
+  "private": true,
+  "description": "Repo tooling only (spec sync, normalize, operation tables, leak gate). Not published.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "sync-spec": "node scripts/sync-spec.mjs",
+    "check:leaks": "node scripts/check-leaks.mjs",
+    "test": "node --test \"scripts/test/*.test.mjs\"",
+    "generate:typescript": "node scripts/normalize-spec.mjs --target typescript && npm --prefix typescript run generate && node scripts/gen-operations.mjs --lang typescript",
+    "generate:python": "node scripts/normalize-spec.mjs --target python && cd python && uv run --frozen openapi-python-client generate --meta none --path ../build/python.openapi.json --output-path src/shiprocket_sdk/_generated --overwrite --config openapi-python-client.yaml && cd .. && node scripts/gen-operations.mjs --lang python"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}
