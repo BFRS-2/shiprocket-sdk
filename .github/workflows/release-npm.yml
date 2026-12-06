@@ -1,0 +1,50 @@
+# Publishes @shiprocket/sdk. Manual only. Inert until the operator configures npm (see CONTRIBUTING.md):
+# the "npm" environment with required reviewers, and npm trusted publishing for this repo/workflow
+# (or, for the very first publish only, an NPM_TOKEN secret on that environment).
+name: release-npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to publish; must equal typescript/package.json "version"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write   # push the typescript-vX.Y.Z tag
+      id-token: write   # npm provenance / trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.18"
+          registry-url: https://registry.npmjs.org
+      - name: Version matches input
+        working-directory: typescript
+        run: test "$(node -p 'require("./package.json").version')" = "${{ inputs.version }}"
+      - run: npm ci && npm ci --prefix typescript
+      - name: Generated code is up to date
+        run: npm run generate:typescript && git diff --exit-code
+      - run: npm run check:leaks
+      - working-directory: typescript
+        run: npm run typecheck && npm test
+      - name: Publish
+        working-directory: typescript
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
+      - name: Tag
+        run: |
+          git tag "typescript-v${{ inputs.version }}"
+          git push origin "typescript-v${{ inputs.version }}"

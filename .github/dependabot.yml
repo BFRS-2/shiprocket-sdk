@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: npm
+    directory: /typescript
+    schedule: { interval: weekly }
+    groups:
+      generator:
+        patterns: ["@hey-api/*"]
+  - package-ecosystem: uv
+    directory: /python
+    schedule: { interval: weekly }

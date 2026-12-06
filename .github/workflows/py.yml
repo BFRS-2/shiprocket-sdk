@@ -1,0 +1,54 @@
+name: python
+
+on:
+  push:
+    branches: [main]
+    paths: [python/**, spec/**, scripts/**, package.json, package-lock.json, .github/workflows/py.yml]
+  pull_request:
+    paths: [python/**, spec/**, scripts/**, package.json, package-lock.json, .github/workflows/py.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.18"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.28"
+          python-version: ${{ matrix.python-version }}
+      - run: npm ci
+        working-directory: .
+      - run: uv sync --frozen
+      - name: Generate
+        run: npm run generate:python
+        working-directory: .
+      - name: Generated code is up to date
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+      - name: Tests (includes the leak gate)
+        run: uv run --frozen pytest
+      - name: Build
+        run: uv build
+      - name: Audit runtime dependencies
+        run: |
+          uv export --frozen --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uv run --frozen pip-audit --strict -r "$RUNNER_TEMP/requirements.txt"

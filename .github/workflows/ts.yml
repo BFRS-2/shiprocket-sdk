@@ -1,0 +1,46 @@
+name: typescript
+
+on:
+  push:
+    branches: [main]
+    paths: [typescript/**, spec/**, scripts/**, package.json, package-lock.json, .github/workflows/ts.yml]
+  pull_request:
+    paths: [typescript/**, spec/**, scripts/**, package.json, package-lock.json, .github/workflows/ts.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.18"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            typescript/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: typescript
+      - name: Generate
+        run: npm run generate:typescript
+      - name: Generated code is up to date
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+      - name: Scrub-rule tests and leak gate
+        run: npm test && npm run check:leaks
+      - run: npm run typecheck
+        working-directory: typescript
+      - run: npm test
+        working-directory: typescript
+      - run: npm run build
+        working-directory: typescript
+      - name: Audit
+        run: npm audit --omit=dev && npm audit --prefix typescript --audit-level=high
