@@ -1,0 +1,49 @@
+[project]
+name = "shiprocket-python"
+version = "0.1.0"
+description = "Shiprocket API SDK for Python (preview). Generated from the public OpenAPI spec."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Shiprocket", email = "support@shiprocket.in" }]
+maintainers = [{ name = "Shiprocket", email = "support@shiprocket.in" }]
+keywords = ["shiprocket", "shipping", "logistics", "api", "sdk"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: Other/Proprietary License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx2>=2.18.0,<3",
+  "attrs>=22.2.0",
+]
+
+[project.urls]
+Documentation = "https://apidocs.shiprocket.in"
+Source = "https://github.com/BFRS-2/shiprocket-sdk"
+Changelog = "https://github.com/BFRS-2/shiprocket-sdk/blob/main/python/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+  "openapi-python-client==0.30.0",
+  "pytest==9.2.0",
+  "pip-audit==2.10.1",
+]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shiprocket_sdk"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/shiprocket_sdk", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

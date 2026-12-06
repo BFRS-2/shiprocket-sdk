@@ -1,0 +1,6 @@
+# openapi-python-client config (version pinned in pyproject.toml [dependency-groups].dev).
+# Input: ../build/python.openapi.json from scripts/normalize-spec.mjs. Output: src/shiprocket_sdk/_generated (never hand-edit).
+package_name_override: _generated
+project_name_override: shiprocket-sdk-generated
+literal_enums: true
+post_hooks: []
