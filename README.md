@@ -58,8 +58,11 @@ with Shiprocket(auth["token"]) as sr:
 - **Hosts**: `https://apiv2.shiprocket.in/v1/external` by default; the operations the spec routes to
   `https://serviceability.shiprocket.in/v1/external` go there automatically. Both are configurable.
 - **Auth**: `Authorization: Bearer <token>` on every operation except sign-in, and only to those two hosts.
-- **Retries**: GET operations retry on 429, 5xx, timeouts and connection errors (exponential backoff, `Retry-After`
-  honoured). **Writes are never retried automatically.** A write can opt in per call (`retries`) when a duplicate
+- **Retries**: GET operations retry on 5xx, timeouts and connection errors (exponential backoff). On HTTP 429 a
+  GET is retried only when the response has `Retry-After` of at most 60 s, after waiting exactly that long; a 429
+  without `Retry-After`, or asking for more than 60 s, is raised at once as a `ShiprocketError` (status 429) whose
+  message says how long to wait (60 s when the header is absent; an earlier retry is refused again).
+  **Writes are never retried automatically.** A write can opt in per call (`retries`) when a duplicate
   is harmless, e.g. `createOrder` with the same `order_id`; each operation's `x-idempotent` label is in
   `Shiprocket.operation(id)` and on https://apidocs.shiprocket.in.
 - **Errors**: one typed `ShiprocketError` with `kind` (`http`, `timeout`, `network`, `redirect`, `config`),

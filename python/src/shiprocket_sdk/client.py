@@ -6,8 +6,11 @@ no redirects, typed errors. Request building (paths, query, bodies) comes from t
 
 from __future__ import annotations
 
+import datetime
+import email.utils
 import importlib
 import json
+import math
 import random
 import re
 import time
@@ -23,6 +26,8 @@ from .errors import ErrorKind, ShiprocketError, redact_headers
 
 SERVICEABILITY_BASE_URL = "https://serviceability.shiprocket.in/v1/external"
 RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
+MAX_RETRY_AFTER = 60.0
+"""Longest Retry-After (seconds) the SDK waits on a 429 before retrying by itself."""
 USER_AGENT = f"shiprocket-sdk-python/{__version__}"
 
 
@@ -65,7 +70,9 @@ class Shiprocket(_Operations):
 
     Every operation in the spec is a method named after its operationId in snake_case
     (``createOrder`` -> ``create_order``). GET operations are retried on 429, 5xx, timeouts and
-    connection errors; writes are never retried unless the call passes ``retries=n``.
+    connection errors, and on 429 only when ``Retry-After`` is at most 60 s (a 429 without it, or asking for
+    longer, is raised at once: wait 60 s or ``Retry-After``). Writes are never retried unless the call passes
+    ``retries=n``.
     """
 
     def __init__(
@@ -164,13 +171,20 @@ class Shiprocket(_Operations):
                         operation_id=op.operation_id,
                         status=response.status_code,
                     )
+                retry_after = response.headers.get("retry-after")
                 if response.status_code in RETRY_STATUS and not last:
-                    time.sleep(self._backoff(attempt, response.headers.get("retry-after")))
-                    continue
+                    # 429: only when the server says how long to wait, and only up to 60 s. Anything else is surfaced.
+                    delay = _retry_after_429(retry_after) if response.status_code == 429 else self._backoff(attempt, retry_after)
+                    if delay is not None:
+                        time.sleep(delay)
+                        continue
                 if response.status_code >= 400:
+                    message = f"{op.operation_id} failed with HTTP {response.status_code}"
+                    if response.status_code == 429:
+                        message = f"{op.operation_id} failed with HTTP 429 (rate limited). {_rate_limit_hint(retry_after)}"
                     raise ShiprocketError(
                         "http",
-                        f"{op.operation_id} failed with HTTP {response.status_code}",
+                        message,
                         operation_id=op.operation_id,
                         status=response.status_code,
                         body=_decode(response),
@@ -195,6 +209,36 @@ class Shiprocket(_Operations):
     def _emit(self, event: dict[str, Any], **extra: Any) -> None:
         if self._debug is not None:
             self._debug({**event, **extra})
+
+
+def _parse_retry_after(value: str | None) -> float | None:
+    """Retry-After in seconds (delta-seconds or HTTP date), or None when absent or unparseable."""
+    if value is None or not value.strip():
+        return None
+    try:
+        seconds = float(value)
+    except ValueError:
+        try:
+            when = email.utils.parsedate_to_datetime(value)
+        except (TypeError, ValueError):
+            return None
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=datetime.timezone.utc)
+        return max(0.0, (when - datetime.datetime.now(datetime.timezone.utc)).total_seconds())
+    return seconds if math.isfinite(seconds) and seconds >= 0 else None
+
+
+def _retry_after_429(value: str | None) -> float | None:
+    """Delay before retrying a 429: Retry-After when present and <= 60 s, else None (do not retry)."""
+    seconds = _parse_retry_after(value)
+    return seconds if seconds is not None and seconds <= MAX_RETRY_AFTER else None
+
+
+def _rate_limit_hint(value: str | None) -> str:
+    seconds = _parse_retry_after(value)
+    if seconds is None:
+        return "No Retry-After header: wait 60 s before calling again; an earlier retry is refused again."
+    return f"Retry-After: {math.ceil(seconds)} s; wait that long before calling again."
 
 
 _BEARER = re.compile(r"(?i)bearer\s+[^\s'\",;]+")

@@ -190,10 +190,56 @@ def test_text_plain_and_csv_bodies_returned_as_text() -> None:
 # --- retries -------------------------------------------------------------------------------------
 
 
-def test_get_retried_on_503_429_and_connect_error() -> None:
-    rec = Recorder(ok({}, 503), ok({}, 429), raise_(httpx2.ConnectError), ok({"ok": 1}))
+def rate_limited(retry_after: str | None = None) -> Callable[[httpx2.Request], httpx2.Response]:
+    headers = {} if retry_after is None else {"Retry-After": retry_after}
+    return lambda _req: httpx2.Response(429, json={}, headers=headers)
+
+
+def test_get_retried_on_503_429_with_retry_after_and_connect_error() -> None:
+    rec = Recorder(ok({}, 503), rate_limited("0"), raise_(httpx2.ConnectError), ok({"ok": 1}))
     assert client(rec, max_retries=3).list_countries() == {"ok": 1}
     assert len(rec.requests) == 4
+
+
+def test_429_without_retry_after_not_retried_and_says_wait_60s() -> None:
+    rec = Recorder(rate_limited(), ok({"ok": 1}))
+    with pytest.raises(ShiprocketError) as info:
+        client(rec).list_countries()
+    assert info.value.status == 429
+    assert "wait 60 s" in str(info.value)
+    assert len(rec.requests) == 1
+
+
+def test_429_with_retry_after_over_60s_not_retried() -> None:
+    rec = Recorder(rate_limited("61"), ok({"ok": 1}))
+    with pytest.raises(ShiprocketError) as info:
+        client(rec).list_countries()
+    assert info.value.status == 429
+    assert "Retry-After: 61 s" in str(info.value)
+    assert len(rec.requests) == 1
+
+
+def test_429_not_retried_once_budget_spent() -> None:
+    rec = Recorder(rate_limited("0"), ok({"ok": 1}))
+    with pytest.raises(ShiprocketError):
+        client(rec, max_retries=0).list_countries()
+    assert len(rec.requests) == 1
+
+
+def test_429_retry_after_60_waits_60s(monkeypatch: pytest.MonkeyPatch) -> None:
+    slept: list[float] = []
+    monkeypatch.setattr("shiprocket_sdk.client.time.sleep", slept.append)
+    rec = Recorder(rate_limited("60"), ok({"ok": 1}))
+    assert client(rec).list_countries() == {"ok": 1}
+    assert slept == [60.0]
+
+
+def test_write_not_retried_on_429_with_retry_after() -> None:
+    rec = Recorder(rate_limited("0"), ok({}))
+    with pytest.raises(ShiprocketError) as info:
+        client(rec).cancel_shipments(body={"awbs": ["1"]})
+    assert info.value.status == 429
+    assert len(rec.requests) == 1
 
 
 def test_there_are_43_writes() -> None:

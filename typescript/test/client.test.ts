@@ -1,6 +1,6 @@
 // No network: every test injects a fake fetch. Nothing here can reach a Shiprocket host.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import * as generated from '../src/generated/sdk.gen';
 import { OPERATIONS, Shiprocket, ShiprocketError, VERSION, type OperationId } from '../src/index';
 
@@ -153,10 +153,59 @@ describe('mocked calls', () => {
 });
 
 describe('retries', () => {
-  it('GET is retried on 503 and 429, then succeeds', async () => {
-    const { fetch, calls } = fakeFetch([json(503, {}), json(429, {}), json(200, { ok: 1 })]);
+  const rateLimited = (retryAfter?: string) => () =>
+    new Response('{}', { status: 429, headers: { 'Content-Type': 'application/json', ...(retryAfter === undefined ? {} : { 'Retry-After': retryAfter }) } });
+
+  it('GET is retried on 503 and on 429 with Retry-After, then succeeds', async () => {
+    const { fetch, calls } = fakeFetch([json(503, {}), rateLimited('0'), json(200, { ok: 1 })]);
     expect(await client(fetch).listCountries()).toEqual({ ok: 1 });
     expect(calls).toHaveLength(3);
+  });
+
+  it('429 without Retry-After is not retried and says to wait 60 s', async () => {
+    const { fetch, calls } = fakeFetch([rateLimited(), json(200, { ok: 1 })]);
+    const err = await client(fetch).listCountries().catch((e) => e);
+    expect(err).toBeInstanceOf(ShiprocketError);
+    expect(err.status).toBe(429);
+    expect(err.message).toContain('wait 60 s');
+    expect(calls).toHaveLength(1);
+  });
+
+  it('429 with Retry-After over 60 s is not retried', async () => {
+    const { fetch, calls } = fakeFetch([rateLimited('61'), json(200, { ok: 1 })]);
+    const err = await client(fetch).listCountries().catch((e) => e);
+    expect(err.status).toBe(429);
+    expect(err.message).toContain('Retry-After: 61 s');
+    expect(calls).toHaveLength(1);
+  });
+
+  it('429 with Retry-After is not retried once the retry budget is spent', async () => {
+    const { fetch, calls } = fakeFetch([rateLimited('0'), json(200, { ok: 1 })]);
+    const err = await client(fetch, { maxRetries: 0 }).listCountries().catch((e) => e);
+    expect(err.status).toBe(429);
+    expect(calls).toHaveLength(1);
+  });
+
+  it('429 with Retry-After: 60 waits the full 60 s, then retries', async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetch, calls } = fakeFetch([rateLimited('60'), json(200, { ok: 1 })]);
+      const p = client(fetch).listCountries();
+      await vi.advanceTimersByTimeAsync(59_000);
+      expect(calls).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(await p).toEqual({ ok: 1 });
+      expect(calls).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a write is not retried on 429 even with Retry-After', async () => {
+    const { fetch, calls } = fakeFetch([rateLimited('0'), json(200, {})]);
+    const err = await client(fetch).cancelShipments({ body: { awbs: ['1'] } }).catch((e) => e);
+    expect(err.status).toBe(429);
+    expect(calls).toHaveLength(1);
   });
 
   it('GET is retried after a network error', async () => {

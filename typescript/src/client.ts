@@ -29,9 +29,13 @@ export interface ShiprocketOptions {
   serviceabilityBaseUrl?: string;
   /** Per-attempt timeout in milliseconds. Default 30000. */
   timeoutMs?: number;
-  /** Automatic retries for GET operations on 429, 5xx, network errors and timeouts. Default 2. Writes: never. */
+  /**
+   * Automatic retries for GET operations on 5xx, network errors and timeouts, and on 429 when the response carries
+   * `Retry-After` of at most 60 s (the SDK waits that long). A 429 without `Retry-After`, or asking for more than
+   * 60 s, is surfaced at once: wait 60 s (or `Retry-After`) before calling again. Default 2. Writes: never.
+   */
   maxRetries?: number;
-  /** First retry delay in milliseconds (exponential, jittered, capped at 8 s; Retry-After wins). Default 500. */
+  /** First 5xx/network retry delay in milliseconds (exponential, jittered, capped at 8 s). Default 500. */
   retryBaseDelayMs?: number;
   /** Custom fetch (tests, proxies). Default globalThis.fetch. */
   fetch?: typeof fetch;
@@ -137,7 +141,10 @@ export class Shiprocket {
         operationId: id,
         status: result.response.status,
         body: result.error,
-        message: `${id} failed with HTTP ${result.response.status}`,
+        message:
+          result.response.status === 429
+            ? `${id} failed with HTTP 429 (rate limited). ${rateLimitHint(result.response.headers.get('retry-after'))}`
+            : `${id} failed with HTTP ${result.response.status}`,
       });
     }
     throw new ShiprocketError({ kind: 'network', operationId: id, message: `${id} failed (${describe(result.error)})` });
@@ -174,9 +181,16 @@ export class Shiprocket {
           });
         }
         if (!last && RETRY_STATUS.has(res.status)) {
-          await res.body?.cancel();
-          await sleep(backoff(attempt, res.headers.get('retry-after'), this.#retryBaseDelayMs));
-          continue;
+          // 429: only when the server says how long to wait, and only up to 60 s. Anything else is surfaced.
+          const delay =
+            res.status === 429
+              ? retryAfterMs(res.headers.get('retry-after'))
+              : backoff(attempt, res.headers.get('retry-after'), this.#retryBaseDelayMs);
+          if (delay !== null) {
+            await res.body?.cancel();
+            await sleep(delay);
+            continue;
+          }
         }
         return res;
       } catch (err) {
@@ -199,6 +213,29 @@ export class Shiprocket {
       }
     }
   }
+}
+
+/** Longest Retry-After the SDK waits on a 429 before retrying by itself. */
+const MAX_RETRY_AFTER_MS = 60_000;
+
+/** Delay for a 429 retry: Retry-After (seconds or HTTP date) when present and <= 60 s, else null (do not retry). */
+function retryAfterMs(retryAfter: string | null): number | null {
+  const ms = parseRetryAfter(retryAfter);
+  return ms !== null && ms <= MAX_RETRY_AFTER_MS ? ms : null;
+}
+
+function parseRetryAfter(retryAfter: string | null): number | null {
+  if (retryAfter === null || retryAfter.trim() === '') return null;
+  const seconds = Number(retryAfter);
+  if (Number.isFinite(seconds)) return seconds >= 0 ? seconds * 1000 : null;
+  const date = Date.parse(retryAfter);
+  return Number.isNaN(date) ? null : Math.max(0, date - Date.now());
+}
+
+function rateLimitHint(retryAfter: string | null): string {
+  const ms = parseRetryAfter(retryAfter);
+  if (ms === null) return 'No Retry-After header: wait 60 s before calling again; an earlier retry is refused again.';
+  return `Retry-After: ${Math.ceil(ms / 1000)} s; wait that long before calling again.`;
 }
 
 function backoff(attempt: number, retryAfter: string | null, baseMs: number): number {
