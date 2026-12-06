@@ -1,0 +1,5 @@
+# Code owners for the Shiprocket SDK.
+# Placeholder: replace with the owning GitHub team before the repository is made public, e.g.
+# *                    @BFRS-2/<sdk-team>
+# /spec/               @BFRS-2/<api-docs-team>
+# /.github/workflows/  @BFRS-2/<platform-team>
