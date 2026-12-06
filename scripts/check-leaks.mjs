@@ -9,8 +9,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findLeaks } from './lib/scrub.mjs';
+import { ROOT, isMain } from './lib/main.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
 // The detector definitions themselves, and lockfiles (registry URLs + integrity hashes), are not scanned.
 const SKIP = [/^scripts\/lib\/scrub\.mjs$/, /(^|\/)package-lock\.json$/, /(^|\/)uv\.lock$/, /(^|\/)LICENSE$/];
 
@@ -33,7 +33,7 @@ export function scanRepo() {
   return { files: files.length, findings };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   const { files, findings } = scanRepo();
   for (const h of findings) console.log(`${h.file}:${h.line}: ${h.rule}: ${h.match}`);
   console.log(`check-leaks: ${files} files scanned, ${findings.length} finding(s)`);

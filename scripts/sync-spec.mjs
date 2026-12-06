@@ -10,9 +10,9 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { dropInternalKeys, findLeaks, scrubText } from './lib/scrub.mjs';
+import { ROOT } from './lib/main.mjs';
 
 const PUBLIC_BASE = 'https://apidocs.shiprocket.in/api/v1';
-const ROOT = new URL('..', import.meta.url).pathname;
 
 const args = process.argv.slice(2);
 const opt = (name) => {

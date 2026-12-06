@@ -11,8 +11,8 @@ import { readdirSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
+import { ROOT } from './lib/main.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
 const i = process.argv.indexOf('--lang');
 const lang = i >= 0 ? process.argv[i + 1] : undefined;
 if (!['typescript', 'python'].includes(lang)) {

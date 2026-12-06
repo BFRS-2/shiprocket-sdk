@@ -8,13 +8,13 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ROOT } from './lib/main.mjs';
 
 const list = process.argv[2];
 if (!list) {
   console.error('usage: check-internal-names.mjs <list-file>');
   process.exit(2);
 }
-const ROOT = new URL('..', import.meta.url).pathname;
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const patterns = readFileSync(list, 'utf8')
   .split('\n')

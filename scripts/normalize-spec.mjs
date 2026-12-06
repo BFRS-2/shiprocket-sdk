@@ -7,8 +7,8 @@
 // Each rule exists because a pinned generator cannot handle the construct; see CONTRIBUTING.md.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { ROOT } from './lib/main.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
 const i = process.argv.indexOf('--target');
 const target = i >= 0 ? process.argv[i + 1] : undefined;
 if (!['typescript', 'python'].includes(target)) {
