@@ -120,9 +120,9 @@ def sync_detailed(
     **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
     [`listChannels`](/api/v1/ops/listChannels/) first.
 
-    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
-    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
-    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+    **Cost and side effects:** Creates a channel. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
 
     **How to undo:** Cannot be undone through the API.
 
@@ -171,9 +171,9 @@ def sync(
     **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
     [`listChannels`](/api/v1/ops/listChannels/) first.
 
-    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
-    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
-    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+    **Cost and side effects:** Creates a channel. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
 
     **How to undo:** Cannot be undone through the API.
 
@@ -217,9 +217,9 @@ async def asyncio_detailed(
     **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
     [`listChannels`](/api/v1/ops/listChannels/) first.
 
-    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
-    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
-    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+    **Cost and side effects:** Creates a channel. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
 
     **How to undo:** Cannot be undone through the API.
 
@@ -268,9 +268,9 @@ async def asyncio(
     **When to use it:** Use it when orders need a channel of their own. Names must be unique, so check
     [`listChannels`](/api/v1/ops/listChannels/) first.
 
-    **Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No
-    wallet charge. What a repeat of the same request does is not documented ([Duplicates and
-    retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).
+    **Cost and side effects:** Creates a channel. No wallet charge. What a repeat of the same request
+    does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-
+    retries)).
 
     **How to undo:** Cannot be undone through the API.
 

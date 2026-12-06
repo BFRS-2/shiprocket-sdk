@@ -4634,7 +4634,7 @@
                             "timezone": "Asia/Kolkata"
                           },
                           "applied_weight": 0.5,
-                          "company_id": 25149,
+                          "company_id": 123456,
                           "courier_name": "Amazon Surface",
                           "child_courier_name": null,
                           "pickup_scheduled_date": "2022-11-25 14:00:00",
@@ -12666,7 +12666,7 @@
                         "id": 16016920,
                         "order_id": 16167171,
                         "channel_id": 76893,
-                        "company_id": 67216,
+                        "company_id": 123456,
                         "invoice_no": null,
                         "invoice_date": null,
                         "courier": null,
@@ -18735,11 +18735,11 @@
                       "data": {
                         "shipping_address": [
                           {
-                            "id": 4984500,
-                            "pickup_location": "Casa Moderna",
+                            "id": 1234567,
+                            "pickup_location": "My Store",
                             "address_type": null,
-                            "address": "1900 GF, Sector 45",
-                            "address_2": "near Park 1",
+                            "address": "42, Sector 18",
+                            "address_2": "Near City Park",
                             "updated_address": false,
                             "old_address": "",
                             "old_address2": "",
@@ -18754,18 +18754,18 @@
                             "is_first_mile_pickup": 0,
                             "phone": "9876543210",
                             "name": "My Store",
-                            "company_id": 1138022,
+                            "company_id": 123456,
                             "gstin": null,
                             "vendor_name": null,
                             "status": 2,
                             "phone_verified": 1,
-                            "lat": "28.44786453607",
-                            "long": "77.074250297017",
+                            "lat": "28.4595",
+                            "long": "77.0266",
                             "open_time": null,
                             "close_time": null,
                             "warehouse_code": null,
                             "alternate_phone": "",
-                            "rto_address_id": 4984500,
+                            "rto_address_id": 1234567,
                             "lat_long_status": 1,
                             "new": 1,
                             "associated_rto_address": null,
@@ -18784,11 +18784,11 @@
                       "data": {
                         "shipping_address": [
                           {
-                            "id": 4984500,
-                            "pickup_location": "Casa Moderna",
+                            "id": 1234567,
+                            "pickup_location": "My Store",
                             "address_type": null,
-                            "address": "1900 GF, Sector 45",
-                            "address_2": "near Park 1",
+                            "address": "42, Sector 18",
+                            "address_2": "Near City Park",
                             "updated_address": false,
                             "old_address": "",
                             "old_address2": "",
@@ -18803,18 +18803,18 @@
                             "is_first_mile_pickup": 0,
                             "phone": "9876543210",
                             "name": "My Store",
-                            "company_id": 1138022,
+                            "company_id": 123456,
                             "gstin": null,
                             "vendor_name": null,
                             "status": 2,
                             "phone_verified": 1,
-                            "lat": "28.44786453607",
-                            "long": "77.074250297017",
+                            "lat": "28.4595",
+                            "long": "77.0266",
                             "open_time": null,
                             "close_time": null,
                             "warehouse_code": null,
                             "alternate_phone": "",
-                            "rto_address_id": 4984500,
+                            "rto_address_id": 1234567,
                             "lat_long_status": 1,
                             "new": 1,
                             "associated_rto_address": null,
@@ -19257,7 +19257,7 @@
                     "value": {
                       "success": true,
                       "address": {
-                        "company_id": 25149,
+                        "company_id": 123456,
                         "pickup_code": "TESTADI",
                         "address": "Mutant Facility, Sector 3",
                         "address_2": "",
@@ -19290,7 +19290,7 @@
                     "value": {
                       "success": true,
                       "address": {
-                        "company_id": 25149,
+                        "company_id": 123456,
                         "pickup_code": "TESTADI",
                         "address": "Mutant Facility, Sector 3",
                         "address_2": "",
@@ -24967,7 +24967,7 @@
                             "timezone": "Asia/Kolkata"
                           },
                           "applied_weight": 1,
-                          "company_id": 25149,
+                          "company_id": 123456,
                           "courier_name": "Delhivery",
                           "child_courier_name": null,
                           "routing_code": "DEL/KIS",
@@ -28042,7 +28042,7 @@
           "Channels"
         ],
         "summary": "Create a custom channel",
-        "description": "**What it does:** Creates a custom channel on your account and returns its id.\n\n**When to use it:** Use it when orders need a channel of their own. Names must be unique, so check [`listChannels`](/api/v1/ops/listChannels/) first.\n\n**Cost and side effects:** Creates a channel, counted against the channel limit of your plan. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).\n\n**How to undo:** Cannot be undone through the API.\n\nCreates a custom channel on your account and returns its id. The channel is always a custom (manual) channel: order, inventory and catalogue sync stay off, and you push orders to it yourself. `name` must be unique on your account and at most 12 characters. Send `order_status_mapper` as `true` to have order-status updates pushed to the channel, and `payment_status_mapper` as `true` for payment-status updates. Channel creation over the API is off by default — until it is enabled for your account every request answers 403 with a message pointing at your account manager or Tech Support. A name that is already taken, or a request that would take you past the channel limit of your plan, is refused before the channel is created.",
+        "description": "**What it does:** Creates a custom channel on your account and returns its id.\n\n**When to use it:** Use it when orders need a channel of their own. Names must be unique, so check [`listChannels`](/api/v1/ops/listChannels/) first.\n\n**Cost and side effects:** Creates a channel. No wallet charge. What a repeat of the same request does is not documented ([Duplicates and retries](/guides/rate-limits-and-retries/#duplicates-and-retries)).\n\n**How to undo:** Cannot be undone through the API.\n\nCreates a custom channel on your account and returns its id. The channel is always a custom (manual) channel: order, inventory and catalogue sync stay off, and you push orders to it yourself. `name` must be unique on your account and at most 12 characters. Send `order_status_mapper` as `true` to have order-status updates pushed to the channel, and `payment_status_mapper` as `true` for payment-status updates. Channel creation over the API is off by default — until it is enabled for your account every request answers 403 with a message pointing at your account manager or Tech Support. A name that is already taken, or a request that would take you past the channel limit of your plan, is refused before the channel is created.",
         "requestBody": {
           "required": true,
           "content": {
@@ -34771,7 +34771,7 @@
     },
     "headers": {
       "XRateLimitLimit": {
-        "description": "When present: requests allowed in the current one-minute window. The count is shared across operations; it is not a separate quota for this operation.",
+        "description": "Requests allowed in the current one-minute window, when present.",
         "schema": {
           "type": "integer"
         }

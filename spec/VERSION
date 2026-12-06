@@ -1,9 +1,9 @@
-source: apidoc branch s10/spec @ 1d466f8f2acb2ce53f1e42b1945b1d7d9ffcf5e7 (unpushed preview branch; built web/public/api/v1/openapi.json, not yet on apidocs.shiprocket.in)
+source: apidoc branch feat/score-agent-ready @ cdf60ed47b097c9dce0684ce605fcebd5dc02d06 (built web/public/api/v1/openapi.json; re-sync from apidocs.shiprocket.in once deployed)
 public_url: https://apidocs.shiprocket.in/api/v1/openapi.json
 synced: 2026-12-06
 operations: 75
-upstream_openapi_sha256: a659d0981ffbdb915015b0270f2f5674fe3e56a9128298ba63e074c5d37c1c6c
+upstream_openapi_sha256: 8bf84822710012fcc36132c396aee1ed6a136e920778476026eb738904053915
 upstream_overlay_sha256: b2edeac3510f3ab4ed64d09f485afa35fac13edf78f2512d939aa99493ae0478
-snapshot_openapi_sha256: 2dbc218ded7db646687f70b9d1e200bce87b28c7606ee2eb119d9bb2d36a969f
+snapshot_openapi_sha256: 7158669f9e8c437bdde120973eee72982843bc72b6029475143bdff8c2e5564d
 snapshot_overlay_sha256: b8d57d6b33dd3cc4fd54670102aa03e9f893130fda39c5b9323e7bbe7e9053c7
 scrub: scripts/lib/scrub.mjs (rules in spec/README.md)
