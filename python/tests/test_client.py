@@ -119,6 +119,24 @@ def test_token_never_in_errors_repr_or_debug() -> None:
     assert "[redacted]" in json.dumps(events)
 
 
+@pytest.mark.parametrize(("exc", "kind"), [(httpx2.ConnectError, "network"), (httpx2.ReadTimeout, "timeout")])
+def test_transport_error_does_not_chain_the_request(exc: type[Exception], kind: str) -> None:
+    # The httpx exception carries .request with "Authorization: Bearer <token>"; it must not be reachable.
+    def handler(req: httpx2.Request) -> httpx2.Response:
+        raise exc(f"boom {req.headers['authorization']}", request=req)
+
+    with pytest.raises(ShiprocketError) as info:
+        client(Recorder(handler), max_retries=0).list_countries()
+    err = info.value
+    assert err.kind == kind
+    assert err.__cause__ is None
+    assert err.__context__ is None
+    assert exc.__name__ in str(err)
+    dump = "\n".join([str(err), repr(err), repr(err.args), repr(vars(err))])
+    assert TOKEN not in dump
+    assert "Bearer [redacted]" in str(err)
+
+
 def test_redirect_not_followed() -> None:
     rec = Recorder(lambda r: httpx2.Response(302, headers={"Location": "https://example.com/x"}))
     with pytest.raises(ShiprocketError) as info:

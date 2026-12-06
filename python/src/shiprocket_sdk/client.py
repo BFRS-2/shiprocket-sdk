@@ -9,6 +9,7 @@ from __future__ import annotations
 import importlib
 import json
 import random
+import re
 import time
 from collections.abc import Callable, Generator, Mapping
 from typing import Any, get_type_hints
@@ -18,7 +19,7 @@ import httpx2
 
 from ._operations import DEFAULT_BASE_URL, OPERATIONS, Operation, _Operations
 from ._version import __version__
-from .errors import ShiprocketError, redact_headers
+from .errors import ErrorKind, ShiprocketError, redact_headers
 
 SERVICEABILITY_BASE_URL = "https://serviceability.shiprocket.in/v1/external"
 RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
@@ -144,16 +145,15 @@ class Shiprocket(_Operations):
             attempt += 1
             last = attempt > retries
             event: dict[str, Any] = {"operation_id": op.operation_id, "attempt": attempt, "method": op.method}
+            failure: tuple[ErrorKind, str] | None = None
             try:
                 response = client.request(**request)
             except httpx2.TimeoutException as exc:
                 self._emit(event, error="timeout")
-                if last:
-                    raise ShiprocketError("timeout", f"{op.operation_id} timed out", operation_id=op.operation_id) from exc
+                failure = ("timeout", f"{op.operation_id} timed out ({_describe(exc)})")
             except httpx2.TransportError as exc:
                 self._emit(event, error="network")
-                if last:
-                    raise ShiprocketError("network", f"{op.operation_id}: network error", operation_id=op.operation_id) from exc
+                failure = ("network", f"{op.operation_id}: network error ({_describe(exc)})")
             else:
                 event.update(url=str(response.request.url), headers=redact_headers(response.request.headers))
                 self._emit(event, status=response.status_code)
@@ -176,6 +176,11 @@ class Shiprocket(_Operations):
                         body=_decode(response),
                     )
                 return _decode(response)
+            # Raised outside the except block and `from None`: the httpx exception carries the request (and its
+            # Authorization header), so it must not be reachable through __cause__ or __context__.
+            assert failure is not None
+            if last:
+                raise ShiprocketError(failure[0], failure[1], operation_id=op.operation_id) from None
             time.sleep(self._backoff(attempt, None))
 
     def _backoff(self, attempt: int, retry_after: str | None) -> float:
@@ -190,6 +195,14 @@ class Shiprocket(_Operations):
     def _emit(self, event: dict[str, Any], **extra: Any) -> None:
         if self._debug is not None:
             self._debug({**event, **extra})
+
+
+_BEARER = re.compile(r"(?i)bearer\s+[^\s'\",;]+")
+
+
+def _describe(exc: BaseException) -> str:
+    """Exception type and message only, with any Bearer credential removed. Never the exception object itself."""
+    return f"{type(exc).__name__}: {_BEARER.sub('Bearer [redacted]', str(exc))}"
 
 
 def _decode(response: httpx2.Response) -> Any:
