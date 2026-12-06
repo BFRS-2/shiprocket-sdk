@@ -17,6 +17,9 @@ concurrency:
   group: release-pypi
   cancel-in-progress: false
 
+env:
+  VERSION: ${{ inputs.version }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,6 +27,12 @@ jobs:
       run:
         working-directory: python
     steps:
+      - name: Version is strict X.Y.Z (optional PEP 440 aN/bN/rcN, .postN, .devN)
+        working-directory: .   # runs before checkout; python/ does not exist yet
+        shell: bash
+        run: |
+          re='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)((a|b|rc)(0|[1-9][0-9]*))?(\.post(0|[1-9][0-9]*))?(\.dev(0|[1-9][0-9]*))?$'
+          [[ "$VERSION" =~ $re ]] || { echo "::error::version is not X.Y.Z[{a|b|rc}N][.postN][.devN]"; exit 1; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -35,7 +44,7 @@ jobs:
           version: "0.11.28"
           python-version: "3.12"
       - name: Version matches input
-        run: test "$(uv run --frozen python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')" = "${{ inputs.version }}"
+        run: test "$(uv run --frozen python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')" = "$VERSION"
       - run: npm ci
         working-directory: .
       - run: uv sync --frozen
@@ -70,5 +79,5 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          git tag "python-v${{ inputs.version }}"
-          git push origin "python-v${{ inputs.version }}"
+          git tag "python-v${VERSION}"
+          git push origin "python-v${VERSION}"

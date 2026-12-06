@@ -1,6 +1,11 @@
 # Publishes @shiprocket/sdk. Manual only. Inert until the operator configures npm (see CONTRIBUTING.md):
 # the "npm" environment with required reviewers, and npm trusted publishing for this repo/workflow
 # (or, for the very first publish only, an NPM_TOKEN secret on that environment).
+#
+# Three jobs so the job that can mint an OIDC token never runs npm ci, the generator or tests:
+#   build   (contents: read)   install, generate, test, npm pack -> tarball artifact
+#   publish (id-token: write)  npm >= 11.5.1 (trusted publishing), npm publish <tarball>; no install scripts
+#   tag     (contents: write)  push typescript-vX.Y.Z
 name: release-npm
 
 on:
@@ -17,34 +22,85 @@ concurrency:
   group: release-npm
   cancel-in-progress: false
 
+env:
+  VERSION: ${{ inputs.version }}
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment: npm
     permissions:
-      contents: write   # push the typescript-vX.Y.Z tag
-      id-token: write   # npm provenance / trusted publishing
+      contents: read
     steps:
+      - name: Version is strict SemVer
+        shell: bash
+        run: |
+          re='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+          [[ "$VERSION" =~ $re ]] || { echo "::error::version is not strict SemVer (X.Y.Z or X.Y.Z-pre)"; exit 1; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22.18"
-          registry-url: https://registry.npmjs.org
       - name: Version matches input
         working-directory: typescript
-        run: test "$(node -p 'require("./package.json").version')" = "${{ inputs.version }}"
+        run: test "$(node -p 'require("./package.json").version')" = "$VERSION"
       - run: npm ci && npm ci --prefix typescript
       - name: Generated code is up to date
         run: npm run generate:typescript && git diff --exit-code
       - run: npm run check:leaks
       - working-directory: typescript
         run: npm run typecheck && npm test
-      - name: Publish
+      - name: Pack
         working-directory: typescript
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public
-      - name: Tag
         run: |
-          git tag "typescript-v${{ inputs.version }}"
-          git push origin "typescript-v${{ inputs.version }}"
+          mkdir -p ../pkg
+          npm pack --pack-destination ../pkg
+          test -f "../pkg/shiprocket-sdk-${VERSION}.tgz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-tarball
+          path: pkg/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write   # npm provenance / trusted publishing
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.18"
+          # No registry-url: setup-node would write an .npmrc with a placeholder NODE_AUTH_TOKEN that can shadow OIDC.
+      - name: npm with trusted publishing (>= 11.5.1; Node 22 ships npm 10)
+        run: npm install --global --ignore-scripts npm@11.5.1 && npm --version
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-tarball
+          path: pkg/
+      - name: Token fallback (only when an NPM_TOKEN secret is set; first publish only)
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            # Literal ${NPM_TOKEN}: npm expands it from the publish step's env; the secret is never written to disk.
+            echo '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > "$RUNNER_TEMP/npmrc"
+            echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/npmrc" >> "$GITHUB_ENV"
+          fi
+      - name: Publish
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish "pkg/shiprocket-sdk-${VERSION}.tgz" --provenance --access public --ignore-scripts
+
+  tag:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # push the typescript-vX.Y.Z tag
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          git tag "typescript-v${VERSION}"
+          git push origin "typescript-v${VERSION}"

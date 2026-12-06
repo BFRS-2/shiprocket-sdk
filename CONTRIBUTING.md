@@ -72,3 +72,15 @@ token. Writes (create, cancel, assign, pickup, manifest) must never be exercised
 Each package is versioned and released on its own: tags `typescript-vX.Y.Z` and `python-vX.Y.Z`, changelogs in
 `typescript/CHANGELOG.md` and `python/CHANGELOG.md`. Releases run only by manual dispatch of
 `release-npm.yml` / `release-pypi.yml` from a protected environment.
+
+`inputs.version` reaches the shell only as the `VERSION` environment variable and is rejected unless it is strict
+`X.Y.Z` (npm: SemVer with an optional `-pre`; PyPI: optional PEP 440 `aN`/`bN`/`rcN`, `.postN`, `.devN`).
+
+`release-npm.yml` runs three jobs: **build** (`contents: read`, no persisted git credentials: `npm ci`, generate,
+leak gate, tests, `npm pack` to a tarball artifact), **publish** (`id-token: write` only, in the `npm` environment:
+downloads the tarball and runs `npm publish <tarball> --provenance --access public --ignore-scripts`; nothing is
+installed or built there) and **tag** (`contents: write`). npm trusted publishing needs npm >= 11.5.1 and Node 22
+ships npm 10, so the publish job installs a pinned `npm@11.5.1` first. It does not pass `registry-url` to
+`setup-node`, so no placeholder token can shadow OIDC; an `.npmrc` is written only when an `NPM_TOKEN` secret is
+set on the `npm` environment (first publish, before trusted publishing is configured). Delete that secret once
+trusted publishing works. `release-pypi.yml` follows the same build -> publish -> tag split.
