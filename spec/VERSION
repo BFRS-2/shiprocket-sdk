@@ -1,4 +1,4 @@
-source: https://apidocs-test.shiprocket.in/api/v1/openapi.json (apidoc main 4558559, deployed to apidocs-test; re-sync from apidocs.shiprocket.in after production go-live)
+source: apidoc main 4558559 as deployed to the public test site (same content as the PR #39 build); re-sync from apidocs.shiprocket.in after production go-live
 public_url: https://apidocs.shiprocket.in/api/v1/openapi.json
 synced: 2026-12-06
 operations: 75
