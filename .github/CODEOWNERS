@@ -1,5 +1,13 @@
 # Code owners for the Shiprocket SDK.
-# Placeholder: replace with the owning GitHub team before the repository is made public, e.g.
-# *                    @BFRS-2/<sdk-team>
-# /spec/               @BFRS-2/<api-docs-team>
-# /.github/workflows/  @BFRS-2/<platform-team>
+#
+# TODO(operator): before this repository is made public, uncomment the rules below and replace each
+# <team> placeholder with a real GitHub team that has write access to this repo, then enable
+# "Require review from Code Owners" in branch protection. Team names are deliberately not filled in here.
+# Until then this file has no active rules (valid, but no review is required by CODEOWNERS).
+#
+# Syntax: <pattern> <owner> [<owner>...]  (owners are @org/team or @user; the last matching pattern wins)
+#
+# *                    @BFRS-2/<team>
+# /spec/               @BFRS-2/<team>
+# /.github/            @BFRS-2/<team>
+# /scripts/            @BFRS-2/<team>
