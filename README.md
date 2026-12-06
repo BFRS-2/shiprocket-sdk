@@ -4,14 +4,13 @@ Official SDKs for the [Shiprocket API](https://apidocs.shiprocket.in), generated
 spec. The snapshot in `spec/` is taken from the Shiprocket API reference build and recorded in `spec/VERSION`; once
 the spec is published it is re-synced from https://apidocs.shiprocket.in/api/v1/openapi.json (`npm run sync-spec`).
 
-> **Preview.** The TypeScript SDK is on npm as a preview build, `@gvchaudhary22/shiprocket-sdk` (0.1.1); it will move to
-> `@shiprocket/sdk`. The Python package is not on PyPI yet; until it is, install it from a local checkout (see
-> [CONTRIBUTING.md](CONTRIBUTING.md)).
+> **Preview.** Both SDKs are published as preview builds: TypeScript on npm as `@gvchaudhary22/shiprocket-sdk`
+> (0.1.1, will move to `@shiprocket/sdk`) and Python on PyPI as `shiprocket-python` (0.1.0).
 
 | Language | Package | Import | Directory |
 |---|---|---|---|
 | TypeScript / JavaScript | `@gvchaudhary22/shiprocket-sdk` (preview on npm; later `@shiprocket/sdk`) | `import { Shiprocket } from '@gvchaudhary22/shiprocket-sdk'` | [typescript/](typescript/) |
-| Python >= 3.11 | `shiprocket-python` (not yet published) | `import shiprocket_sdk` | [python/](python/) |
+| Python >= 3.11 | `shiprocket-python` (preview on PyPI) | `import shiprocket_sdk` | [python/](python/) |
 
 Both SDKs cover all 75 operations of API v1, named after their `operationId` (`createOrder` in TypeScript,
 `create_order` in Python). Full reference, guides and the spec: https://apidocs.shiprocket.in
@@ -41,7 +40,7 @@ console.log(countries.data?.length);
 ### Python
 
 ```sh
-pip install shiprocket-python   # not yet published
+pip install shiprocket-python
 ```
 
 ```python

@@ -1,6 +1,6 @@
 # shiprocket-python
 
-Shiprocket API SDK for Python >= 3.11. **Preview, not yet published to PyPI.** Import name: `shiprocket_sdk`.
+Shiprocket API SDK for Python >= 3.11. **Preview.** Published on PyPI as `shiprocket-python`. Import name: `shiprocket_sdk`.
 
 ```python
 import os

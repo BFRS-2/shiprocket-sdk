@@ -4,7 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
-## [0.1.0] - not yet published
+## [0.1.0] - 2026-12-06
 
 ### Added
 - First preview, generated from the Shiprocket API v1 spec snapshot in `spec/VERSION` (75 operations).
