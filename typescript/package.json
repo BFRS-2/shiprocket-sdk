@@ -1,6 +1,6 @@
 {
   "name": "@shiprocket/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shiprocket API SDK for TypeScript and JavaScript (preview). Generated from the Shiprocket API v1 OpenAPI spec.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://apidocs.shiprocket.in",

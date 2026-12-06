@@ -4,7 +4,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
-## [0.1.0] - not yet published
+## [0.1.1] - 2026-12-06
+
+### Changed
+- First npm release, as the preview package `@gvchaudhary22/shiprocket-sdk`. 0.1.0 was taken by an incomplete
+  publish attempt and was never available.
+
+## [0.1.0] - not published
 
 ### Added
 - First preview, generated from the Shiprocket API v1 spec snapshot in `spec/VERSION` (75 operations).

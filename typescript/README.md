@@ -1,9 +1,9 @@
 # @shiprocket/sdk
 
-Shiprocket API SDK for TypeScript and JavaScript. **Preview, not yet published to npm.**
+Shiprocket API SDK for TypeScript and JavaScript. **Preview.** Published on npm as `@gvchaudhary22/shiprocket-sdk`; it will move to `@shiprocket/sdk`.
 
 ```ts
-import { Shiprocket, ShiprocketError } from '@shiprocket/sdk';
+import { Shiprocket, ShiprocketError } from '@gvchaudhary22/shiprocket-sdk';
 
 const sr = new Shiprocket({ token: process.env.SHIPROCKET_TOKEN });
 try {

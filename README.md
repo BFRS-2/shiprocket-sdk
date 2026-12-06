@@ -4,12 +4,13 @@ Official SDKs for the [Shiprocket API](https://apidocs.shiprocket.in), generated
 spec. The snapshot in `spec/` is taken from the Shiprocket API reference build and recorded in `spec/VERSION`; once
 the spec is published it is re-synced from https://apidocs.shiprocket.in/api/v1/openapi.json (`npm run sync-spec`).
 
-> **Preview, not yet published.** The packages below do not exist on npm or PyPI yet. Until they do, install from a
-> local checkout (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+> **Preview.** The TypeScript SDK is on npm as a preview build, `@gvchaudhary22/shiprocket-sdk` (0.1.1); it will move to
+> `@shiprocket/sdk`. The Python package is not on PyPI yet; until it is, install it from a local checkout (see
+> [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 | Language | Package | Import | Directory |
 |---|---|---|---|
-| TypeScript / JavaScript | `@shiprocket/sdk` (not yet published) | `import { Shiprocket } from '@shiprocket/sdk'` | [typescript/](typescript/) |
+| TypeScript / JavaScript | `@gvchaudhary22/shiprocket-sdk` (preview on npm; later `@shiprocket/sdk`) | `import { Shiprocket } from '@gvchaudhary22/shiprocket-sdk'` | [typescript/](typescript/) |
 | Python >= 3.11 | `shiprocket-python` (not yet published) | `import shiprocket_sdk` | [python/](python/) |
 
 Both SDKs cover all 75 operations of API v1, named after their `operationId` (`createOrder` in TypeScript,
@@ -22,11 +23,11 @@ Get a token by signing in with an API user (Shiprocket panel: Settings > API > C
 ### TypeScript
 
 ```sh
-npm install @shiprocket/sdk   # not yet published
+npm install @gvchaudhary22/shiprocket-sdk
 ```
 
 ```ts
-import { Shiprocket } from '@shiprocket/sdk';
+import { Shiprocket } from '@gvchaudhary22/shiprocket-sdk';
 
 const auth = await new Shiprocket().generateAuthToken({
   body: { email: process.env.SHIPROCKET_EMAIL!, password: process.env.SHIPROCKET_PASSWORD! },
