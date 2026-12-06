@@ -4,7 +4,7 @@
 
 | Path | What | Edit by hand? |
 |---|---|---|
-| `spec/` | Scrubbed snapshot of the public spec + safety overlay, `VERSION` | No: `npm run sync-spec` |
+| `spec/` | Scrubbed snapshot of the API reference spec + safety overlay, `VERSION` | No: `npm run sync-spec` |
 | `scripts/` | Spec sync, scrub rules, normalize step, operation-table generator, leak gate | Yes |
 | `typescript/src/generated/`, `typescript/src/operations.gen.ts` | Generated TypeScript | **No** |
 | `typescript/src/*.ts` (others), `typescript/test/` | Hand-written client and tests | Yes |

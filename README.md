@@ -1,6 +1,8 @@
 # Shiprocket SDKs
 
-Official SDKs for the [Shiprocket API](https://apidocs.shiprocket.in), generated from the public OpenAPI spec.
+Official SDKs for the [Shiprocket API](https://apidocs.shiprocket.in), generated from the Shiprocket API v1 OpenAPI
+spec. The snapshot in `spec/` is taken from the Shiprocket API reference build and recorded in `spec/VERSION`; once
+the spec is published it is re-synced from https://apidocs.shiprocket.in/api/v1/openapi.json (`npm run sync-spec`).
 
 > **Preview, not yet published.** The packages below do not exist on npm or PyPI yet. Until they do, install from a
 > local checkout (see [CONTRIBUTING.md](CONTRIBUTING.md)).
@@ -73,7 +75,7 @@ with Shiprocket(auth["token"]) as sr:
 
 | Path | What |
 |---|---|
-| `spec/` | Scrubbed snapshot of the public spec and safety overlay; `spec/VERSION` records source and sha256 |
+| `spec/` | Scrubbed snapshot of the API reference spec and safety overlay; `spec/VERSION` records source and sha256 |
 | `scripts/` | Spec sync + scrub, normalize step, operation-table generator, leak gate |
 | `typescript/`, `python/` | One package each; generated code under `generated/` / `_generated/` is never hand-edited |
 
