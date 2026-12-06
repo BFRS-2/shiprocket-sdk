@@ -140,7 +140,7 @@ export class Shiprocket {
         message: `${id} failed with HTTP ${result.response.status}`,
       });
     }
-    throw new ShiprocketError({ kind: 'network', operationId: id, message: `${id} failed`, cause: result.error });
+    throw new ShiprocketError({ kind: 'network', operationId: id, message: `${id} failed (${describe(result.error)})` });
   }
 
   async #send(id: string, input: Request, retries: number, timeoutMs: number, signal?: AbortSignal): Promise<Response> {
@@ -184,13 +184,12 @@ export class Shiprocket {
         const timedOut = abort.signal.aborted && !signal?.aborted;
         event.error = timedOut ? 'timeout' : 'network';
         this.#debug?.(event);
-        if (signal?.aborted) throw new ShiprocketError({ kind: 'network', operationId: id, message: `${id} aborted`, cause: err });
+        if (signal?.aborted) throw new ShiprocketError({ kind: 'network', operationId: id, message: `${id} aborted` });
         if (last) {
           throw new ShiprocketError({
             kind: timedOut ? 'timeout' : 'network',
             operationId: id,
-            message: timedOut ? `${id} timed out after ${timeoutMs} ms` : `${id}: network error`,
-            cause: err,
+            message: timedOut ? `${id} timed out after ${timeoutMs} ms` : `${id}: network error (${describe(err)})`,
           });
         }
         await sleep(backoff(attempt, null, this.#retryBaseDelayMs));
@@ -207,6 +206,16 @@ function backoff(attempt: number, retryAfter: string | null, baseMs: number): nu
   if (Number.isFinite(seconds) && seconds >= 0) return Math.min(seconds * 1000, 30_000);
   const base = Math.min(baseMs * 2 ** (attempt - 1), 8_000);
   return base / 2 + Math.random() * (base / 2);
+}
+
+/**
+ * Error name and message only, Bearer credentials removed. Never attach the original error as `cause`: a fetch
+ * failure can carry the Request (and its Authorization header).
+ */
+function describe(err: unknown): string {
+  const name = err instanceof Error ? err.name : typeof err;
+  const message = err instanceof Error ? err.message : String(err);
+  return `${name}: ${message.replace(/bearer\s+[^\s'",;]+/gi, 'Bearer [redacted]')}`;
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

@@ -97,6 +97,22 @@ describe('routing and auth', () => {
     expect(JSON.stringify(events)).toContain('[redacted]');
   });
 
+  it('a network error does not carry the Request (or its Authorization header) as cause', async () => {
+    const leaky: typeof globalThis.fetch = async (input) => {
+      const req = input as Request;
+      throw Object.assign(new TypeError(`fetch failed ${req.headers.get('authorization')}`), { request: req, cause: req });
+    };
+    const err: any = await client(leaky, { maxRetries: 0 }).listCountries().catch((e) => e);
+    expect(err).toBeInstanceOf(ShiprocketError);
+    expect(err.kind).toBe('network');
+    expect(err.cause).toBeUndefined();
+    expect(Object.values(err).some((v) => v instanceof Request || v instanceof Error)).toBe(false);
+    expect(err.message).toContain('TypeError');
+    expect(err.message).toContain('Bearer [redacted]');
+    const dump = [String(err), err.stack, JSON.stringify(err), JSON.stringify(Object.getOwnPropertyDescriptors(err))].join('\n');
+    expect(dump).not.toContain(TOKEN);
+  });
+
   it('does not follow redirects', async () => {
     const { fetch, calls } = fakeFetch([() => new Response(null, { status: 302, headers: { Location: 'https://example.com/x' } })]);
     const err = await client(fetch).listCountries().catch((e) => e);

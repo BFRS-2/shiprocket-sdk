@@ -1,8 +1,9 @@
 export type ShiprocketErrorKind = 'http' | 'timeout' | 'network' | 'redirect' | 'config';
 
 /**
- * Every failure the SDK surfaces. It never carries request headers, so the token cannot leak through
- * `error.message`, `String(error)`, `JSON.stringify(error)` or a logged stack.
+ * Every failure the SDK surfaces. It never carries request headers or the underlying error (no `cause`), so the
+ * token cannot leak through `error.message`, `String(error)`, `JSON.stringify(error)`, `error.cause` or a logged
+ * stack.
  */
 export class ShiprocketError extends Error {
   readonly kind: ShiprocketErrorKind;
@@ -18,9 +19,9 @@ export class ShiprocketError extends Error {
     operationId?: string;
     status?: number;
     body?: unknown;
-    cause?: unknown;
   }) {
-    super(init.message, init.cause === undefined ? undefined : { cause: init.cause });
+    // No `cause`: an underlying fetch error can reference the Request and its Authorization header.
+    super(init.message);
     this.name = 'ShiprocketError';
     this.kind = init.kind;
     this.operationId = init.operationId;
